@@ -2,22 +2,22 @@ import { ArrowRight, BookOpen, Cloud, Cpu, Globe2, PanelsTopLeft, Plug, Printer,
 import { Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import { APP_USAGE, HW, LN } from '../data';
 
-const LANES = [['Q1', 'Prepare and repair'], ['Q2', 'Build and measure'], ['H2', 'Release and review']];
+const LANES = [['Q1', 'Release and repair'], ['Q2', 'Measure and improve'], ['H2', 'Review and refine']];
 const TRACKS = [
   {
     name: 'Websites', icon: Globe2,
     items: [
       ['Redirect 404s and unpublish template pages', 'Set up GA4 events for inquiries and forms'],
       ['Rewrite snippets on ' + LN.underperformers.length + ' high-ranking pages', 'Tag newsletter and QR links'],
-      ['Create content for healthcare and pharma logistics searches', 'Refresh or retire seasonal pages'],
+      ['Create content for healthcare logistics searches', 'Refresh or retire seasonal pages'],
     ],
   },
   {
     name: 'Software', icon: PanelsTopLeft,
     items: [
-      ['Approve the learning app brand and domain', 'Source official English and Spanish curricula'],
-      ['Prepare AWS hosting, persistent media, monitoring, and backups', 'Confirm audit reporting for both operational apps'],
       ['Run acceptance testing and release the learning app', 'Review adoption of Scimik and Chepperd360'],
+      [],
+      [],
     ],
   },
   {
@@ -38,8 +38,8 @@ export function Roadmap() {
           <Reveal key={period} delay={column * 0.12}>
             <section className="panel r26-plan-phase">
               <div className="r26-plan-heading"><span>{period}</span><h3 className="h3">{title}</h3></div>
-              {TRACKS.map(({ name, icon: Icon, items }) => (
-                <div className="r26-plan-work" key={name}>
+              {TRACKS.map(({ name, icon: Icon, items }, row) => items[column].length > 0 && (
+                <div className="r26-plan-work" key={name} style={{ gridRow: row + 2 }}>
                   <Icon aria-hidden="true" size={32} />
                   <div>
                     <div className="label">{name}</div>
@@ -207,8 +207,9 @@ export function Sources() {
 export function Closing() {
   const { index, total } = useSlideMeta();
   return (
-    <div className="r26-divider r26-closing">
+    <div className="r26-divider r26-divider--pictured r26-closing">
       <div className="r26-ghost" aria-hidden="true">2026</div>
+      <img className="r26-divider-photo" src="/images/report-2026-closing.webp" alt="" />
       <div className="r26-divider-logos"><Logos items={['fccs', 'lanecar']} height={64} /></div>
       <div className="r26-divider-copy">
         <Reveal><h2>Thank you</h2></Reveal>

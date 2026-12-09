@@ -712,6 +712,28 @@
 .r26-divider-copy h2 { font-size: 140px; }
 .r26-divider-copy .p { font-size: 29px; }
 
+.r26-divider-photo {
+  position: absolute;
+  top: 148px;
+  right: var(--gutter);
+  width: 43%;
+  height: 780px;
+  object-fit: cover;
+}
+.r26-divider--pictured .r26-divider-copy {
+  top: 50%;
+  right: calc(43% + var(--gutter) + 44px);
+  transform: translateY(-50%);
+}
+.r26-divider--pictured .r26-divider-copy h2 { font-size: 100px; }
+.r26-divider--pictured .r26-ghost {
+  top: auto;
+  right: auto;
+  bottom: 102px;
+  left: 26px;
+  font-size: 560px;
+}
+
 .r26-contents,
 .r26-number-grid,
 .r26-portfolio {
@@ -723,14 +745,26 @@
   height: 752px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 .r26-contents-card .r26-ghost {
-  top: 22px;
-  left: 18px;
-  font-size: 345px;
+  top: 515px;
+  right: 22px;
+  font-size: 205px;
 }
-.r26-contents-card h3 { position: relative; }
+.r26-contents-photo {
+  display: block;
+  flex: none;
+  width: calc(100% + 64px);
+  max-width: none;
+  height: 310px;
+  margin: -28px -32px 30px;
+  object-fit: cover;
+}
+.r26-contents-card h3,
+.r26-contents-card ul,
+.r26-contents-card > .label { position: relative; }
+.r26-contents-card > .label { margin-top: auto; }
 .r26-contents-card ul {
   height: 172px;
   padding-left: 0;

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import type { BrandKey } from '../components/kit';
 import { APP_USAGE, FC, HW, LN } from '../data';
@@ -34,7 +33,9 @@ export function Cover() {
   );
 }
 
-const CONTENTS: { n: string; title: string; section: SectionId; items: string[] }[] = [
+type SectionPhoto = Exclude<SectionId, 'front' | 'appendix'>;
+
+const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[] }[] = [
   { n: '01', title: 'Website analytics', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
   { n: '02', title: 'Software', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
   { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities'] },
@@ -51,6 +52,7 @@ export function Contents() {
             <Reveal key={section.n} delay={0.1 + index * 0.1}>
               <div className="panel r26-contents-card">
                 <div className="r26-ghost" aria-hidden="true">{section.n}</div>
+                <img className="r26-contents-photo" src={`/images/report-2026-${section.section}.webp`} alt="" />
                 <h3 className="h3">{section.title}</h3>
                 <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="label">Pages {first} to {last}</div>
@@ -208,11 +210,12 @@ export function Numbers() {
   );
 }
 
-function Divider({ n, title, subtitle, logos }: { n: string; title: ReactNode; subtitle: string; logos?: BrandKey[] }) {
+function Divider({ n, title, subtitle, photo, logos }: { n: string; title: string; subtitle: string; photo: SectionPhoto; logos?: BrandKey[] }) {
   const { index, total } = useSlideMeta();
   return (
-    <div className="r26-divider">
+    <div className="r26-divider r26-divider--pictured">
       <div className="r26-ghost" aria-hidden="true">{n}</div>
+      <img className="r26-divider-photo" src={`/images/report-2026-${photo}.webp`} alt="" />
       {logos ? <div className="r26-divider-logos"><Logos items={logos} /></div> : null}
       <div className="r26-divider-copy">
         <Reveal><div className="label">Part {n}</div></Reveal>
@@ -224,7 +227,7 @@ function Divider({ n, title, subtitle, logos }: { n: string; title: ReactNode; s
   );
 }
 
-export const DividerWeb = () => <Divider n="01" title="Website analytics" subtitle="FCCS website engagement and La Necar search performance." logos={['fccs', 'lanecar']} />;
-export const DividerSoftware = () => <Divider n="02" title="Software" subtitle="Business applications, observed usage, and the technical stack." logos={['chepperd', 'scimik']} />;
-export const DividerHardware = () => <Divider n="03" title="Hardware" subtitle="Epson printers and scanners, Scan to Cloud, and Email Print." />;
-export const DividerOutlook = () => <Divider n="04" title="Outlook" subtitle="2027 priorities, IT resourcing, and the FCCS and La Necar teams." />;
+export const DividerWeb = () => <Divider n="01" photo="web" title="Website analytics" subtitle="FCCS website engagement and La Necar search performance." logos={['fccs', 'lanecar']} />;
+export const DividerSoftware = () => <Divider n="02" photo="software" title="Software" subtitle="Business applications, observed usage, and the technical stack." logos={['chepperd', 'scimik']} />;
+export const DividerHardware = () => <Divider n="03" photo="hardware" title="Hardware" subtitle="Epson printers and scanners, Scan to Cloud, and Email Print." />;
+export const DividerOutlook = () => <Divider n="04" photo="outlook" title="Outlook" subtitle="2027 priorities, project budgets, and the IT team." />;
