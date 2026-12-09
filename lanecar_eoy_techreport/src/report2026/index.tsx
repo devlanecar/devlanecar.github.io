@@ -1,0 +1,239 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun, X } from 'lucide-react';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter-tight/index.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import './report.css';
+import { Stage } from './components/kit';
+import { exportDeck } from './export';
+import type { ExportFormat, ExportProgress } from './export';
+import { SLIDES } from './slides';
+import type { ThemeName } from './theme';
+
+const W = 1920;
+const H = 1080;
+const THEME_KEY = 'lanecar-r26-theme';
+
+function initialTheme(): ThemeName {
+  try {
+    const s = localStorage.getItem(THEME_KEY);
+    if (s === 'dark' || s === 'light') return s;
+  } catch { /* storage unavailable */ }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+const hashIndex = () => {
+  const n = parseInt(window.location.hash.replace('#', ''), 10);
+  return Number.isFinite(n) ? Math.min(SLIDES.length, Math.max(1, n)) - 1 : 0;
+};
+
+export default function Report2026() {
+  const [index, setIndex] = useState(hashIndex);
+  const [theme, setTheme] = useState<ThemeName>(initialTheme);
+  const [overview, setOverview] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [job, setJob] = useState<{ format: ExportFormat; theme: ThemeName; p: ExportProgress } | null>(null);
+  const [exportTheme, setExportTheme] = useState<ThemeName | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const exportRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.6);
+
+  /* ---- fit the 1920x1080 stage into the available area */
+  useLayoutEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(el.clientWidth / W, el.clientHeight / H));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  /* ---- navigation */
+  const go = useCallback((i: number) => setIndex(Math.min(SLIDES.length - 1, Math.max(0, i))), []);
+  useEffect(() => {
+    window.history.replaceState(null, '', `#${index + 1}`);
+    document.title = `${SLIDES[index].title} · IT Year-End Report 2026`;
+  }, [index]);
+  useEffect(() => {
+    const onHash = () => setIndex(hashIndex());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
+  }, [theme]);
+
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen?.();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (job) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(index + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(SLIDES.length - 1);
+      else if (e.key === 'g' || e.key === 'G') setOverview((o) => !o);
+      else if (e.key === 't' || e.key === 'T') setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      else if (e.key === 'Escape') { setOverview(false); setMenu(false); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [go, index, job, toggleFullscreen]);
+
+  const touch = useRef<number | null>(null);
+
+  /* ---- export: mount every slide in "export mode" (no motion, final values), wait, capture */
+  const runExport = async (format: ExportFormat, t: ThemeName) => {
+    setMenu(false);
+    setError(null);
+    setJob({ format, theme: t, p: { done: 0, total: SLIDES.length, phase: 'Preparing every slide' } });
+    flushSync(() => setExportTheme(t));
+    try {
+      await exportDeck({
+        root: exportRef.current!,
+        theme: t,
+        format,
+        titles: SLIDES.map((s) => s.title),
+        onProgress: (p) => setJob({ format, theme: t, p }),
+      });
+    } catch (e) {
+      console.error(e);
+      setError('The export could not be completed in this browser. Try Chrome or Edge, or reload and retry.');
+    } finally {
+      setExportTheme(null);
+      setJob(null);
+    }
+  };
+
+  const Current = SLIDES[index].Component;
+  const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
+  const sections = useMemo(() => SLIDES.map((s) => s.section), []);
+
+  return (
+    <div className="r26-viewer" data-theme={theme}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (touch.current === null) return;
+        const dx = e.changedTouches[0].clientX - touch.current;
+        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+        touch.current = null;
+      }}>
+      <div className="r26-canvas" ref={canvasRef} onClick={() => setMenu(false)}>
+        <div className="r26-rotate">Rotate your device for the best view</div>
+        <div className="r26-scale" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}>
+          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: W, height: H }}>
+            <Stage theme={theme} index={index} total={SLIDES.length}>
+              <Current />
+            </Stage>
+          </motion.div>
+        </div>
+
+        {overview ? (
+          <div className="r26-overview" onClick={(e) => e.stopPropagation()}>
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 26, color: theme === 'dark' ? '#fff' : '#0a1240' }}>
+              <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 40 }}>All slides <span style={{ opacity: 0.5, fontSize: 24 }}>· {SLIDES.length}</span></div>
+              <button className="r26-btn icon" onClick={() => setOverview(false)} aria-label="Close overview"><X size={18} /></button>
+            </div>
+            <div className="r26-ov-grid">
+              {SLIDES.map((s, i) => {
+                const C = s.Component;
+                return (
+                  <div key={s.id} className={`r26-ov-card${i === index ? ' on' : ''}`} style={{ height: 169 }} onClick={() => { go(i); setOverview(false); }}>
+                    <div style={{ width: W, height: H, transform: 'scale(0.15625)', transformOrigin: 'top left', pointerEvents: 'none' }}>
+                      <Stage theme={theme} exporting index={i} total={SLIDES.length}><C /></Stage>
+                    </div>
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        {job ? (
+          <div className="r26-overlay">
+            <div className="r26-prog" role="status" aria-live="polite">
+              <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 36 }}>
+                Building your {job.format === 'pdf' ? 'PDF' : 'PowerPoint'} · {job.theme === 'dark' ? 'Dark' : 'Light'}
+              </div>
+              <div className="bar"><span style={{ width: `${pct}%` }} /></div>
+              <div className="row" style={{ justifyContent: 'space-between', fontSize: 15, opacity: 0.85 }}>
+                <span>{job.p.phase}</span><span className="mono" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{pct}%</span>
+              </div>
+              <div style={{ fontSize: 13, opacity: 0.6, marginTop: 14, lineHeight: 1.45 }}>
+                Every slide is rendered in its finished state, with animations complete and all images loaded, so the file matches the screen exactly.
+              </div>
+            </div>
+          </div>
+        ) : null}
+        {error ? (
+          <div className="r26-overlay" onClick={() => setError(null)}>
+            <div className="r26-prog"><div style={{ fontSize: 18 }}>{error}</div></div>
+          </div>
+        ) : null}
+      </div>
+
+      {menu ? (
+        <div className="r26-menu" onClick={(e) => e.stopPropagation()}>
+          <h6>PDF · exact copy of the screen</h6>
+          <button onClick={() => runExport('pdf', 'dark')}><span className="r26-swatch" style={{ background: '#050a22' }} /><span>Dark mode<small>{SLIDES.length} pages · 1920×1080 · searchable text</small></span></button>
+          <button onClick={() => runExport('pdf', 'light')}><span className="r26-swatch" style={{ background: '#f3f5fc' }} /><span>Light mode<small>{SLIDES.length} pages · 1920×1080 · searchable text</small></span></button>
+          <h6>PowerPoint · slide images</h6>
+          <button onClick={() => runExport('pptx', 'dark')}><span className="r26-swatch" style={{ background: '#050a22' }} /><span>Dark mode<small>.pptx · notes carry slide titles</small></span></button>
+          <button onClick={() => runExport('pptx', 'light')}><span className="r26-swatch" style={{ background: '#f3f5fc' }} /><span>Light mode<small>.pptx · notes carry slide titles</small></span></button>
+        </div>
+      ) : null}
+
+      <div className="r26-bar">
+        <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+          <button className="r26-btn icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><ChevronLeft size={20} /></button>
+          <button className="r26-btn icon" onClick={() => go(index + 1)} disabled={index === SLIDES.length - 1} aria-label="Next slide"><ChevronRight size={20} /></button>
+          <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 14, marginLeft: 8, minWidth: 64 }}>
+            {String(index + 1).padStart(2, '0')} / {SLIDES.length}
+          </span>
+        </div>
+        <div className="r26-seg" style={{ flex: 1, justifyContent: 'center', overflow: 'hidden' }}>
+          {SLIDES.map((s, i) => (
+            <i key={s.id} className={i === index ? 'on' : ''} title={s.title} onClick={() => go(i)}
+              style={{ width: i === index ? 26 : 12, marginRight: sections[i] !== sections[i + 1] ? 8 : 0 }} />
+          ))}
+        </div>
+        <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: 14, opacity: 0.7, maxWidth: 260, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} className="r26-hide-sm">{SLIDES[index].title}</span>
+          <button className="r26-btn icon" onClick={() => setOverview((o) => !o)} aria-label="Slide overview (G)" title="Overview (G)"><Grid3x3 size={18} /></button>
+          <button className="r26-btn icon" onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} aria-label="Toggle light and dark mode (T)" title="Light / dark (T)">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button className="r26-btn icon" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Maximize2 size={18} /></button>
+          <button className="r26-btn primary" onClick={(e) => { e.stopPropagation(); setMenu((m) => !m); }} aria-haspopup="menu" aria-expanded={menu}>
+            <Download size={18} /> Download
+          </button>
+        </div>
+      </div>
+
+      {/* Off-screen export host: every slide at 1920×1080, static, in the chosen theme */}
+      {exportTheme ? (
+        <div style={{ position: 'fixed', left: -30000, top: 0, width: W, pointerEvents: 'none' }} aria-hidden ref={exportRef}>
+          {SLIDES.map((s, i) => {
+            const C = s.Component;
+            return (
+              <div key={s.id} style={{ width: W, height: H }}>
+                <Stage theme={exportTheme} exporting index={i} total={SLIDES.length}><C /></Stage>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}

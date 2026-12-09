@@ -1,0 +1,181 @@
+serial_number,model,location,month,scan_to_cloud_jobs,scan_to_cloud_pages,scans_completed,scans_failed,email_print_jobs_received,email_print_printed,email_print_cancelled,email_print_expired_72h,email_print_error,email_print_in_progress
+X6M7117293,WF-7840,Managers office in Hackensack,2026-01,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-02,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-03,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-04,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-05,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-06,,,,,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-07,43,209,43,0,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-08,61,359,61,0,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-09,71,451,71,0,,,,,,
+X6M7117293,WF-7840,Managers office in Hackensack,2026-10,25,152,25,0,78,77,0,0,1,0
+X6M7117293,WF-7840,Managers office in Hackensack,2026-11,0,0,0,0,12,12,0,0,0,0
+X6M7117293,WF-7840,Managers office in Hackensack,2026-12,0,0,0,0,5,1,4,0,0,0
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-01,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-02,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-03,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-04,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-05,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-06,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-07,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-08,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-09,0,0,0,0,,,,,,
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-10,0,0,0,0,0,0,0,0,0,0
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-11,0,0,0,0,0,0,0,0,0,0
+XB5Q111578,WF-2960,Lanecar Executive Director Desk,2026-12,0,0,0,0,0,0,0,0,0,0
+X6M7223123,WF-7840,Main Program Managers Officer,2026-01,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-02,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-03,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-04,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-05,2,12,2,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-06,1,4,1,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-07,5,25,5,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-08,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-09,0,0,0,0,,,,,,
+X6M7223123,WF-7840,Main Program Managers Officer,2026-10,0,0,0,0,4,4,0,0,0,0
+X6M7223123,WF-7840,Main Program Managers Officer,2026-11,0,0,0,0,5,5,0,0,0,0
+X6M7223123,WF-7840,Main Program Managers Officer,2026-12,0,0,0,0,1,1,0,0,0,0
+X6M7129407,WF-7840,Recreation office,2026-01,5,43,5,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-02,0,0,0,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-03,0,0,0,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-04,0,0,0,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-05,0,0,0,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-06,6,48,6,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-07,3,40,3,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-08,6,42,6,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-09,6,39,6,0,,,,,,
+X6M7129407,WF-7840,Recreation office,2026-10,1,22,1,0,0,0,0,0,0,0
+X6M7129407,WF-7840,Recreation office,2026-11,0,0,0,0,0,0,0,0,0,0
+X6M7129407,WF-7840,Recreation office,2026-12,0,0,0,0,0,0,0,0,0,0
+X7Y9H77801,WF-4830,Other Office,2026-01,0,0,0,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-02,0,0,0,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-03,0,0,0,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-04,0,0,0,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-05,0,0,0,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-06,13,21,13,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-07,16,32,16,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-08,6,19,6,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-09,13,42,13,0,,,,,,
+X7Y9H77801,WF-4830,Other Office,2026-10,3,9,3,0,3,3,0,0,0,0
+X7Y9H77801,WF-4830,Other Office,2026-11,6,23,6,0,14,14,0,0,0,0
+X7Y9H77801,WF-4830,Other Office,2026-12,18,112,18,0,3,3,0,0,0,0
+X7RW080289,RR-600W,DCscanner,2026-01,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-02,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-03,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-04,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-05,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-06,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-07,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-08,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-09,0,0,0,0,,,,,,
+X7RW080289,RR-600W,DCscanner,2026-10,0,0,0,0,0,0,0,0,0,0
+X7RW080289,RR-600W,DCscanner,2026-11,0,0,0,0,0,0,0,0,0,0
+X7RW080289,RR-600W,DCscanner,2026-12,0,0,0,0,0,0,0,0,0,0
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-01,23,132,23,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-02,7,27,7,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-03,9,14,9,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-04,6,20,6,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-05,18,86,18,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-06,42,128,42,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-07,9,38,9,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-08,14,161,14,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-09,31,78,31,0,,,,,,
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-10,20,96,20,0,1,1,0,0,0,0
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-11,17,29,17,0,0,0,0,0,0,0
+X6M7210084,WF-7840,Upstairs Lanecar Office Hackensack,2026-12,4,10,4,0,0,0,0,0,0,0
+X6M7210081,WF-7840,Intake Office Hackensack,2026-01,7,9,7,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-02,8,42,8,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-03,11,25,11,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-04,7,37,7,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-05,40,88,39,1,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-06,27,110,27,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-07,16,154,16,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-08,7,65,7,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-09,13,57,13,0,,,,,,
+X6M7210081,WF-7840,Intake Office Hackensack,2026-10,50,166,50,0,7,1,1,5,0,0
+X6M7210081,WF-7840,Intake Office Hackensack,2026-11,4,15,4,0,5,5,0,0,0,0
+X6M7210081,WF-7840,Intake Office Hackensack,2026-12,5,38,5,0,2,1,1,0,0,0
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-01,0,0,0,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-02,0,0,0,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-03,3,19,3,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-04,7,10,7,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-05,26,103,26,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-06,7,8,7,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-07,10,57,10,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-08,8,46,8,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-09,13,65,13,0,,,,,,
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-10,15,35,15,0,33,14,7,12,0,0
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-11,8,92,8,0,9,7,0,2,0,0
+X6M7A32130,WF-7840,GLen Gardener Intake Office,2026-12,0,0,0,0,2,0,0,2,0,0
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-01,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-02,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-03,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-04,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-05,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-06,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-07,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-08,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-09,0,0,0,0,,,,,,
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-10,63,330,63,0,0,0,0,0,0,0
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-11,54,330,54,0,0,0,0,0,0,0
+X6M7A77887,WF-7840,Hackensack Medical Center,2026-12,20,134,19,1,0,0,0,0,0,0
+X6M4124952,WF-7820,Manager's Office,2026-01,15,36,15,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-02,18,36,18,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-03,64,140,64,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-04,19,54,19,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-05,12,52,12,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-06,4,11,4,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-07,0,0,0,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-08,7,22,7,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-09,14,90,14,0,,,,,,
+X6M4124952,WF-7820,Manager's Office,2026-10,2,3,2,0,36,15,8,13,0,0
+X6M4124952,WF-7820,Manager's Office,2026-11,29,327,29,0,28,16,12,0,0,0
+X6M4124952,WF-7820,Manager's Office,2026-12,7,54,7,0,3,0,2,0,0,1
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-01,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-02,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-03,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-04,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-05,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-06,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-07,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-08,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-09,0,0,0,0,,,,,,
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-10,0,0,0,0,36,3,1,32,0,0
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-11,0,0,0,0,16,2,1,13,0,0
+X6M7108957,WF-7840,Oxford Office ( 39A),2026-12,0,0,0,0,3,0,1,2,0,0
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-01,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-02,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-03,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-04,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-05,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-06,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-07,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-08,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-09,0,0,0,0,,,,,,
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-10,0,0,0,0,0,0,0,0,0,0
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-11,0,0,0,0,2,0,0,2,0,0
+X6M7A57694,WF-7840,New Printer in Domingo Union City,2026-12,0,0,0,0,0,0,0,0,0,0
+X7Y9H72754,WF-4830,Union City office,2026-01,5,18,5,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-02,1,5,1,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-03,10,27,10,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-04,23,96,23,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-05,22,143,22,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-06,14,44,14,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-07,0,0,0,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-08,0,0,0,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-09,0,0,0,0,,,,,,
+X7Y9H72754,WF-4830,Union City office,2026-10,0,0,0,0,3,0,0,3,0,0
+X7Y9H72754,WF-4830,Union City office,2026-11,0,0,0,0,4,0,0,4,0,0
+X7Y9H72754,WF-4830,Union City office,2026-12,0,0,0,0,1,0,1,0,0,0
+X7Y9043764,WF-4830,Hackensack back office printer,2026-01,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-02,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-03,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-04,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-05,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-06,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-07,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-08,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-09,0,0,0,0,,,,,,
+X7Y9043764,WF-4830,Hackensack back office printer,2026-10,0,0,0,0,3,0,0,3,0,0
+X7Y9043764,WF-4830,Hackensack back office printer,2026-11,0,0,0,0,3,0,0,3,0,0
+X7Y9043764,WF-4830,Hackensack back office printer,2026-12,0,0,0,0,1,0,1,0,0,0

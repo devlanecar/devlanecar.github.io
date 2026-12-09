@@ -1,0 +1,56 @@
+/**
+ * Deck outline. Order here == order of slides. The Contents slide reads page
+ * numbers from this list so it can never drift out of sync with the deck.
+ */
+export type SectionId = 'front' | 'web' | 'software' | 'hardware' | 'outlook' | 'appendix';
+
+export interface OutlineItem {
+  id: string;
+  title: string;
+  section: SectionId;
+}
+
+export const OUTLINE: OutlineItem[] = [
+  { id: 'cover', title: 'Cover', section: 'front' },
+  { id: 'contents', title: 'Contents', section: 'front' },
+  { id: 'summary', title: 'Executive summary', section: 'front' },
+  { id: 'numbers', title: '2026 by the numbers', section: 'front' },
+
+  { id: 'div-web', title: 'Part 01 · Web presence', section: 'web' },
+  { id: 'ln-search', title: 'La Necar · Search performance', section: 'web' },
+  { id: 'ln-audience', title: 'La Necar · Audience', section: 'web' },
+  { id: 'ln-pages', title: 'La Necar · Pages & queries', section: 'web' },
+  { id: 'ln-opportunity', title: 'La Necar · Opportunity map', section: 'web' },
+  { id: 'fc-overview', title: 'FCCS · Audience & engagement', section: 'web' },
+  { id: 'fc-acquisition', title: 'FCCS · Acquisition', section: 'web' },
+  { id: 'fc-content', title: 'FCCS · Content map', section: 'web' },
+  { id: 'fc-quality', title: 'FCCS · Traffic quality & hygiene', section: 'web' },
+
+  { id: 'div-software', title: 'Part 02 · Software', section: 'software' },
+  { id: 'portfolio', title: 'Software portfolio', section: 'software' },
+  { id: 'lla-overview', title: 'LLA · Overview & achievements', section: 'software' },
+  { id: 'lla-modules', title: 'LLA · Product modules', section: 'software' },
+  { id: 'lla-architecture', title: 'LLA · Architecture & hosting plan', section: 'software' },
+  { id: 'lla-access', title: 'LLA · Access control & security', section: 'software' },
+  { id: 'lla-status', title: 'LLA · Year-end status board', section: 'software' },
+  { id: 'lla-challenges', title: 'LLA · Challenges & mitigations', section: 'software' },
+
+  { id: 'div-hardware', title: 'Part 03 · Hardware', section: 'hardware' },
+  { id: 'hw-fleet', title: 'Hardware · The fleet', section: 'hardware' },
+  { id: 'hw-scan', title: 'Hardware · Scan activity', section: 'hardware' },
+  { id: 'hw-heatmap', title: 'Hardware · Device activity map', section: 'hardware' },
+  { id: 'hw-email', title: 'Hardware · Email Print', section: 'hardware' },
+  { id: 'hw-watchlist', title: 'Hardware · Fleet watchlist', section: 'hardware' },
+  { id: 'leaderboard', title: '2026 leaderboard', section: 'hardware' },
+
+  { id: 'div-outlook', title: 'Part 04 · Outlook', section: 'outlook' },
+  { id: 'roadmap', title: '2027 priorities', section: 'outlook' },
+  { id: 'sources', title: 'Sources & data notes', section: 'appendix' },
+  { id: 'closing', title: 'Thank you', section: 'appendix' },
+];
+
+export const pageOf = (id: string) => OUTLINE.findIndex((o) => o.id === id) + 1;
+export const rangeOf = (section: SectionId) => {
+  const idx = OUTLINE.map((o, i) => (o.section === section ? i + 1 : 0)).filter(Boolean);
+  return [idx[0], idx[idx.length - 1]] as const;
+};
