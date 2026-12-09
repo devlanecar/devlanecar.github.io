@@ -455,7 +455,7 @@ function TreeCell(props: any) {
   const short = SHORT[name] ?? name;
   return (
     <g>
-      <rect x={x + 2} y={y + 2} width={Math.max(0, width - 4)} height={Math.max(0, height - 4)} rx={14} fill={colors[index % colors.length]} fillOpacity={0.88} />
+      <rect x={x} y={y} width={width} height={height} shapeRendering="crispEdges" fill={colors[index % colors.length]} fillOpacity={0.88} />
       {big ? (
         <>
           <text x={x + 20} y={y + 38} fill="#ffffff" fontSize={22} fontWeight={600} fontFamily="Verdana, sans-serif">{full ? name : short}</text>

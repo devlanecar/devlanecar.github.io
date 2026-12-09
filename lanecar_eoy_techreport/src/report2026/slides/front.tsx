@@ -1,4 +1,3 @@
-import { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import type { BrandKey } from '../components/kit';
@@ -9,29 +8,6 @@ import type { SectionId } from '../outline';
 import { fmt, useReport } from '../theme';
 
 const implemented = LLA_STATUS.filter((workstream) => workstream.state === 'implemented').length;
-
-function CoverPhoto() {
-  const frame = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  useLayoutEffect(() => {
-    const element = frame.current!;
-    const fit = () => setScale(Math.max(element.clientWidth / 1024, element.clientHeight / 1536));
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="r26-cover-frame" ref={frame}>
-      <div className="r26-cover-scene" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
-        <img className="r26-cover-photo" src="/images/it-report-2026-cover.png" alt="" />
-        <img className="r26-cover-screen" src="/images/it-report-2026-care-screen.png"
-          alt="The workstation monitor displays the Chepperd360 care team page" />
-      </div>
-    </div>
-  );
-}
 
 export function Cover() {
   return (
@@ -52,7 +28,8 @@ export function Cover() {
         </div>
         <div className="label">January to December 2026</div>
       </div>
-      <CoverPhoto />
+      <img className="r26-cover-photo" src="/images/it-report-2026-cover.webp" width={1024} height={1536}
+        fetchPriority="high" alt="An IT workstation displaying the Chepperd360 care team page" />
     </div>
   );
 }

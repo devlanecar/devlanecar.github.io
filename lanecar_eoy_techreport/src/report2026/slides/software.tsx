@@ -85,50 +85,44 @@ export function LlaModules() {
 
 /* ====================================================== LLA ARCHITECTURE */
 export function LlaArchitecture() {
-  const links = ['REST · JSON · JWT', 'JPA · SQL'];
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Architecture &amp; <em>hosting plan</em></>}
-      lede="Current architecture and proposed AWS hosting.">
-      <div className="row" style={{ gap: 24 }}>
-        <Reveal style={{ width: 960 }}>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="label" style={{ marginBottom: 18 }}>Application stack</div>
-            {LLA_LAYERS.map((l, i) => (
-              <div key={l.id}>
-                <div className="r26-layer">
-                  <div>
-                    <div className="label gold">Layer {i + 1}</div>
-                    <div className="h3">{l.name}</div>
-                  </div>
-                  <div>
-                    <div className="r26-layer-tools">{l.tech.join(', ')}</div>
-                    <p className="p" style={{ fontSize: 17, marginTop: 8 }}>{l.role}</p>
-                  </div>
+    <Slide section="02" sectionLabel="Software · Language Learning App" title="Architecture and hosting plan">
+      <div className="r26-architecture">
+        <Reveal>
+          <section className="panel r26-architecture-panel">
+            <h3 className="h3">Application stack</h3>
+            <dl className="r26-architecture-layers">
+              {LLA_LAYERS.map((layer) => (
+                <div key={layer.id}>
+                  <dt>{layer.name}</dt>
+                  <dd>
+                    <p>{layer.role}</p>
+                    <p>{layer.tech.join(', ')}</p>
+                  </dd>
                 </div>
-                {i < links.length ? (
-                  <div className="row" style={{ justifyContent: 'center', alignItems: 'center', gap: 12, height: 36 }}>
-                    <span style={{ color: 'var(--gold)', fontSize: 26 }}>↕</span><span className="label">{links[i]}</span>
-                  </div>
-                ) : null}
+              ))}
+            </dl>
+            <dl className="r26-architecture-notes">
+              <div>
+                <dt>Layer interfaces</dt>
+                <dd>The presentation layer calls the application over REST with JSON and JWT. The application uses JPA and SQL for data access.</dd>
               </div>
-            ))}
-            <div className="label" style={{ margin: '14px 0 8px' }}>Tooling</div>
-            <p className="p" style={{ fontSize: 17 }}>{LLA_TOOLING.join(', ')}</p>
-          </div>
+              <div>
+                <dt>Tooling</dt>
+                <dd>{LLA_TOOLING.join(', ')}</dd>
+              </div>
+            </dl>
+          </section>
         </Reveal>
-        <Reveal delay={0.2} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <div className="label">Proposed AWS hosting</div>
-              <span className="tag gold">Proposed</span>
-            </div>
-            {LLA_AWS.map(([k, v]) => (
-              <div key={k} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', gap: 16 }}>
-                <span className="muted" style={{ fontSize: 20 }}>{k}</span>
-                <b style={{ fontSize: 20, textAlign: 'right' }}>{v}</b>
-              </div>
-            ))}
-          </div>
+        <Reveal delay={0.2}>
+          <section className="panel r26-architecture-panel">
+            <h3 className="h3">Proposed AWS hosting</h3>
+            <dl className="r26-architecture-hosting">
+              {LLA_AWS.map(([area, service]) => (
+                <div key={area}><dt>{area}</dt><dd>{service}</dd></div>
+              ))}
+            </dl>
+          </section>
         </Reveal>
       </div>
     </Slide>
