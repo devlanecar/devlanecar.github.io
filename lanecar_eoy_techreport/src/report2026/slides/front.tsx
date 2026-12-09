@@ -1,13 +1,37 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import type { BrandKey } from '../components/kit';
 import { APP_USAGE, FC, HW, LN } from '../data';
 import { LLA_STATUS } from '../lla';
-import { rangeOf } from '../outline';
+import { pageOf, rangeOf } from '../outline';
 import type { SectionId } from '../outline';
 import { fmt, useReport } from '../theme';
 
 const implemented = LLA_STATUS.filter((workstream) => workstream.state === 'implemented').length;
+
+function CoverPhoto() {
+  const frame = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const element = frame.current!;
+    const fit = () => setScale(Math.max(element.clientWidth / 1024, element.clientHeight / 1536));
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="r26-cover-frame" ref={frame}>
+      <div className="r26-cover-scene" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        <img className="r26-cover-photo" src="/images/it-report-2026-cover.png" alt="" />
+        <img className="r26-cover-screen" src="/images/it-report-2026-care-screen.png"
+          alt="The workstation monitor displays the Chepperd360 care team page" />
+      </div>
+    </div>
+  );
+}
 
 export function Cover() {
   return (
@@ -28,16 +52,16 @@ export function Cover() {
         </div>
         <div className="label">January to December 2026</div>
       </div>
-      <img className="r26-cover-photo" src="/images/it-report-2026-cover.png" alt="Illustrative IT workstation with a monitor, scanner, and network equipment" />
+      <CoverPhoto />
     </div>
   );
 }
 
 const CONTENTS: { n: string; title: string; section: SectionId; items: string[] }[] = [
   { n: '01', title: 'Website analytics', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
-  { n: '02', title: 'Software', section: 'software', items: ['Applications and usage', 'Technical stack and integrations', 'Language Learning App'] },
+  { n: '02', title: 'Software', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
   { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities'] },
-  { n: '04', title: 'Outlook', section: 'outlook', items: ['2027 priorities', 'Challenges and budget proposal', 'IT team'] },
+  { n: '04', title: 'Outlook', section: 'outlook', items: ['2027 priorities', 'Challenges', 'Software project budgets', 'IT team'] },
 ];
 
 export function Contents() {
@@ -62,75 +86,106 @@ export function Contents() {
   );
 }
 
-interface DashboardMetric {
-  title: string;
-  number: string;
-  unit: string;
-  detail: string;
+function Sparkline({ values, color }: { values: number[]; color: string }) {
+  const high = Math.max(1, ...values);
+  const points = values.map((value, index) => [
+    7 + index / Math.max(1, values.length - 1) * 406,
+    102 - value / high * 88,
+  ]);
+  const [endX, endY] = points.at(-1)!;
+  return (
+    <svg viewBox="0 0 420 110" className="r26-sparkline" aria-hidden="true">
+      <polyline points={points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke={color}
+        strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={endX} cy={endY} r={4} fill={color} />
+    </svg>
+  );
 }
 
 export function Summary() {
+  const { P, exporting } = useReport();
   const { chepperd, scimik } = APP_USAGE;
-  const groups: { title: string; metrics: DashboardMetric[] }[] = [
-    {
-      title: 'Website analytics',
-      metrics: [
-        { title: 'FCCS website', number: fmt(FC.totals.activeUsers), unit: 'active users',
-          detail: fmt(FC.totals.sessions) + ' sessions · ' + fmt(FC.totals.views) + ' views · ' + FC.notFound.sharePct + '% of views were 404s' },
-        { title: 'La Necar website', number: fmt(LN.totals.clicks), unit: 'search clicks',
-          detail: fmt(LN.totals.impressions) + ' impressions · ' + LN.totals.ctr + '% CTR · ' + LN.halves.clicksChangePct + '% H2 clicks vs. H1' },
-        { title: 'Measurement', number: '0', unit: 'configured FCCS key events',
-          detail: 'Prioritize tracking for forms and service inquiries.' },
-      ],
-    },
-    {
-      title: 'Applications',
-      metrics: [
-        { title: 'Chepperd360', number: fmt(chepperd.events), unit: 'audit events',
-          detail: chepperd.activeDays + ' logged days · ' + chepperd.features[0].label + ' led with ' + fmt(chepperd.features[0].events) + ' events.' },
-        { title: 'Scimik', number: fmt(scimik.events), unit: 'audit events',
-          detail: scimik.activeDays + ' logged days · ' + scimik.features[0].label + ' led with ' + fmt(scimik.features[0].events) + ' events.' },
-        { title: 'Language Learning App', number: implemented + '/' + LLA_STATUS.length, unit: 'workstreams implemented',
-          detail: 'Launch pending. HR Management has no separate usage export.' },
-      ],
-    },
-    {
-      title: 'Printers & scanners',
-      metrics: [
-        { title: 'Scan to Cloud', number: fmt(HW.scan.pages), unit: 'pages scanned',
-          detail: fmt(HW.scan.jobs) + ' jobs · ' + HW.scan.successPct + '% completed' },
-        { title: 'Email Print', number: HW.email.printedPct + '%', unit: 'of jobs printed',
-          detail: HW.email.printed + ' of ' + HW.email.received + ' printed · ' + HW.email.expired + ' expired' },
-        { title: 'Registered inventory', number: HW.devicesWithScans + '/' + HW.inventory.total, unit: 'devices logged scans',
-          detail: HW.devicesNoEpsonActivity + ' devices recorded neither Epson cloud service.' },
-      ],
-    },
+  const auditTotal = chepperd.events + scimik.events;
+  const scan = HW.scan;
+  const print = HW.email;
+  const metrics = [
+    { label: 'FCCS active users', value: fmt(FC.totals.activeUsers), detail: `${fmt(FC.totals.sessions)} sessions` },
+    { label: 'La Necar search clicks', value: fmt(LN.totals.clicks), detail: `${fmt(LN.totals.impressions)} impressions · ${LN.totals.ctr}% CTR` },
+    { label: 'Pages scanned', value: fmt(scan.pages), detail: `${fmt(scan.jobs)} jobs · ${scan.successPct}% completed` },
+    { label: 'Learning app workstreams', value: `${implemented}/${LLA_STATUS.length}`, detail: 'Implemented · launch pending' },
+  ];
+  const apps = [
+    { name: 'Scimik', value: scimik.events, color: P.blue, href: `#${pageOf('scimik-usage')}` },
+    { name: 'Chepperd360', value: chepperd.events, color: P.mint, href: `#${pageOf('chepperd-usage')}` },
+  ];
+  const outcomes = [
+    { label: 'Printed', value: print.printed, color: P.blue },
+    { label: 'Expired', value: print.expired, color: P.gold },
+    { label: 'Cancelled', value: print.cancelled, color: P.ink3 },
+    { label: 'Error or in progress', value: print.error + print.inProgress, color: P.rose },
   ];
   return (
-    <Slide section="00" sectionLabel="Executive dashboard" title="The year in one page"
-      lede="Audit activity covers the supplied September to December exports. Website and printer windows are listed in the appendix.">
-      <div className="r26-dashboard">
-        {groups.map((group, i) => (
-          <Reveal key={group.title} delay={0.08 * i}>
-            <section className="panel r26-dashboard-group">
-              <h3 className="h3">{group.title}</h3>
-              {group.metrics.map((metric) => (
-                <div className="r26-dashboard-metric" key={metric.title}>
-                  <div className="label">{metric.title}</div>
-                  <div className="r26-dashboard-value"><strong>{metric.number}</strong><span>{metric.unit}</span></div>
-                  <p className="p">{metric.detail}</p>
-                </div>
-              ))}
+    <Slide section="00" sectionLabel="Executive dashboard" title="The year in one page">
+      <div className="r26-dashboard-kpis">
+        {metrics.map(({ label, value, detail }, i) => (
+          <Reveal key={label} delay={i * 0.08}>
+            <section className="panel r26-dashboard-kpi">
+              <h3 className="label">{label}</h3>
+              <strong>{value}</strong>
+              <p>{detail}</p>
             </section>
           </Reveal>
         ))}
       </div>
-      <Reveal delay={0.35}>
-        <div className="r26-dashboard-decision">
-          <strong>2027 decision</strong>
-          <span>Set a dedicated budget for special IT projects, including hardware, connectivity, and server work.</span>
-        </div>
-      </Reveal>
+      <div className="r26-dashboard-charts">
+        <Reveal delay={0.2}>
+          <section className="panel r26-dashboard-chart">
+            <h3 className="h3">Website trends</h3>
+            <div className="r26-trend">
+              <div><strong>FCCS</strong><span>Weekly new users</span></div>
+              <Sparkline values={FC.weekly.map((week) => week.n)} color={P.blue} />
+            </div>
+            <div className="r26-trend">
+              <div><strong>La Necar</strong><span>Monthly search clicks</span></div>
+              <Sparkline values={LN.monthly.filter((month) => !month.partial).map((month) => month.clicks)} color={P.mint} />
+            </div>
+            <p className="p r26-chart-note">Independent scales. La Necar shows complete months.</p>
+          </section>
+        </Reveal>
+        <Reveal delay={0.28}>
+          <section className="panel r26-dashboard-chart r26-audit-summary">
+            <h3 className="h3">Application audit activity</h3>
+            <Donut size={252} thickness={41} gap={5}
+              segments={apps.map((app) => ({ ...app, label: `View ${app.name} audit details` }))}>
+              <strong className="big">{fmt(auditTotal)}</strong>
+              <span className="label">Logged events</span>
+            </Donut>
+            <div className="r26-chart-legend">
+              {apps.map((app) => {
+                const label = <><span><i className="dot" style={{ background: app.color }} />{app.name}</span><strong>{fmt(app.value)}</strong></>;
+                return exporting ? <div key={app.name}>{label}</div>
+                  : <a key={app.name} href={app.href} aria-label={`View ${app.name} audit breakdown`}>{label}</a>;
+              })}
+            </div>
+            <p className="p r26-chart-note">September to 8 December · export windows vary by app.</p>
+          </section>
+        </Reveal>
+        <Reveal delay={0.36}>
+          <section className="panel r26-dashboard-chart r26-print-summary">
+            <h3 className="h3">Email Print outcomes</h3>
+            <div className="r26-print-result"><strong>{print.printedPct}%</strong><span>printed</span></div>
+            <div className="r26-print-stack" aria-hidden="true">
+              {outcomes.map((item) => <span key={item.label} style={{ flex: item.value, background: item.color }} />)}
+            </div>
+            <div className="r26-chart-legend">
+              {outcomes.map((item) => (
+                <div key={item.label}><span><i className="dot" style={{ background: item.color }} />{item.label}</span><strong>{fmt(item.value)}</strong></div>
+              ))}
+            </div>
+            <p className="p r26-chart-note">{fmt(print.received)} jobs · 7 October to 7 December</p>
+          </section>
+        </Reveal>
+      </div>
     </Slide>
   );
 }

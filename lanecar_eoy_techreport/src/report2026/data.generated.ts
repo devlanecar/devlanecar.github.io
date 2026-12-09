@@ -4107,12 +4107,54 @@ export const DATA = {
         "variants": 1
       }
     ],
+    "pageGroups": [
+      {
+        "label": "Home",
+        "clicks": 559,
+        "impressions": 2889,
+        "pages": 1
+      },
+      {
+        "label": "Company & contact",
+        "clicks": 61,
+        "impressions": 2558,
+        "pages": 4
+      },
+      {
+        "label": "Transportation & care",
+        "clicks": 27,
+        "impressions": 1932,
+        "pages": 12
+      },
+      {
+        "label": "Logistics solutions",
+        "clicks": 8,
+        "impressions": 1400,
+        "pages": 5
+      },
+      {
+        "label": "Locations",
+        "clicks": 5,
+        "impressions": 596,
+        "pages": 6
+      },
+      {
+        "label": "Resources & policies",
+        "clicks": 2,
+        "impressions": 330,
+        "pages": 5
+      }
+    ],
+    "pageTotals": {
+      "clicks": 662,
+      "impressions": 9705
+    },
     "pageUrlEntries": 37,
     "queries": {
       "total": 114,
       "listedClicks": 197,
       "brandClicks": 197,
-      "brandImpressions": 537,
+      "brandImpressions": 564,
       "brand": [
         {
           "q": "la necar logistics",
@@ -4163,6 +4205,14 @@ export const DATA = {
           "brand": true
         },
         {
+          "q": "lecar logistics",
+          "clicks": 0,
+          "impressions": 27,
+          "ctr": 0,
+          "position": 10.07,
+          "brand": true
+        },
+        {
           "q": "lanecare",
           "clicks": 0,
           "impressions": 1,
@@ -4197,14 +4247,6 @@ export const DATA = {
           "brand": false
         },
         {
-          "q": "lecar logistics",
-          "clicks": 0,
-          "impressions": 27,
-          "ctr": 0,
-          "position": 10.07,
-          "brand": false
-        },
-        {
           "q": "new jersey sidecar",
           "clicks": 0,
           "impressions": 15,
@@ -4234,6 +4276,56 @@ export const DATA = {
           "impressions": 13,
           "ctr": 0,
           "position": 40,
+          "brand": false
+        },
+        {
+          "q": "logistics care nj",
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 40.3,
+          "brand": false
+        }
+      ],
+      "topServiceQueries": [
+        {
+          "q": "healthcare logistics new jersey",
+          "clicks": 0,
+          "impressions": 68,
+          "ctr": 0,
+          "position": 24.21,
+          "brand": false
+        },
+        {
+          "q": "affordable secure pharmaceutical transport services",
+          "clicks": 0,
+          "impressions": 42,
+          "ctr": 0,
+          "position": 2.76,
+          "brand": false
+        },
+        {
+          "q": "pharmaceutical delivery new jersey",
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 32.92,
+          "brand": false
+        },
+        {
+          "q": "pharmaceutical delivery",
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 40,
+          "brand": false
+        },
+        {
+          "q": "logistics medical transportation",
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 10,
           "brand": false
         }
       ]

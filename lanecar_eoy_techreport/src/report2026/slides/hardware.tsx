@@ -17,10 +17,10 @@ export function HwInventory() {
   const modelCols = [P.blue, P.gold, P.mint, P.cyan, P.violet];
   return (
     <Slide section="03" sectionLabel="Hardware · Epson Connect" title="Printer and scanner inventory"
-      lede={`Registered in Epson Connect, logs read ${HW.asOf}. Cards show pages scanned per month.`}>
+      lede={`Epson Connect inventory as of ${HW.asOf}.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 470 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label">By model</div>
             <div style={{ display: 'flex', justifyContent: 'center', margin: '24px 0' }}>
               <Donut size={240} thickness={38} gap={3} segments={HW.inventory.models.map((m, i) => ({ value: m.count, color: modelCols[i] }))}>
@@ -37,7 +37,7 @@ export function HwInventory() {
             </div>
           </div>
         </Reveal>
-        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gridTemplateRows: 'repeat(3, 1fr)', gap: 14, height: 700 }}>
+        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gridTemplateRows: 'repeat(3, 1fr)', gap: 14, height: 768 }}>
           {HW.devices.map((d, i) => {
             const max = Math.max(...d.pages.map((p) => p ?? 0), 1);
             return (
@@ -71,7 +71,7 @@ export function HwScan() {
   const pm = HW.scan.peakMonth;
   return (
     <Slide section="03" sectionLabel="Hardware · Scan to Cloud" title={<>Scan <em>activity</em></>}
-      lede="Scan to Cloud is the one service logged all year. It is not a total page count: normal printing and copying are not recorded.">
+      lede="Epson Scan to Cloud activity only.">
       <div className="row" style={{ gap: 24 }}>
         <div style={{ flex: 1 }}><Kpi label="Scan jobs" value={HW.scan.jobs} size={100} /></div>
         <div style={{ flex: 1 }}><Kpi label="Pages" value={HW.scan.pages} delay={0.1} size={100} sub={`${HW.scan.pagesPerJob} pages per job`} /></div>
@@ -80,7 +80,7 @@ export function HwScan() {
       </div>
       <div className="row" style={{ gap: 24, marginTop: 24 }}>
         <Reveal delay={0.4} style={{ width: 1060 }}>
-          <div className="panel" style={{ height: 430, padding: '24px 28px' }}>
+          <div className="panel" style={{ height: 510, padding: '24px 28px' }}>
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <div className="label">Pages per month · devices active</div>
               <div className="row" style={{ gap: 20, fontSize: 18 }}>
@@ -102,7 +102,7 @@ export function HwScan() {
           </div>
         </Reveal>
         <Reveal delay={0.5} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 430 }}>
+          <div className="panel" style={{ height: 510 }}>
             <div className="label" style={{ marginBottom: 22 }}>Busiest scanners · pages</div>
             <HBarList labelW={290} valueW={70} gap={16} barH={13} fontSize={18} color={P.gold}
               items={top.map((d) => ({ label: d.location, value: d.totalPages }))} />
@@ -123,9 +123,9 @@ export function HwHeatmap() {
   const sc = statusColor(P);
   return (
     <Slide section="03" sectionLabel="Hardware · Scan to Cloud" title={<>Device <em>activity map</em></>}
-      lede="Pages scanned per device per month. “N/A” indicates missing log coverage.">
+      lede="Pages by device and month. N/A indicates missing log data.">
       <Reveal>
-        <div className="panel" style={{ height: 700, padding: '22px 30px' }}>
+        <div className="panel" style={{ height: 768, padding: '22px 30px' }}>
           <div className="row" style={{ paddingLeft: 340, paddingRight: 150, marginBottom: 6 }}>
             {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => (
               <div key={m} className="label" style={{ flex: 1, textAlign: 'center', fontSize: 14 }}>{m}</div>
@@ -178,10 +178,10 @@ export function HwEmail() {
   const exp = HW.devices.filter((d) => d.emailExpired > 0).sort((a, b) => b.emailExpired - a.emailExpired);
   return (
     <Slide section="03" sectionLabel="Hardware · Email Print" title="Email Print outcomes"
-      lede="Jobs sent to a printer’s email address expire after 72 hours if the device does not collect them. Log window: 7 Oct – 7 Dec 2026.">
+      lede="7 Oct to 7 Dec 2026 · Jobs expire after 72 hours.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 600 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label">{E.received} jobs received</div>
             <div style={{ display: 'flex', justifyContent: 'center', margin: '26px 0 28px' }}>
               <Donut size={300} thickness={44} gap={3} segments={parts.map((p) => ({ value: p.v, color: p.c }))}>
@@ -193,7 +193,7 @@ export function HwEmail() {
           </div>
         </Reveal>
         <Reveal delay={0.2} style={{ width: 600 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label" style={{ marginBottom: 26 }}>Expired jobs by device</div>
             <HBarList labelW={250} valueW={60} gap={24} barH={14} fontSize={20} color={P.rose}
               items={exp.map((d) => ({ label: d.location, sub: `${d.emailExpired} of ${d.emailReceived} jobs`, value: d.emailExpired }))} />
@@ -201,7 +201,7 @@ export function HwEmail() {
         </Reveal>
         <div className="col" style={{ flex: 1, gap: 24 }}>
           <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 338 }}>
+            <div className="panel" style={{ height: 372 }}>
               <div className="label gold">Reading the pattern</div>
               <p className="p" style={{ marginTop: 14, fontSize: 21 }}>
                 <b>{E.expiredPct.toFixed(0)}%</b> of jobs expired unprinted. Oxford Office alone lost 47 of 55. That suggests printers that were offline or asleep when jobs arrived.
@@ -209,7 +209,7 @@ export function HwEmail() {
             </div>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="panel" style={{ height: 338 }}>
+            <div className="panel" style={{ height: 372 }}>
               <div className="label">Zero printed</div>
               <p className="p" style={{ marginTop: 14, fontSize: 21 }}>
                 Union City office and the Hackensack back office printer printed <b>none</b> of their email jobs (7 of 8 and 6 of 7 expired).
@@ -243,8 +243,8 @@ export function HwWatchlist() {
   );
   return (
     <Slide section="03" sectionLabel="Hardware · Epson Connect" title="Printer maintenance priorities"
-      lede="Devices and settings that deserve a look in Q1. These are signals in the cloud logs, so each needs a quick on-site check.">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1.12fr 0.88fr', gap: 24, height: 700 }}>
+      lede="On-site checks for Q1 2027.">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1.12fr 0.88fr', gap: 24, height: 768 }}>
         <Card k="Email jobs going unprinted" tone="rose" delay={0.1}>
           {heavy.map((d) => <Line key={d.serial} a={d.location} b={`${d.emailExpired}/${d.emailReceived} expired`} />)}
           <p className="p" style={{ fontSize: 17 }}>Check power-save, Wi-Fi and Epson Connect registration on each.</p>
@@ -284,8 +284,8 @@ export function Leaderboard() {
     { icon: <Sparkles size={34} />, k: 'Surprise referrer', big: `${FC.aiSessions}`, line: 'sessions sent to FCCS by ChatGPT' },
   ];
   return (
-    <Slide section="03" sectionLabel="Interlude" title={<>The 2026 <em>leaderboard</em></>} lede="A lighter look at the records the data set this year.">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: '1fr 1fr', gap: 24, height: 700 }}>
+    <Slide section="03" sectionLabel="Interlude" title={<>The 2026 <em>leaderboard</em></>}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: '1fr 1fr', gap: 24, height: 768 }}>
         {items.map((it, i) => (
           <Reveal key={it.k} delay={0.08 + i * 0.09}>
             <div className="panel" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>

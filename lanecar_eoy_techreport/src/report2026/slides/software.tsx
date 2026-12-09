@@ -1,7 +1,7 @@
 import { Check, Minus } from 'lucide-react';
 import { Donut, Legend, Reveal, Slide } from '../components/kit';
 import {
-  LLA_ACCESS, LLA_ACHIEVEMENTS, LLA_ADMIN_MODULES, LLA_AWS, LLA_CHALLENGES, LLA_LAYERS, LLA_LEARNER_MODULES, LLA_META,
+  LLA_ACCESS, LLA_ACHIEVEMENTS, LLA_ADMIN_MODULES, LLA_AWS, LLA_LAYERS, LLA_LEARNER_MODULES, LLA_META,
   LLA_QA, LLA_SECURITY, LLA_STATUS, LLA_TOOLING,
 } from '../lla';
 import type { LlaState } from '../lla';
@@ -22,7 +22,7 @@ export function LlaOverview() {
       lede={LLA_META.stage}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 560 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label">Year-end status · {LLA_STATUS.length} workstreams</div>
             <div style={{ display: 'flex', justifyContent: 'center', margin: '30px 0 34px' }}>
               <Donut size={300} thickness={44} gap={3} segments={segs.map((s) => ({ value: s.v, color: s.c }))}>
@@ -34,7 +34,7 @@ export function LlaOverview() {
           </div>
         </Reveal>
         <Reveal delay={0.2} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label" style={{ marginBottom: 20 }}>What was delivered in 2026</div>
             <div className="col" style={{ gap: 0 }}>
               {LLA_ACHIEVEMENTS.map((a, i) => (
@@ -54,7 +54,7 @@ export function LlaOverview() {
 /* ============================================================ LLA MODULES */
 function ModuleList({ title, tone, rows }: { title: string; tone: string; rows: [string, string][] }) {
   return (
-    <div className="panel" style={{ height: 700, padding: '24px 34px' }}>
+    <div className="panel" style={{ height: 768, padding: '24px 34px' }}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
         <h3 className="h3" style={{ fontSize: 44 }}>{title}</h3>
         <span className={`tag ${tone}`}>{rows.length} modules</span>
@@ -74,7 +74,7 @@ function ModuleList({ title, tone, rows }: { title: string; tone: string; rows: 
 export function LlaModules() {
   return (
     <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Two sides, <em>one platform</em></>}
-      lede="Learners study and practice. Administrators build and monitor. Both run on the same API.">
+      lede="Learner and administrator tools share one API.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ flex: 1 }}><ModuleList title="Learner" tone="mint" rows={LLA_LEARNER_MODULES} /></Reveal>
         <Reveal delay={0.2} style={{ flex: 1 }}><ModuleList title="Administration" tone="gold" rows={LLA_ADMIN_MODULES} /></Reveal>
@@ -88,10 +88,10 @@ export function LlaArchitecture() {
   const links = ['REST · JSON · JWT', 'JPA · SQL'];
   return (
     <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Architecture &amp; <em>hosting plan</em></>}
-      lede="Three layers today. The AWS plan below is a proposal, not a completed deployment.">
+      lede="Current architecture and proposed AWS hosting.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 960 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="label" style={{ marginBottom: 18 }}>Application stack</div>
             {LLA_LAYERS.map((l, i) => (
               <div key={l.id}>
@@ -117,7 +117,7 @@ export function LlaArchitecture() {
           </div>
         </Reveal>
         <Reveal delay={0.2} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <div className="label">Proposed AWS hosting</div>
               <span className="tag gold">Proposed</span>
@@ -141,10 +141,10 @@ export function LlaAccess() {
     v === 'yes' ? <Check size={22} color="var(--mint)" strokeWidth={3} /> : v === 'no' ? <Minus size={22} color="var(--ink3)" /> : <span className="tag" style={{ fontSize: 12, padding: '2px 10px' }}>{v}</span>;
   return (
     <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Access, security &amp; <em>quality</em></>}
-      lede="Role-based access keeps authoring with administrators and practice with learners.">
+      lede="Permissions by role and current security controls.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 930 }}>
-          <div className="panel" style={{ height: 700, padding: '24px 30px' }}>
+          <div className="panel" style={{ height: 768, padding: '24px 30px' }}>
             <table className="tbl" style={{ fontSize: 19 }}>
               <thead><tr><th>Capability</th><th style={{ textAlign: 'center' }}>Administrator</th><th style={{ textAlign: 'center' }}>Learner</th></tr></thead>
               <tbody>
@@ -161,7 +161,7 @@ export function LlaAccess() {
         </Reveal>
         <div className="col" style={{ flex: 1, gap: 24 }}>
           <Reveal delay={0.2}>
-            <div className="panel" style={{ height: 290 }}>
+            <div className="panel" style={{ height: 324 }}>
               <div className="label">Security controls in place</div>
               <div className="col" style={{ gap: 10, marginTop: 14 }}>
                 {LLA_SECURITY.map((s) => (
@@ -171,7 +171,7 @@ export function LlaAccess() {
             </div>
           </Reveal>
           <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 386 }}>
+            <div className="panel" style={{ height: 420 }}>
               <div className="row" style={{ gap: 22, alignItems: 'center' }}>
                 <div className="big" style={{ fontSize: 104 }}>{LLA_QA.tests}</div>
                 <div className="p" style={{ fontSize: 20 }}>backend tests passing in a previous audit</div>
@@ -202,10 +202,10 @@ export function LlaStatus() {
   const rest = LLA_STATUS.filter((s) => s.state !== 'implemented');
   return (
     <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Year-end <em>status board</em></>}
-      lede={`As of ${LLA_META.asOf}: everything on the left is built; everything on the right stands between us and launch.`}>
+      lede={`Status as of ${LLA_META.asOf}.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}><div className="label">Delivered</div><span className="tag mint">{done.length} implemented</span></div>
             {done.map((s) => (
               <div key={s.name} className="row" style={{ gap: 16, alignItems: 'center', padding: '14px 0', fontSize: 21 }}>
@@ -215,7 +215,7 @@ export function LlaStatus() {
           </div>
         </Reveal>
         <Reveal delay={0.2} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 700 }}>
+          <div className="panel" style={{ height: 768 }}>
             <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}><div className="label">Remaining</div><span className="tag gold">{rest.length} open</span></div>
             {rest.map((s) => (
               <div key={s.name} className="row" style={{ gap: 14, alignItems: 'center', padding: '6px 0' }}>
@@ -233,29 +233,3 @@ export function LlaStatus() {
     </Slide>
   );
 }
-
-/* ======================================================== LLA CHALLENGES */
-export function LlaChallenges() {
-  const tone = { addressed: 'mint', progress: 'gold', open: 'blue' } as const;
-  const label = { addressed: 'Addressed', progress: 'In progress', open: 'Open' } as const;
-  return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Challenges, <em>and how we met them</em></>}
-      lede="Eight obstacles, three resolved. The open items are decisions and content, not code.">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gridTemplateRows: '1fr 1fr', gap: 24, height: 700 }}>
-        {LLA_CHALLENGES.map((c, i) => (
-          <Reveal key={c.name} delay={0.05 + i * 0.07}>
-            <div className="panel" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-                <span className="mono" style={{ color: 'var(--gold-ink)', fontSize: 22 }}>{String(i + 1).padStart(2, '0')}</span>
-                <span className={`tag ${tone[c.status]}`}>{label[c.status]}</span>
-              </div>
-              <h3 className="h3" style={{ fontSize: 34, marginTop: 14 }}>{c.name}</h3>
-              <p className="p" style={{ fontSize: 19, marginTop: 14 }}>{c.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Slide>
-  );
-}
-

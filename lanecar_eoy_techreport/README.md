@@ -2,7 +2,7 @@
 
 | Route | What it is |
 |---|---|
-| `/` | **IT Year-End Report 2026** (37 slides) |
+| `/` | **IT Year-End Report 2026** (41 slides) |
 | `/2025` | Last year's report, unchanged |
 | `/lead`, `/trifold`, `/transitionmain`, `/transitionmin` | Existing marketing pages, unchanged |
 

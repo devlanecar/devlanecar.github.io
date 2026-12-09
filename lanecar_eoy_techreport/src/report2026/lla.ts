@@ -139,17 +139,6 @@ export const LLA_STATUS: { name: string; state: LlaState; note?: string }[] = [
   { name: 'Production release', state: 'pending' },
 ];
 
-export const LLA_CHALLENGES: { name: string; text: string; status: 'addressed' | 'progress' | 'open' }[] = [
-  { name: 'Curriculum availability', text: 'Sourcing licensed, structured content needs review. Builders and external-resource research support future population.', status: 'open' },
-  { name: 'Database connectivity & schema', text: 'Cloud connectivity and schema compatibility needed configuration refinement. Clean production initialization still required.', status: 'progress' },
-  { name: 'Frontend / backend integration', text: 'Separate technologies raised auth and session questions. Addressed with REST APIs, JWT and centralized configuration.', status: 'addressed' },
-  { name: 'Audio & multimedia', text: 'Browser recording and validation are done. Persistent cloud storage is still to be integrated and verified.', status: 'progress' },
-  { name: 'Content administration', text: 'Many lesson and question formats outgrew simple forms. Visual builders, previews and ordering simplified it.', status: 'addressed' },
-  { name: 'Responsive usability', text: 'Different screen sizes required layout and navigation refinement. Responsive improvements shipped.', status: 'addressed' },
-  { name: 'Deployment infrastructure', text: 'Hosting, networking, security and storage must be coordinated. An AWS working plan lists dependencies and acceptance checks.', status: 'progress' },
-  { name: 'Brand & domain selection', text: 'Names and domain availability need approval and verification. A shortlist is with management.', status: 'open' },
-];
-
 export const LLA_BENEFITS = [
   'Central control of language-learning activity and educational resources',
   'Greater flexibility in delivering structured digital education',

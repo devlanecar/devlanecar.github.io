@@ -105,7 +105,6 @@ export function Slide({
 export function Foot({ index, total }: { index: number; total: number }) {
   return (
     <div className="r26-foot">
-      <span>FCCS &amp; La Necar · IT Year-End Report 2026</span>
       <span className="pg">
         {String(index + 1).padStart(2, '0')} <span>/ {String(total).padStart(2, '0')}</span>
       </span>
@@ -202,6 +201,7 @@ export interface Seg {
   value: number;
   color: string;
   label?: string;
+  href?: string;
 }
 
 /** SVG donut/ring. `total` lets a single segment act as a percentage ring. */
@@ -238,6 +238,13 @@ export function Donut({
           const len = Math.max(0, (s.value / sum) * C - gap);
           const off = (acc / sum) * C;
           acc += s.value;
+          const transition = exporting ? 'none' : `stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1) ${delay + i * 0.12}s`;
+          if (s.href && len > 0) {
+            const point = (distance: number) => `${size / 2 + r * Math.cos(distance / r)} ${size / 2 + r * Math.sin(distance / r)}`;
+            const arc = <path d={`M ${point(off)} A ${r} ${r} 0 ${len > C / 2 ? 1 : 0} 1 ${point(off + Math.min(len, C - 0.01))}`}
+              fill="none" stroke={s.color} strokeWidth={thickness} strokeDasharray={`${entered ? len : 0} ${C}`} style={{ transition }} />;
+            return exporting ? <g key={i}>{arc}</g> : <a key={i} className="r26-donut-link" href={s.href} aria-label={s.label}>{arc}</a>;
+          }
           return (
             <circle
               key={i}
@@ -250,13 +257,13 @@ export function Donut({
               strokeLinecap="butt"
               strokeDasharray={`${entered ? len : 0} ${C}`}
               strokeDashoffset={-off}
-              style={{ transition: exporting ? 'none' : `stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1) ${delay + i * 0.12}s` }}
+              style={{ transition }}
             />
           );
         })}
       </svg>
       {children ? (
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center' }}>
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center' }}>
           {children}
         </div>
       ) : null}

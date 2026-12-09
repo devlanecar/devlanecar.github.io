@@ -185,8 +185,27 @@ const pages = [...pageMap.values()]
   }))
   .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
 
+function pageGroup(path) {
+  if (path === '/') return 'Home';
+  if (/^\/(location\/|new-jersey$|pennsylvania$)/.test(path)) return 'Locations';
+  if (/^\/(services(?:\/|$)|transportation-management$|idd-travel-assistance$|medical-delivery$|elderly-care-transport$|ride$|airport-booking$)/.test(path)) return 'Transportation & care';
+  if (/^\/(warehouse-solutions|customized-solutions|technology-integration|springlogistics|summer-logistics)$/.test(path)) return 'Logistics solutions';
+  if (/^\/(about|contact|reviews|careers)$/.test(path)) return 'Company & contact';
+  return 'Resources & policies';
+}
+const pageGroups = new Map();
+for (const page of pages) {
+  const label = pageGroup(page.path);
+  const group = pageGroups.get(label) ?? { label, clicks: 0, impressions: 0, pages: 0 };
+  group.clicks += page.clicks;
+  group.impressions += page.impressions;
+  group.pages++;
+  pageGroups.set(label, group);
+}
+const pageTotals = { clicks: sum(pages.map((p) => p.clicks)), impressions: sum(pages.map((p) => p.impressions)) };
+
 // Queries
-const BRAND_RE = /^(la ?necar|lanecar|necar logistics|nectar logistics)/;
+const BRAND_RE = /^(la ?necar|necar logistics|nectar logistics|lecar logistics)/i;
 const queriesAll = parseCsv(read(GSC, 'Queries.csv')).map((r) => ({
   q: r['Top queries'], clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position),
   brand: BRAND_RE.test(r['Top queries']),
@@ -200,6 +219,8 @@ const queries = {
   brandImpressions: sum(brandQ.map((q) => q.impressions)),
   brand: brandQ.sort((a, b) => b.clicks - a.clicks),
   topNonBrandByImpressions: [...nonBrandQ].sort((a, b) => b.impressions - a.impressions).slice(0, 8),
+  topServiceQueries: nonBrandQ.filter((q) => /healthcare|pharma|medical|patient|wheelchair|nemt|transport|warehouse|distribution|elderly/i.test(q.q))
+    .sort((a, b) => b.impressions - a.impressions).slice(0, 5),
 };
 
 // Illustrative CTR-uplift scenario: pages ranking in the top 5 but converting <3%
@@ -227,6 +248,8 @@ const laNecar = {
   regions,
   devices,
   pages,
+  pageGroups: [...pageGroups.values()].sort((a, b) => b.impressions - a.impressions),
+  pageTotals,
   pageUrlEntries: pageRaw.length,
   queries,
   underperformers,

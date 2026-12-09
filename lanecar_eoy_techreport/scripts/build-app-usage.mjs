@@ -25,11 +25,13 @@ function latestExport(root, app, filePattern) {
   return join(folder, file);
 }
 
-function summarize(rows, { time, feature, features, actions }) {
+function summarize(rows, { time, feature, features, actions, roles }) {
   const days = new Set();
   const months = new Map();
   const groups = new Map();
   const actionTotals = new Map(actions.map(([label]) => [label, 0]));
+  const roleTotals = new Map();
+  let unlabeledEvents = 0;
   let events = 0;
 
   for (const row of rows) {
@@ -48,6 +50,12 @@ function summarize(rows, { time, feature, features, actions }) {
     groups.set(label, group);
     days.add(day);
     months.set(month, (months.get(month) ?? 0) + 1);
+    const rawRole = row.Role?.trim().toLowerCase();
+    if (!rawRole) unlabeledEvents++;
+    else {
+      const role = roles.get(rawRole) ?? 'Other labeled roles';
+      roleTotals.set(role, (roleTotals.get(role) ?? 0) + 1);
+    }
     for (const [name, matches] of actions) {
       if (matches(row)) actionTotals.set(name, actionTotals.get(name) + 1);
     }
@@ -71,6 +79,8 @@ function summarize(rows, { time, feature, features, actions }) {
     months: monthly,
     features: [...groups].map(([label, group]) => ({ label, events: group.events, activeDays: group.days.size }))
       .sort((a, b) => b.events - a.events || a.label.localeCompare(b.label)),
+    roles: [...roleTotals].map(([label, count]) => ({ label, events: count })).sort((a, b) => b.events - a.events || a.label.localeCompare(b.label)),
+    unlabeledEvents,
     actions: [...actionTotals].map(([label, count]) => ({ label, events: count })),
   };
 }
@@ -88,6 +98,11 @@ export function refreshAppUsage(source, output, parseCsv) {
   const usage = {
     chepperd: summarize(read(chepperd), {
       time: 'Time', feature: 'Module', features: CHEPPERD_FEATURES,
+      roles: new Map([
+        ['super admin', 'Super Admin'], ['superadmin', 'Super Admin'], ['staff', 'Staff'], ['owner', 'Owner'],
+        ['it specialist', 'IT Specialist'], ['intake personnel', 'Intake Personnel'], ['supervisor', 'Supervisor'],
+        ['bcba', 'BCBA'], ['audit specialist', 'Audit Specialist'],
+      ]),
       actions: [
         ['Intake versions created', (r) => r.Module === 'intake' && r.Event === 'version.created'],
         ['Intake records created', (r) => r.Module === 'intake' && r.Event === 'record.created'],
@@ -97,6 +112,11 @@ export function refreshAppUsage(source, output, parseCsv) {
     }),
     scimik: summarize(read(scimik), {
       time: 'Created At (UTC)', feature: 'Table Name', features: SCIMIK_FEATURES,
+      roles: new Map([
+        ['intake', 'Intake'], ['super admin', 'Super Admin'], ['fleets', 'Fleet'], ['customer service', 'Customer Service'],
+        ['admin', 'Admin'], ['surveillance', 'Surveillance'], ['owner', 'Owner'], ['member health', 'Member Health'],
+        ['incident', 'Incident'], ['human resource', 'Human Resources'],
+      ]),
       actions: [
         ['SDR records created', (r) => r['Table Name'] === 'sdr' && r['Activity Type'] === 'CREATE'],
         ['ISP records created', (r) => r['Table Name'] === 'isp' && r['Activity Type'] === 'CREATE'],

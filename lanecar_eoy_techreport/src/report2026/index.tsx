@@ -14,14 +14,14 @@ import type { ThemeName } from './theme';
 const W = 1920;
 const H = 1080;
 const MAX_VIEWER_WIDTH = 2400;
-const THEME_KEY = 'lanecar-r26-theme';
+const THEME_KEY = 'lanecar-r26-color-mode';
 
 function initialTheme(): ThemeName {
   try {
     const s = localStorage.getItem(THEME_KEY);
     if (s === 'dark' || s === 'light') return s;
   } catch { /* storage unavailable */ }
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'light';
 }
 const hashIndex = () => {
   const n = parseInt(window.location.hash.replace('#', ''), 10);
@@ -79,7 +79,8 @@ export default function Report2026() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (job) return;
+      if (e.defaultPrevented || job || document.querySelector('.r26-dialog[open]')) return;
+      if (e.key === ' ' && e.target instanceof Element && e.target.closest('button, a')) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(index + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
       else if (e.key === 'Home') go(0);
@@ -122,7 +123,7 @@ export default function Report2026() {
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
   return (
     <div className="r26-viewer" data-theme={theme}
-      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchStart={(e) => { touch.current = (e.target as Element).closest('dialog') ? null : e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touch.current === null) return;
         const dx = e.changedTouches[0].clientX - touch.current;
@@ -196,10 +197,10 @@ export default function Report2026() {
       ) : null}
 
       <div className="r26-bar">
-        <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+        <div className="row r26-pagination">
           <button className="r26-btn icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><ChevronLeft size={20} /></button>
           <button className="r26-btn icon" onClick={() => go(index + 1)} disabled={index === SLIDES.length - 1} aria-label="Next slide"><ChevronRight size={20} /></button>
-          <span style={{ fontSize: 14, marginLeft: 8, minWidth: 64 }}>
+          <span className="r26-slide-count">
             {String(index + 1).padStart(2, '0')} / {SLIDES.length}
           </span>
         </div>
@@ -209,8 +210,7 @@ export default function Report2026() {
               style={{ marginRight: s.section !== SLIDES[i + 1]?.section ? 8 : 0 }} />
           ))}
         </div>
-        <div className="row" style={{ gap: 8, alignItems: 'center' }}>
-          <span style={{ fontSize: 14, opacity: 0.7, maxWidth: 260, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} className="r26-hide-sm">{SLIDES[index].title}</span>
+        <div className="row r26-actions">
           <button className="r26-btn icon" onClick={() => setOverview((o) => !o)} aria-label="Slide overview (G)" title="Overview (G)"><Grid3x3 size={18} /></button>
           <button className="r26-btn icon" onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} aria-label="Toggle light and dark mode (T)" title="Light / dark (T)">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}

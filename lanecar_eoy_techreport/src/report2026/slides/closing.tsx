@@ -1,26 +1,27 @@
+import { ArrowRight, BookOpen, Cloud, Cpu, Globe2, PanelsTopLeft, Plug, Printer, Server, Wifi, Zap } from 'lucide-react';
 import { Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import { APP_USAGE, HW, LN } from '../data';
 
-const LANES = ['Q1 2027', 'Q2 2027', 'Second half of 2027'];
+const LANES = [['Q1', 'Prepare and repair'], ['Q2', 'Build and measure'], ['H2', 'Release and review']];
 const TRACKS = [
   {
-    name: 'Websites',
+    name: 'Websites', icon: Globe2,
     items: [
-      ['Redirect 404s and unpublish template pages', 'Configure GA4 key events and review automated traffic'],
+      ['Redirect 404s and unpublish template pages', 'Set up GA4 events for inquiries and forms'],
       ['Rewrite snippets on ' + LN.underperformers.length + ' high-ranking pages', 'Tag newsletter and QR links'],
       ['Create content for healthcare and pharma logistics searches', 'Refresh or retire seasonal pages'],
     ],
   },
   {
-    name: 'Software',
+    name: 'Software', icon: PanelsTopLeft,
     items: [
       ['Approve the learning app brand and domain', 'Source official English and Spanish curricula'],
       ['Prepare AWS hosting, persistent media, monitoring, and backups', 'Confirm audit reporting for both operational apps'],
-      ['Run acceptance testing and release the learning app', 'Track delivery and adoption of HR Management'],
+      ['Run acceptance testing and release the learning app', 'Review adoption of Scimik and Chepperd360'],
     ],
   },
   {
-    name: 'Hardware',
+    name: 'Hardware', icon: Printer,
     items: [
       ['Check printers with expiring email jobs', 'Configure Scan to Cloud on the new Union City printer'],
       ['Review monthly Epson exports', 'Review ' + HW.devicesNoEpsonActivity + ' devices with no cloud activity'],
@@ -31,21 +32,23 @@ const TRACKS = [
 
 export function Roadmap() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title="2027 priorities" lede="Proposed timing is subject to approvals and content readiness.">
-      <div className="r26-roadmap">
-        <div />
-        {LANES.map((lane) => <div key={lane} className="label">{lane}</div>)}
-        {TRACKS.map((track, row) => (
-          <div key={track.name} className="r26-roadmap-row">
-            <h3 className="h3">{track.name}</h3>
-            {track.items.map((items, column) => (
-              <Reveal key={LANES[column]} delay={0.1 + row * 0.1 + column * 0.06}>
-                <ul className="panel">
-                  {items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+    <Slide section="04" sectionLabel="Outlook" title="2027 priorities">
+      <div className="r26-plan">
+        {LANES.map(([period, title], column) => (
+          <Reveal key={period} delay={column * 0.12}>
+            <section className="panel r26-plan-phase">
+              <div className="r26-plan-heading"><span>{period}</span><h3 className="h3">{title}</h3></div>
+              {TRACKS.map(({ name, icon: Icon, items }) => (
+                <div className="r26-plan-work" key={name}>
+                  <Icon aria-hidden="true" size={32} />
+                  <div>
+                    <div className="label">{name}</div>
+                    <ul>{items[column].map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>
+                </div>
+              ))}
+            </section>
+          </Reveal>
         ))}
       </div>
     </Slide>
@@ -53,31 +56,88 @@ export function Roadmap() {
 }
 
 const CHALLENGES = [
-  ['Hardware costs', 'High-end hardware needed for special projects is a substantial cost when existing equipment cannot support the workload.'],
-  ['Connectivity costs', 'Reliable connectivity is an ongoing expense for day-to-day operations, deployments, and remote support.'],
-  ['Server management', 'Multiple server configurations and scheduled maintenance can require extended or late-night hours outside the standard workday.'],
+  { icon: Cpu, title: 'Hardware costs', text: 'Special projects can exceed the capacity of existing equipment and require higher-spec hardware.' },
+  { icon: Wifi, title: 'Connectivity costs', text: 'Reliable connectivity is an ongoing cost for operations, deployments, and remote support.' },
+  { icon: Server, title: 'Server management', text: 'Multiple configurations and maintenance windows can require work outside regular office hours.' },
+  { icon: BookOpen, title: 'Curriculum and content', text: 'The Language Learning App needs licensed, structured English and Spanish curricula and lesson content before launch.' },
 ];
 
-export function Budget() {
+export function Challenges() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title="Challenges and funding">
-      <div className="r26-technology">
-        {CHALLENGES.map(([title, text], i) => (
-          <Reveal key={title} delay={i * 0.12}>
+    <Slide section="04" sectionLabel="Outlook" title="Challenges">
+      <div className="r26-challenges-grid">
+        {CHALLENGES.map(({ icon: Icon, title, text }, i) => (
+          <Reveal key={title} delay={i * 0.09}>
             <section className="panel r26-challenge">
+              <Icon size={42} aria-hidden="true" />
               <h3 className="h3">{title}</h3>
               <p className="p">{text}</p>
             </section>
           </Reveal>
         ))}
       </div>
-      <Reveal delay={0.4}>
-        <section className="panel r26-budget">
-          <div className="label">Proposition</div>
-          <h3 className="h3">Set a dedicated budget for special IT projects</h3>
-          <p className="p">Plan for hardware, connectivity, server administration, and after-hours implementation when each project is approved.</p>
-        </section>
-      </Reveal>
+    </Slide>
+  );
+}
+
+const DEVELOPMENT_COSTS = [
+  { icon: Zap, title: 'Power', detail: 'Electricity and backup power' },
+  { icon: Wifi, title: 'Data', detail: 'Internet and mobile connectivity' },
+  { icon: Server, title: 'Servers', detail: 'Setup, maintenance, and issue resolution' },
+  { icon: Plug, title: 'Third-party services', detail: 'Licences, APIs, and test services' },
+  { icon: Cloud, title: 'Cloud', detail: 'Compute, storage, and test environments' },
+  { icon: Cpu, title: 'Hardware', detail: 'Workstations and test devices' },
+];
+
+const BUDGET_STEPS = [
+  ['Scope the work', 'Estimate costs against the project’s goals and milestones.'],
+  ['Approve the budget', 'Agree on funding and assign an owner at kickoff.'],
+  ['Build and test', 'Provide resources and track one-time and recurring costs.'],
+  ['Review at staging', 'Check delivery readiness and confirm ongoing costs.'],
+];
+
+export function ProjectBudget() {
+  return (
+    <Slide section="04" sectionLabel="Outlook · Budget proposal"
+      title={<span className="r26-budget-title"><span>WHAT WE RECOMMEND:</span> EACH SOFTWARE PROJECT NEED ITS BUDGET</span>}>
+      <div className="r26-project-budget">
+        <Reveal>
+          <section className="panel r26-development-costs">
+            <div className="r26-development-heading">
+              <h3 className="h3">Costs before staging</h3>
+              <p className="p">Budget project expenses alongside staff time.</p>
+            </div>
+            <ul>
+              {DEVELOPMENT_COSTS.map(({ icon: Icon, title, detail }) => (
+                <li key={title}>
+                  <Icon size={28} aria-hidden="true" />
+                  <strong>{title}</strong>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+        <ol className="r26-budget-flow" aria-label="Project budget workflow">
+          {BUDGET_STEPS.map(([title, detail], i) => (
+            <li key={title}>
+              <Reveal delay={0.12 + i * 0.08}>
+                <div className="panel r26-budget-step">
+                  <h3 className="h3">{title}</h3>
+                  <p className="p">{detail}</p>
+                </div>
+              </Reveal>
+              {i < BUDGET_STEPS.length - 1 ? <ArrowRight size={26} aria-hidden="true" /> : null}
+            </li>
+          ))}
+        </ol>
+        <Reveal delay={0.44}>
+          <div className="r26-budget-outcome">
+            <strong>Why it matters</strong>
+            <span>Protect delivery time, make testing reliable, and give leadership visibility into the cost of operating each application.</span>
+          </div>
+        </Reveal>
+      </div>
     </Slide>
   );
 }
@@ -118,8 +178,8 @@ export function Team() {
 export function Sources() {
   const { chepperd, scimik } = APP_USAGE;
   const rows = [
-    ['FCCS website', 'Google Analytics 4, 1 Jan to 7 Dec 2026', 'Counts users, sessions and views. No key events configured. City-level cloud traffic is indicative.'],
-    ['La Necar website', 'Google Search Console, ' + LN.period.start + ' to ' + LN.period.end, 'Search impressions and clicks measure search activity. Page variants were merged. Query data is privacy-filtered.'],
+    ['FCCS website', 'Google Analytics 4, 1 Jan to 7 Dec 2026', 'Counts users, sessions and page views from the GA4 export.'],
+    ['La Necar website', 'Google Search Console, ' + LN.period.start + ' to ' + LN.period.end, 'Property and page totals use different aggregation. Query data is privacy-filtered.'],
     ['Chepperd360', 'Audit export, ' + chepperd.start + ' to ' + chepperd.end + ' UTC', 'Events grouped by module. Repeated versions, batch work, and system activity can add multiple events per record.'],
     ['Scimik', 'Audit export, ' + scimik.start + ' to ' + scimik.end + ' UTC', 'Events grouped by audited feature. Import batches can produce many record-level events. Interface screenshots confirm feature labels.'],
     ['Language Learning App', 'IT status report, 7 Dec 2026', 'The AWS architecture is proposed. The 119 passing tests were reported by an earlier audit.'],
@@ -153,7 +213,6 @@ export function Closing() {
       <div className="r26-divider-copy">
         <Reveal><h2>Thank you</h2></Reveal>
         <Reveal delay={0.2}><p className="p">IT Department</p></Reveal>
-        <Reveal delay={0.35}><a href="mailto:dev@lanecarlogistics.com">dev@lanecarlogistics.com</a></Reveal>
       </div>
       <Foot index={index} total={total} />
     </div>

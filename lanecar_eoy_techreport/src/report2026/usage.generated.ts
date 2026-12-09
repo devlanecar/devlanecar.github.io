@@ -80,6 +80,41 @@ export const APP_USAGE = {
         "activeDays": 1
       }
     ],
+    "roles": [
+      {
+        "label": "Super Admin",
+        "events": 118
+      },
+      {
+        "label": "Staff",
+        "events": 45
+      },
+      {
+        "label": "Owner",
+        "events": 9
+      },
+      {
+        "label": "IT Specialist",
+        "events": 6
+      },
+      {
+        "label": "Intake Personnel",
+        "events": 5
+      },
+      {
+        "label": "Supervisor",
+        "events": 3
+      },
+      {
+        "label": "Audit Specialist",
+        "events": 1
+      },
+      {
+        "label": "BCBA",
+        "events": 1
+      }
+    ],
+    "unlabeledEvents": 1231,
     "actions": [
       {
         "label": "Intake versions created",
@@ -184,6 +219,49 @@ export const APP_USAGE = {
         "activeDays": 1
       }
     ],
+    "roles": [
+      {
+        "label": "Intake",
+        "events": 3012
+      },
+      {
+        "label": "Super Admin",
+        "events": 312
+      },
+      {
+        "label": "Fleet",
+        "events": 207
+      },
+      {
+        "label": "Customer Service",
+        "events": 18
+      },
+      {
+        "label": "Admin",
+        "events": 12
+      },
+      {
+        "label": "Surveillance",
+        "events": 10
+      },
+      {
+        "label": "Owner",
+        "events": 8
+      },
+      {
+        "label": "Incident",
+        "events": 2
+      },
+      {
+        "label": "Member Health",
+        "events": 2
+      },
+      {
+        "label": "Human Resources",
+        "events": 1
+      }
+    ],
+    "unlabeledEvents": 0,
     "actions": [
       {
         "label": "SDR records created",
