@@ -1,69 +1,48 @@
 import { Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
-import { FC, HW, LN } from '../data';
-import { fmt } from '../theme';
+import { APP_USAGE, HW, LN } from '../data';
 
-/* ================================================================ ROADMAP */
-const LANES = [
-  { k: 'Now', sub: 'Q1 2027', tone: 'gold' },
-  { k: 'Next', sub: 'Q2 2027', tone: 'blue' },
-  { k: 'Later', sub: 'H2 2027', tone: 'mint' },
-];
-const TRACKS: { name: string; items: string[][] }[] = [
+const LANES = ['Q1 2027', 'Q2 2027', 'Second half of 2027'];
+const TRACKS = [
   {
-    name: 'Web',
+    name: 'Websites',
     items: [
-      ['Redirect 404s; unpublish template pages', 'Define GA4 key events; filter bot traffic'],
-      [`Rewrite titles and snippets on ${LN.underperformers.length} top-5 pages (≈ +${LN.upliftClicks} clicks)`, 'Tag newsletter and QR links'],
-      ['Content for non-brand demand (healthcare, pharma logistics)', 'Refresh or retire seasonal pages'],
+      ['Redirect 404s and unpublish template pages', 'Configure GA4 key events and review automated traffic'],
+      ['Rewrite snippets on ' + LN.underperformers.length + ' high-ranking pages', 'Tag newsletter and QR links'],
+      ['Create content for healthcare and pharma logistics searches', 'Refresh or retire seasonal pages'],
     ],
   },
   {
     name: 'Software',
     items: [
-      ['Approve brand and domain; confirm GitHub repos', 'Source official EN/ES curricula'],
-      ['AWS build: persistent media, clean database', 'HTTPS, monitoring, backups'],
-      ['UAT, content population, production release', 'Supply 2026 status for EMS / Fleet'],
+      ['Approve the learning app brand and domain', 'Source official English and Spanish curricula'],
+      ['Prepare AWS hosting, persistent media, monitoring, and backups', 'Confirm audit reporting for both operational apps'],
+      ['Run acceptance testing and release the learning app', 'Track delivery and adoption of HR Management'],
     ],
   },
   {
     name: 'Hardware',
     items: [
-      ['On-site check of 5 printers with expiring jobs', 'Set up Scan to Cloud on the new Union City printer'],
-      ['Monthly Epson log export', 'Decide fate of 2 inactive devices'],
-      ['Consider fleet-wide print and copy tracking'],
+      ['Check printers with expiring email jobs', 'Configure Scan to Cloud on the new Union City printer'],
+      ['Review monthly Epson exports', 'Review ' + HW.devicesNoEpsonActivity + ' devices with no cloud activity'],
+      ['Assess tracking for local printing and copying'],
     ],
   },
 ];
 
 export function Roadmap() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title={<>2027 <em>priorities</em></>} lede="Proposed sequencing for management review. Timing is indicative and depends on approvals and content.">
-      <div className="row" style={{ paddingLeft: 190, gap: 20, marginBottom: 16 }}>
-        {LANES.map((l) => (
-          <div key={l.k} style={{ flex: 1 }} className="row">
-            <span className={`tag ${l.tone}`} style={{ fontSize: 17 }}>{l.k} · {l.sub}</span>
-          </div>
-        ))}
-      </div>
-      <div className="col" style={{ gap: 20 }}>
-        {TRACKS.map((t, r) => (
-          <div key={t.name} className="row" style={{ gap: 20, height: 200 }}>
-            <Reveal delay={0.1 + r * 0.12} style={{ width: 170, flex: 'none' }}>
-              <div style={{ height: 200, display: 'flex', alignItems: 'center' }}>
-                <div className="h3" style={{ fontSize: 52 }}>{t.name}</div>
-              </div>
-            </Reveal>
-            {t.items.map((cell, c) => (
-              <Reveal key={c} delay={0.2 + r * 0.12 + c * 0.08} style={{ flex: 1 }}>
-                <div className="panel" style={{ height: 200, padding: '22px 26px' }}>
-                  <div className="col" style={{ gap: 12 }}>
-                    {cell.map((x) => (
-                      <div key={x} className="row" style={{ gap: 10, fontSize: 21, lineHeight: 1.3 }}>
-                        <span style={{ color: 'var(--gold)' }}>›</span><span>{x}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+    <Slide section="04" sectionLabel="Outlook" title="2027 priorities" lede="Proposed timing is subject to approvals and content readiness.">
+      <div className="r26-roadmap">
+        <div />
+        {LANES.map((lane) => <div key={lane} className="label">{lane}</div>)}
+        {TRACKS.map((track, row) => (
+          <div key={track.name} className="r26-roadmap-row">
+            <h3 className="h3">{track.name}</h3>
+            {track.items.map((items, column) => (
+              <Reveal key={LANES[column]} delay={0.1 + row * 0.1 + column * 0.06}>
+                <ul className="panel">
+                  {items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </Reveal>
             ))}
           </div>
@@ -73,75 +52,110 @@ export function Roadmap() {
   );
 }
 
-/* ================================================================ SOURCES */
-export function Sources() {
-  const rows: [string, string, string][] = [
-    ['La Necar website', `Google Search Console · ${LN.period.start} → ${LN.period.end}`, 'Search data only (clicks, impressions, CTR, position). Not visits. Page list merged across slash variants. Queries are privacy-filtered.'],
-    ['FCCS website', 'Google Analytics 4 · 1 Jan → 7 Dec 2026', 'Users, sessions, views. Key events not configured. City-level geography only; cloud-hub flag is indicative.'],
-    ['Language Learning App', 'IT status report · as of 7 Dec 2026', 'Status is the developer’s own. The 119-test result is from an earlier audit. AWS plan is a proposal.'],
-    ['EMS / Fleet platform', '2025 year-end report', 'Carried forward. No 2026 update was in the source pack.'],
-    ['Epson fleet', 'Epson Connect portal · logs read 7 Dec 2026', `Cloud services only (Scan to Cloud, Email Print). Scan log keeps the latest 200 entries per device; Email Print log starts 7 Oct. Dates in Pacific Time.`],
-  ];
+const CHALLENGES = [
+  ['Hardware costs', 'High-end hardware needed for special projects is a substantial cost when existing equipment cannot support the workload.'],
+  ['Connectivity costs', 'Reliable connectivity is an ongoing expense for day-to-day operations, deployments, and remote support.'],
+  ['Server management', 'Multiple server configurations and scheduled maintenance can require extended or late-night hours outside the standard workday.'],
+];
+
+export function Budget() {
   return (
-    <Slide section="05" sectionLabel="Appendix" title={<>Sources &amp; <em>data notes</em></>} lede="Where every figure comes from, and what each source cannot tell us.">
-      <Reveal>
-        <div className="panel" style={{ height: 520, padding: '10px 34px' }}>
-          <table className="tbl" style={{ fontSize: 19 }}>
-            <thead><tr><th style={{ padding: '22px 0 12px' }}>Area</th><th style={{ textAlign: 'left' }}>Source &amp; window</th><th style={{ textAlign: 'left' }}>Read with care</th></tr></thead>
-            <tbody>
-              {rows.map(([a, b, c]) => (
-                <tr key={a}>
-                  <td style={{ fontWeight: 600, verticalAlign: 'top', padding: '14px 0', width: 250 }}>{a}</td>
-                  <td style={{ textAlign: 'left', whiteSpace: 'normal', verticalAlign: 'top', padding: '14px 18px', width: 440 }}>{b}</td>
-                  <td style={{ textAlign: 'left', whiteSpace: 'normal', verticalAlign: 'top', padding: '14px 0 14px 18px', color: 'var(--ink2)' }}>{c}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+    <Slide section="04" sectionLabel="Outlook" title="Challenges and funding">
+      <div className="r26-technology">
+        {CHALLENGES.map(([title, text], i) => (
+          <Reveal key={title} delay={i * 0.12}>
+            <section className="panel r26-challenge">
+              <h3 className="h3">{title}</h3>
+              <p className="p">{text}</p>
+            </section>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={0.4}>
+        <section className="panel r26-budget">
+          <div className="label">Proposition</div>
+          <h3 className="h3">Set a dedicated budget for special IT projects</h3>
+          <p className="p">Plan for hardware, connectivity, server administration, and after-hours implementation when each project is approved.</p>
+        </section>
       </Reveal>
-      <Reveal delay={0.2}>
-        <div className="row" style={{ gap: 24, marginTop: 24 }}>
-          <div className="panel" style={{ flex: 1, padding: '22px 30px', height: 176 }}>
-            <div className="label gold">No year-over-year</div>
-            <p className="p" style={{ fontSize: 19, marginTop: 10 }}>The 2025 report used WordPress site statistics; 2026 uses Search Console and GA4. The measures differ, so we do not compare them.</p>
-          </div>
-          <div className="panel" style={{ flex: 1, padding: '22px 30px', height: 176 }}>
-            <div className="label gold">Reproducible</div>
-            <p className="p" style={{ fontSize: 19, marginTop: 10 }}>Figures are generated from the raw exports by <span className="mono">npm run data:2026</span>. Refresh the files and rebuild to update this report.</p>
-          </div>
-        </div>
-      </Reveal>
-      <span style={{ display: 'none' }}>{fmt(FC.totals.views)}{HW.fleet.total}</span>
     </Slide>
   );
 }
 
-/* ================================================================ CLOSING */
+const TEAMS = [
+  { title: 'FCCS team', logo: 'fccs' as const, members: ['Michael Agbozo', 'Prince Awagah', 'Okikiolajesu Oyinlola', 'Ahmed Umoru'] },
+  { title: 'La Necar team', logo: 'lanecar' as const, members: ['Ricardo Carrasco', 'Oluwole Fasakin'] },
+];
+
+export function Team() {
+  return (
+    <Slide section="04" sectionLabel="Outlook" title="IT team">
+      <div className="r26-technology">
+        <Reveal>
+          <section className="panel r26-team">
+            <div className="r26-team-logo" />
+            <h3 className="h3">Leadership</h3>
+            <dl>
+              <div><dt>Team Lead</dt><dd>Elizabeth Youkedebah</dd></div>
+              <div><dt>Personal Assistant</dt><dd>Stephenie Depreye</dd></div>
+            </dl>
+          </section>
+        </Reveal>
+        {TEAMS.map((team, i) => (
+          <Reveal key={team.title} delay={0.15 + i * 0.15}>
+            <section className="panel r26-team">
+              <div className="r26-team-logo"><Logos items={[team.logo]} height={74} /></div>
+              <h3 className="h3">{team.title}</h3>
+              <ul>{team.members.map((member) => <li key={member}>{member}</li>)}</ul>
+            </section>
+          </Reveal>
+        ))}
+      </div>
+    </Slide>
+  );
+}
+
+export function Sources() {
+  const { chepperd, scimik } = APP_USAGE;
+  const rows = [
+    ['FCCS website', 'Google Analytics 4, 1 Jan to 7 Dec 2026', 'Counts users, sessions and views. No key events configured. City-level cloud traffic is indicative.'],
+    ['La Necar website', 'Google Search Console, ' + LN.period.start + ' to ' + LN.period.end, 'Search impressions and clicks measure search activity. Page variants were merged. Query data is privacy-filtered.'],
+    ['Chepperd360', 'Audit export, ' + chepperd.start + ' to ' + chepperd.end + ' UTC', 'Events grouped by module. Repeated versions, batch work, and system activity can add multiple events per record.'],
+    ['Scimik', 'Audit export, ' + scimik.start + ' to ' + scimik.end + ' UTC', 'Events grouped by audited feature. Import batches can produce many record-level events. Interface screenshots confirm feature labels.'],
+    ['Language Learning App', 'IT status report, 7 Dec 2026', 'The AWS architecture is proposed. The 119 passing tests were reported by an earlier audit.'],
+    ['Epson devices', 'Epson Connect logs read 7 Dec 2026', 'Scan to Cloud retains the last 200 entries per device. Email Print begins 7 Oct. Times are Pacific. Local printing and copying are outside the export.'],
+  ];
+  return (
+    <Slide section="05" sectionLabel="Appendix" title="Sources and data notes">
+      <Reveal>
+        <div className="panel r26-sources">
+          <table className="tbl">
+            <thead><tr><th>Full scope</th><th>Source and window</th><th>Interpretation</th></tr></thead>
+            <tbody>{rows.map(([area, source, notes]) => (
+              <tr key={area}><td>{area}</td><td>{source}</td><td>{notes}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </Reveal>
+      <Reveal delay={0.2}>
+        <p className="p r26-source-note">The 2025 website figures used WordPress statistics. This report uses GA4 and Search Console. App audit events measure logging volume and days with activity.</p>
+      </Reveal>
+    </Slide>
+  );
+}
+
 export function Closing() {
   const { index, total } = useSlideMeta();
   return (
-    <div style={{ position: 'absolute', inset: 0 }}>
-      <div className="r26-ghost" style={{ right: 60, bottom: -60, fontSize: 560 }}>2026</div>
-      <div style={{ position: 'absolute', left: 112, top: 72 }}><Logos items={['lanecar', 'fccs']} height={64} /></div>
-      <div style={{ position: 'absolute', left: 112, top: 340 }}>
-        <Reveal><div className="label gold" style={{ fontSize: 22 }}>End of report</div></Reveal>
-        <Reveal delay={0.15}>
-          <h2 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 220, lineHeight: 0.95, letterSpacing: '-0.02em', margin: '18px 0 0' }}>
-            Thank <em className="gold">you</em>
-          </h2>
-        </Reveal>
-        <Reveal delay={0.3}>
-          <p style={{ fontSize: 30, color: 'var(--ink2)', margin: '30px 0 0', maxWidth: 820, lineHeight: 1.4 }}>Questions, corrections and requests for deeper cuts of any figure are welcome.</p>
-        </Reveal>
-        <Reveal delay={0.45}>
-          <div className="row" style={{ gap: 14, marginTop: 36 }}>
-            <span className="tag gold" style={{ fontSize: 20, textTransform: 'none', letterSpacing: '0.04em' }}>dev@lanecarlogistics.com</span>
-            <span className="tag" style={{ fontSize: 20 }}>IT Department</span>
-          </div>
-        </Reveal>
+    <div className="r26-divider r26-closing">
+      <div className="r26-ghost" aria-hidden="true">2026</div>
+      <div className="r26-divider-logos"><Logos items={['fccs', 'lanecar']} height={64} /></div>
+      <div className="r26-divider-copy">
+        <Reveal><h2>Thank you</h2></Reveal>
+        <Reveal delay={0.2}><p className="p">IT Department</p></Reveal>
+        <Reveal delay={0.35}><a href="mailto:dev@lanecarlogistics.com">dev@lanecarlogistics.com</a></Reveal>
       </div>
-      <div style={{ position: 'absolute', left: 112, right: 112, bottom: 0 }}><Foot index={index} total={total} /></div>
+      <Foot index={index} total={total} />
     </div>
   );
 }

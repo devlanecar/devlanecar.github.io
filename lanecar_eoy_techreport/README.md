@@ -2,7 +2,7 @@
 
 | Route | What it is |
 |---|---|
-| `/` | **IT Year-End Report 2026** (this year's report, 32 slides) |
+| `/` | **IT Year-End Report 2026** (37 slides) |
 | `/2025` | Last year's report, unchanged |
 | `/lead`, `/trifold`, `/transitionmain`, `/transitionmin` | Existing marketing pages, unchanged |
 
@@ -54,14 +54,18 @@ npm run data:2026    # regenerates src/report2026/data.generated.ts
 Every figure that comes from an export is computed by that script. Narrative text on the
 Language Learning App slides comes from `src/report2026/lla.ts`.
 
+Chepperd360 and Scimik usage comes from the latest dated audit CSV in each local source folder.
+`npm run data:2026` refreshes the committed `usage.generated.ts` when both CSVs are present.
+A fresh checkout can build from the committed aggregates. The audit rows and screenshots stay in the local source folders.
+
 ## Brand assets
 
 | File in `public/brand/` | Used for |
 |---|---|
 | `lanecar-logo.png` | La Necar website / company |
 | `fccs-logo.png` | FCCS website |
-| `lla-logo.png` | Language Learning App |
-| `ems-fleet-logo.png` | EMS / Fleet platform |
+| `chepperd-logo.png` | Chepperd360 |
+| `scimik-logo.png` | Scimik |
 
 To swap a logo, replace the file (or edit `BRAND` in `src/report2026/components/kit.tsx`).
 The FCCS logo supplied is only 77px wide, so it is shown small; a larger file will sharpen it.

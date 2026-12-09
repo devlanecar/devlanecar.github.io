@@ -19,9 +19,8 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 /** Wait until every web font used by the report and every <img> inside `root` is fully ready. */
 export async function waitForAssets(root: HTMLElement) {
   const faces = [
-    '400 48px "Instrument Serif"', 'italic 400 48px "Instrument Serif"',
-    '400 24px "Inter Tight Variable"', '600 24px "Inter Tight Variable"',
-    '400 16px "IBM Plex Mono"', '500 16px "IBM Plex Mono"',
+    '400 48px "Instrument Serif"',
+    '600 24px "Montserrat Variable"', '760 60px "Montserrat Variable"',
   ];
   await Promise.all(faces.map((f) => document.fonts.load(f).catch(() => undefined)));
   await document.fonts.ready;

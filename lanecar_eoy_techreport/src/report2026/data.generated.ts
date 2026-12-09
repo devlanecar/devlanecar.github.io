@@ -4966,7 +4966,7 @@ export const DATA = {
   },
   "hardware": {
     "asOf": "2026-12-07",
-    "fleet": {
+    "inventory": {
       "total": 15,
       "models": [
         {

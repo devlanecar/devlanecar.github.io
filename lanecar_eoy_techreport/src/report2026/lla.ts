@@ -10,8 +10,6 @@ export type LlaState = 'implemented' | 'prepared' | 'submitted' | 'confirm' | 'e
 
 export const LLA_META = {
   stage: 'Core development implemented; deployment and UAT pending',
-  preparedBy: 'Okikiolajesu Oyinlola',
-  role: 'Software Developer',
   asOf: '7 December 2026',
 };
 
@@ -182,15 +180,4 @@ export const LLA_2027 = {
     'Formal accessibility and usability assessments',
     'Monitoring, security reviews, dependency updates, cost oversight',
   ],
-};
-
-/** EMS / fleet platform: carried forward from the 2025 year-end report (no 2026 update in the source pack). */
-export const EMS_2025 = {
-  stack: 'Next.js 14 · React · Tailwind CSS · MySQL + Drizzle ORM',
-  progress: [
-    ['Frontend setup', 85],
-    ['Database schema', 90],
-    ['Feature implementation', 80],
-  ] as [string, number][],
-  note: 'Core architecture committed to GitHub; fleet features under consideration.',
 };

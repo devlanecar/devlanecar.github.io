@@ -1,12 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun, X } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/inter-tight/index.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/montserrat';
 import './report.css';
 import { Stage } from './components/kit';
 import { exportDeck } from './export';
@@ -16,6 +13,7 @@ import type { ThemeName } from './theme';
 
 const W = 1920;
 const H = 1080;
+const MAX_VIEWER_WIDTH = 2400;
 const THEME_KEY = 'lanecar-r26-theme';
 
 function initialTheme(): ThemeName {
@@ -41,13 +39,18 @@ export default function Report2026() {
 
   const canvasRef = useRef<HTMLDivElement>(null);
   const exportRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.6);
+  const [viewport, setViewport] = useState({ width: W, scale: 0.6 });
 
-  /* ---- fit the 1920x1080 stage into the available area */
+  /* Expand the live canvas across wide screens without stretching type or charts. */
   useLayoutEffect(() => {
     const el = canvasRef.current;
     if (!el) return;
-    const fit = () => setScale(Math.min(el.clientWidth / W, el.clientHeight / H));
+    const fit = () => {
+      if (!el.clientWidth || !el.clientHeight) return;
+      const scale = Math.min(el.clientWidth / W, el.clientHeight / H);
+      const width = Math.min(MAX_VIEWER_WIDTH, Math.round(el.clientWidth / scale));
+      setViewport({ width, scale });
+    };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -117,8 +120,6 @@ export default function Report2026() {
 
   const Current = SLIDES[index].Component;
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
-  const sections = useMemo(() => SLIDES.map((s) => s.section), []);
-
   return (
     <div className="r26-viewer" data-theme={theme}
       onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
@@ -130,9 +131,9 @@ export default function Report2026() {
       }}>
       <div className="r26-canvas" ref={canvasRef} onClick={() => setMenu(false)}>
         <div className="r26-rotate">Rotate your device for the best view</div>
-        <div className="r26-scale" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}>
-          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: W, height: H }}>
-            <Stage theme={theme} index={index} total={SLIDES.length}>
+        <div className="r26-scale" style={{ width: viewport.width, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
+          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewport.width, height: H }}>
+            <Stage theme={theme} index={index} total={SLIDES.length} width={viewport.width}>
               <Current />
             </Stage>
           </motion.div>
@@ -141,7 +142,7 @@ export default function Report2026() {
         {overview ? (
           <div className="r26-overview" onClick={(e) => e.stopPropagation()}>
             <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 26, color: theme === 'dark' ? '#fff' : '#0a1240' }}>
-              <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 40 }}>All slides <span style={{ opacity: 0.5, fontSize: 24 }}>· {SLIDES.length}</span></div>
+              <div style={{ fontFamily: 'var(--caption)', fontSize: 32, fontWeight: 700 }}>All slides <span style={{ opacity: 0.65, fontSize: 22 }}>· {SLIDES.length}</span></div>
               <button className="r26-btn icon" onClick={() => setOverview(false)} aria-label="Close overview"><X size={18} /></button>
             </div>
             <div className="r26-ov-grid">
@@ -163,12 +164,12 @@ export default function Report2026() {
         {job ? (
           <div className="r26-overlay">
             <div className="r26-prog" role="status" aria-live="polite">
-              <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 36 }}>
+              <div style={{ fontFamily: 'var(--caption)', fontWeight: 700, fontSize: 27 }}>
                 Building your {job.format === 'pdf' ? 'PDF' : 'PowerPoint'} · {job.theme === 'dark' ? 'Dark' : 'Light'}
               </div>
               <div className="bar"><span style={{ width: `${pct}%` }} /></div>
               <div className="row" style={{ justifyContent: 'space-between', fontSize: 15, opacity: 0.85 }}>
-                <span>{job.p.phase}</span><span className="mono" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{pct}%</span>
+                <span>{job.p.phase}</span><span>{pct}%</span>
               </div>
               <div style={{ fontSize: 13, opacity: 0.6, marginTop: 14, lineHeight: 1.45 }}>
                 Every slide is rendered in its finished state, with animations complete and all images loaded, so the file matches the screen exactly.
@@ -198,14 +199,14 @@ export default function Report2026() {
         <div className="row" style={{ gap: 8, alignItems: 'center' }}>
           <button className="r26-btn icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><ChevronLeft size={20} /></button>
           <button className="r26-btn icon" onClick={() => go(index + 1)} disabled={index === SLIDES.length - 1} aria-label="Next slide"><ChevronRight size={20} /></button>
-          <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 14, marginLeft: 8, minWidth: 64 }}>
+          <span style={{ fontSize: 14, marginLeft: 8, minWidth: 64 }}>
             {String(index + 1).padStart(2, '0')} / {SLIDES.length}
           </span>
         </div>
         <div className="r26-seg" style={{ flex: 1, justifyContent: 'center', overflow: 'hidden' }}>
           {SLIDES.map((s, i) => (
-            <i key={s.id} className={i === index ? 'on' : ''} title={s.title} onClick={() => go(i)}
-              style={{ width: i === index ? 26 : 12, marginRight: sections[i] !== sections[i + 1] ? 8 : 0 }} />
+            <button key={s.id} type="button" title={s.title} aria-label={`Slide ${i + 1}: ${s.title}`} aria-current={i === index ? 'step' : undefined} onClick={() => go(i)}
+              style={{ marginRight: s.section !== SLIDES[i + 1]?.section ? 8 : 0 }} />
           ))}
         </div>
         <div className="row" style={{ gap: 8, alignItems: 'center' }}>
@@ -215,8 +216,8 @@ export default function Report2026() {
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button className="r26-btn icon" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Maximize2 size={18} /></button>
-          <button className="r26-btn primary" onClick={(e) => { e.stopPropagation(); setMenu((m) => !m); }} aria-haspopup="menu" aria-expanded={menu}>
-            <Download size={18} /> Download
+          <button className="r26-btn primary" onClick={(e) => { e.stopPropagation(); setMenu((m) => !m); }} aria-label="Download" aria-haspopup="menu" aria-expanded={menu}>
+            <Download size={18} /> <span>Download</span>
           </button>
         </div>
       </div>

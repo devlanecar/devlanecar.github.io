@@ -4,5 +4,6 @@ import { DATA } from './data.generated';
 export const LN = DATA.laNecar;
 export const FC = DATA.fccs;
 export const HW = DATA.hardware;
+export { APP_USAGE } from './usage.generated';
 
 export const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

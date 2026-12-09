@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Recharts custom shape/tooltip props are untyped */
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceArea, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis,
+  Area, AreaChart, Bar, BarChart, Cell, ComposedChart, Line, ReferenceArea, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis,
 } from 'recharts';
 import { ChartTip, Donut, HBarList, Kpi, Legend, Reveal, Slide } from '../components/kit';
 import { FC, LN, MONTH_SHORT } from '../data';
 import { fmt, useReport } from '../theme';
 
-const axisText = (P: { ink3: string }) => ({ fill: P.ink3, fontSize: 15, fontFamily: "'IBM Plex Mono', monospace" });
+const axisText = (P: { ink3: string }) => ({ fill: P.ink3, fontSize: 15, fontFamily: "Verdana, sans-serif" });
 const monthTicks = (rows: { d: string }[]) => rows.filter((r, i) => i === 0 || r.d.endsWith('-01')).map((r) => r.d);
 
 /* ===================================================== LA NECAR · SEARCH */
@@ -16,10 +16,10 @@ export function LnSearch() {
   const maxM = Math.max(...full.map((m) => m.clicks));
   const peaks = full.filter((m) => m.clicks === maxM).map((m) => m.label).join(' & ');
   return (
-    <Slide section="01" sectionLabel="Web presence · La Necar" title={<>Search <em>visibility</em></>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Website analytics · La Necar" title="Search visibility" logos={['lanecar']} branded
       lede={`Google Search Console, ${LN.period.start} to ${LN.period.end} (${LN.period.days} days).`}>
       <div className="row" style={{ gap: 24 }}>
-        <div style={{ flex: 1 }}><Kpi label="Clicks" value={LN.totals.clicks} sub={`Peak: ${peaks} (${maxM} each)`} size={104} accent /></div>
+        <div style={{ flex: 1 }}><Kpi label="Clicks" value={LN.totals.clicks} sub={`Peak: ${peaks} (${maxM} each)`} size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="Impressions" value={LN.totals.impressions} delay={0.1} sub="Times the site appeared in results" size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="Click-through rate" value={LN.totals.ctr} decimals={1} suffix="%" delay={0.2} sub="Clicks ÷ impressions" size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="Average position" value={LN.totals.position} decimals={1} delay={0.3} sub="Impression-weighted" size={104} /></div>
@@ -35,18 +35,13 @@ export function LnSearch() {
               </div>
             </div>
             <ComposedChart width={1030} height={396} data={LN.daily} margin={{ top: 22, right: 6, left: -14, bottom: 0 }}>
-              <defs>
-                <linearGradient id="lnImp" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={P.blue} stopOpacity={0.5} />
-                  <stop offset="100%" stopColor={P.blue} stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid stroke={P.grid} vertical={false} />
+
+
               <XAxis dataKey="d" ticks={monthTicks(LN.daily)} tickFormatter={(d: string) => MONTH_SHORT[Number(d.slice(5, 7)) - 1]} tick={axisText(P)} axisLine={false} tickLine={false} />
               <YAxis yAxisId="l" tick={axisText(P)} axisLine={false} tickLine={false} width={50} />
               <YAxis yAxisId="r" orientation="right" tick={{ ...axisText(P), fill: P.goldInk }} axisLine={false} tickLine={false} width={40} />
               <Tooltip content={<ChartTip />} />
-              <Area yAxisId="l" type="monotone" dataKey="i7" name="Impressions" stroke={P.blue} strokeWidth={2.5} fill="url(#lnImp)" isAnimationActive={!exporting} />
+              <Area yAxisId="l" type="monotone" dataKey="i7" name="Impressions" stroke={P.blue} strokeWidth={2.5} fill={P.blue} fillOpacity={0.24} isAnimationActive={!exporting} />
               <Line yAxisId="r" type="monotone" dataKey="c7" name="Clicks" stroke={P.gold} strokeWidth={3.5} dot={false} isAnimationActive={!exporting} />
             </ComposedChart>
           </div>
@@ -54,8 +49,8 @@ export function LnSearch() {
         <Reveal delay={0.5} style={{ flex: 1 }}>
           <div className="panel" style={{ height: 470, padding: '24px 28px' }}>
             <div className="label">Clicks by month</div>
-            <BarChart width={520} height={290} data={LN.monthly} margin={{ top: 20, right: 0, left: -26, bottom: 0 }}>
-              <CartesianGrid stroke={P.grid} vertical={false} />
+            <BarChart width={520} height={257} data={LN.monthly} margin={{ top: 20, right: 0, left: -26, bottom: 0 }}>
+
               <XAxis dataKey="label" tick={axisText(P)} axisLine={false} tickLine={false} />
               <YAxis tick={axisText(P)} axisLine={false} tickLine={false} />
               <Tooltip content={<ChartTip />} cursor={{ fill: P.track }} />
@@ -85,13 +80,13 @@ export function LnAudience() {
   const west = LN.regions.find((r) => r.name === 'West Africa')!;
   const total = LN.totals.clicks;
   return (
-    <Slide section="01" sectionLabel="Web presence · La Necar" title={<>Who finds <em>us</em></>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Who finds <em>us</em></>} logos={['lanecar']}
       lede={`Search impressions came from ${LN.totals.countriesWithImpressions} countries; clicks from ${LN.totals.countriesWithClicks}.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 690 }}>
           <div className="panel" style={{ height: 700 }}>
             <div className="label" style={{ marginBottom: 26 }}>Top countries by clicks</div>
-            <HBarList labelW={210} valueW={80} gap={30} barH={16} fontSize={23}
+            <HBarList labelW={260} valueW={80} gap={24} barH={16} fontSize={22}
               items={LN.topCountries.map((c) => ({ label: c.name, sub: `${fmt(c.impressions)} impr · ${c.ctr.toFixed(1)}% CTR`, value: c.clicks }))} />
           </div>
         </Reveal>
@@ -109,7 +104,7 @@ export function LnAudience() {
         </Reveal>
         <div className="col" style={{ flex: 1, gap: 24 }}>
           <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 372 }}>
+            <div className="panel" style={{ height: 352 }}>
               <div className="label">Device split · clicks</div>
               <div className="col" style={{ gap: 22, marginTop: 24 }}>
                 {dev.map((d, i) => (
@@ -126,7 +121,7 @@ export function LnAudience() {
             </div>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="panel accent" style={{ height: 344 }}>
+            <div className="panel" style={{ height: 324 }}>
               <div className="label gold">Signal</div>
               <div className="h3" style={{ marginTop: 14, fontSize: 44 }}>West Africa clicks at <em className="gold">{(LN.westAfricaCtr / LN.usCtr).toFixed(1)}×</em> the U.S. rate</div>
               <p className="p" style={{ marginTop: 14, fontSize: 20 }}>
@@ -146,13 +141,13 @@ export function LnPages() {
   const q = LN.queries;
   const itemized = q.listedClicks;
   return (
-    <Slide section="01" sectionLabel="Web presence · La Necar" title={<>Pages &amp; <em>queries</em></>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Pages &amp; <em>queries</em></>} logos={['lanecar']}
       lede={`${LN.pageUrlEntries} URL entries reduce to ${LN.pages.length} unique pages once slash variants are merged.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 960 }}>
           <div className="panel" style={{ height: 700 }}>
             <div className="label" style={{ marginBottom: 14 }}>Top pages</div>
-            <table className="tbl">
+            <table className="tbl r26-web-pages">
               <thead><tr><th>Page</th><th>Clicks</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr></thead>
               <tbody>
                 {LN.pages.slice(0, 11).map((p) => (
@@ -171,10 +166,10 @@ export function LnPages() {
         </Reveal>
         <div className="col" style={{ flex: 1, gap: 24 }}>
           <Reveal delay={0.2}>
-            <div className="panel accent" style={{ height: 420 }}>
+            <div className="panel" style={{ height: 396 }}>
               <div className="label gold">Brand queries</div>
               <div className="row" style={{ alignItems: 'baseline', gap: 16, marginTop: 8 }}>
-                <div className="big" style={{ fontSize: 100 }}>{q.brandClicks}</div>
+                <div className="big" style={{ fontSize: 84 }}>{q.brandClicks}</div>
                 <div className="p">clicks · {((q.brandClicks / LN.totals.clicks) * 100).toFixed(1)}% of all</div>
               </div>
               <table className="tbl" style={{ marginTop: 14, fontSize: 19 }}>
@@ -187,7 +182,7 @@ export function LnPages() {
             </div>
           </Reveal>
           <Reveal delay={0.35}>
-            <div className="panel" style={{ height: 296 }}>
+            <div className="panel" style={{ height: 280 }}>
               <div className="label">What Google does not show</div>
               <p className="p" style={{ marginTop: 14 }}>
                 Only <b>{itemized}</b> of <b>{LN.totals.clicks}</b> clicks are tied to an itemized query. The other {LN.totals.clicks - itemized} ({(((LN.totals.clicks - itemized) / LN.totals.clicks) * 100).toFixed(0)}%) are privacy-filtered, so non-brand demand is under-reported here.
@@ -201,7 +196,9 @@ export function LnPages() {
 }
 
 /* ================================================= LA NECAR · OPPORTUNITY */
-const LABEL_POS: Record<string, 'above' | 'left' | 'right'> = { '/about': 'above', '/reviews': 'left' };
+const LABEL_POS: Record<string, 'above' | 'left' | 'right'> = {
+  '/about': 'above', '/reviews': 'left', '/customized-solutions': 'above',
+};
 function Bubble(props: any) {
   const { cx, cy, payload } = props;
   const { P } = useReport();
@@ -215,7 +212,7 @@ function Bubble(props: any) {
   return (
     <g>
       <circle cx={cx} cy={cy} r={r} fill={col} fillOpacity={0.35} stroke={col} strokeWidth={2} />
-      {label ? <text x={tx} y={ty} fontSize={16} textAnchor={pos === 'above' ? 'middle' : pos === 'left' ? 'end' : 'start'} fill={P.ink} fontFamily="'Inter Tight Variable', sans-serif">{payload.label}</text> : null}
+      {label ? <text x={tx} y={ty} fontSize={16} textAnchor={pos === 'above' ? 'middle' : pos === 'left' ? 'end' : 'start'} fill={P.ink} fontFamily="Verdana, sans-serif">{payload.label}</text> : null}
     </g>
   );
 }
@@ -232,7 +229,7 @@ export function LnOpportunity() {
   const top = LN.queries.topNonBrandByImpressions;
   const pharma = top.find((t) => /affordable secure pharmaceutical/.test(t.q));
   return (
-    <Slide section="01" sectionLabel="Web presence · La Necar" title={<>Where the <em>upside</em> is</>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Where the <em>upside</em> is</>} logos={['lanecar']}
       lede="Pages that rank well but get few clicks are the cheapest growth available.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 1060 }}>
@@ -245,10 +242,10 @@ export function LnOpportunity() {
               </div>
             </div>
             <ScatterChart width={1000} height={590} margin={{ top: 20, right: 150, left: 0, bottom: 20 }}>
-              <CartesianGrid stroke={P.grid} />
+
               <XAxis type="number" dataKey="position" name="Position" domain={[0, 16]} ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} tick={axisText(P)} axisLine={false} tickLine={false} label={{ value: 'Average position (lower is better)', position: 'insideBottom', offset: -8, fill: P.ink3, fontSize: 15 }} />
               <YAxis type="number" dataKey="ctr" name="CTR %" domain={[0, yMax]} tick={axisText(P)} axisLine={false} tickLine={false} unit="%" />
-              <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.1} stroke={P.rose} strokeOpacity={0.5} strokeDasharray="5 5" />
+              <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.14} />
               <Tooltip content={<ChartTip />} cursor={false} />
               <Scatter data={pts} shape={<Bubble />} isAnimationActive={!exporting} />
             </ScatterChart>
@@ -259,7 +256,7 @@ export function LnOpportunity() {
         </Reveal>
         <div className="col" style={{ flex: 1, gap: 20 }}>
           <Reveal delay={0.2}>
-            <div className="panel accent" style={{ height: 290 }}>
+            <div className="panel" style={{ height: 320 }}>
               <div className="label gold">Snippet scenario</div>
               <div className="big" style={{ fontSize: 96, marginTop: 8 }}>+{LN.upliftClicks}</div>
               <p className="p" style={{ fontSize: 20, marginTop: 8 }}>
@@ -268,7 +265,7 @@ export function LnOpportunity() {
             </div>
           </Reveal>
           <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 210 }}>
+            <div className="panel" style={{ height: 170 }}>
               <div className="label">Ranked, never clicked</div>
               <p className="p" style={{ marginTop: 10, fontSize: 20 }}>
                 {pharma ? <>“{pharma.q}”: {pharma.impressions} impressions at position {pharma.position}, <b>0 clicks</b>.</> : null}
@@ -276,7 +273,7 @@ export function LnOpportunity() {
             </div>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="panel" style={{ height: 210 }}>
+            <div className="panel" style={{ height: 170 }}>
               <div className="label">Seasonal pages</div>
               <p className="p" style={{ marginTop: 10, fontSize: 20 }}>
                 Spring and Summer Logistics pages: <b>{ghost}</b> impressions, <b>{ghostClicks}</b> clicks. Refresh or retire.
@@ -300,10 +297,10 @@ export function FcOverview() {
   });
   const ticks = weekly.filter((w, i) => i === 0 || Number(w.d.slice(8, 10)) <= 7).map((w) => w.d);
   return (
-    <Slide section="01" sectionLabel="Web presence · FCCS" title={<>Audience &amp; <em>engagement</em></>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Website analytics · FCCS" title="Audience and engagement" logos={['fccs']} branded
       lede={`Google Analytics 4, ${FC.period.start.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')} to ${FC.period.end.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')}.`}>
       <div className="row" style={{ gap: 24 }}>
-        <div style={{ flex: 1 }}><Kpi label="Active users" value={T.activeUsers} sub={`${fmt(T.sessions)} sessions`} size={104} accent /></div>
+        <div style={{ flex: 1 }}><Kpi label="Active users" value={T.activeUsers} sub={`${fmt(T.sessions)} sessions`} size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="New users" value={T.newUsers} delay={0.1} sub={`${((T.newUsers / T.activeUsers) * 100).toFixed(0)}% of active users`} size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="Engagement / user" value={T.engagementSeconds} suffix="s" delay={0.2} sub="Average active time" size={104} /></div>
         <div style={{ flex: 1 }}><Kpi label="Events" value={T.events} delay={0.3} sub={`${fmt(T.views)} page views`} size={104} /></div>
@@ -319,7 +316,7 @@ export function FcOverview() {
               </div>
             </div>
             <AreaChart width={1090} height={396} data={weekly} margin={{ top: 22, right: 6, left: -10, bottom: 0 }}>
-              <CartesianGrid stroke={P.grid} vertical={false} />
+
               <XAxis dataKey="d" ticks={ticks} tickFormatter={(d: string) => MONTH_SHORT[Number(d.slice(5, 7)) - 1]} tick={axisText(P)} axisLine={false} tickLine={false} />
               <YAxis tick={axisText(P)} axisLine={false} tickLine={false} width={50} />
               <Tooltip content={<ChartTip />} />
@@ -353,10 +350,10 @@ export function FcAcquisition() {
   const email = FC.channels.find((c) => c.name === 'Email');
   const direct = FC.channels.find((c) => c.name === 'Direct');
   return (
-    <Slide section="01" sectionLabel="Web presence · FCCS" title={<>How people <em>arrive</em></>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>How people <em>arrive</em></>} logos={['fccs']}
       lede={`${fmt(FC.totals.sessions)} sessions, grouped by source and medium.`}>
-      <div className="row" style={{ gap: 24 }}>
-        <Reveal style={{ width: 600 }}>
+      <div className="r26-acquisition-grid">
+        <Reveal>
           <div className="panel" style={{ height: 700 }}>
             <div className="label">Sessions by channel</div>
             <div style={{ display: 'flex', justifyContent: 'center', margin: '24px 0' }}>
@@ -368,24 +365,24 @@ export function FcAcquisition() {
             <Legend items={FC.channels.map((c) => ({ color: chCol[c.name], label: c.name, value: `${fmt(c.sessions)} · ${c.share}%` }))} />
           </div>
         </Reveal>
-        <Reveal delay={0.15} style={{ width: 620 }}>
+        <Reveal delay={0.15}>
           <div className="panel" style={{ height: 700 }}>
             <div className="label" style={{ marginBottom: 26 }}>Top sources · sessions</div>
-            <HBarList labelW={250} valueW={80} gap={26} barH={14} fontSize={21} color={P.gold}
+            <HBarList labelW={265} valueW={76} gap={26} barH={14} fontSize={19} color={P.gold}
               items={FC.sessionsBySource.map((s) => ({ label: s.name, value: s.sessions }))} />
           </div>
         </Reveal>
-        <div className="col" style={{ flex: 1, gap: 24 }}>
+        <div className="r26-acquisition-notes">
           <Reveal delay={0.3}>
-            <div className="panel accent" style={{ height: 330 }}>
-              <div className="label gold">New this year</div>
+            <div className="panel" style={{ height: '100%' }}>
+              <div className="label gold">ChatGPT referrals</div>
               <div className="big" style={{ fontSize: 110, marginTop: 8 }}>{FC.aiSessions}</div>
-              <p className="p" style={{ fontSize: 20, marginTop: 8 }}>sessions referred by ChatGPT: AI assistants are now a small but real referrer.</p>
+              <p className="p" style={{ fontSize: 20, marginTop: 8 }}>sessions attributed to ChatGPT.</p>
             </div>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="panel" style={{ height: 386 }}>
-              <div className="label">Read with care</div>
+            <div className="panel" style={{ height: '100%' }}>
+              <div className="label">Tracking gap</div>
               <p className="p" style={{ marginTop: 14, fontSize: 20 }}>
                 <b>{direct?.share}%</b> of sessions are “direct”, which often means untagged links, QR codes or automated visits. Email (newsletter + Gmail) brought <b>{email ? fmt(email.sessions) : ''}</b> sessions.
               </p>
@@ -415,14 +412,14 @@ function TreeCell(props: any) {
       <rect x={x + 2} y={y + 2} width={Math.max(0, width - 4)} height={Math.max(0, height - 4)} rx={14} fill={colors[index % colors.length]} fillOpacity={0.88} />
       {big ? (
         <>
-          <text x={x + 20} y={y + 38} fill="#ffffff" fontSize={22} fontWeight={600} fontFamily="'Inter Tight Variable', sans-serif">{full ? name : short}</text>
-          <text x={x + 20} y={y + 68} fill="#ffffff" fillOpacity={0.85} fontSize={19} fontFamily="'IBM Plex Mono', monospace">{fmt(v)} views</text>
+          <text x={x + 20} y={y + 38} fill="#ffffff" fontSize={22} fontWeight={600} fontFamily="Verdana, sans-serif">{full ? name : short}</text>
+          <text x={x + 20} y={y + 68} fill="#ffffff" fillOpacity={0.85} fontSize={19} fontFamily="Verdana, sans-serif">{fmt(v)} views</text>
         </>
       ) : null}
       {mid ? (
         <>
-          <text x={x + 14} y={y + 32} fill="#ffffff" fontSize={18} fontWeight={600} fontFamily="'Inter Tight Variable', sans-serif">{short}</text>
-          <text x={x + 14} y={y + 54} fill="#ffffff" fillOpacity={0.85} fontSize={15} fontFamily="'IBM Plex Mono', monospace">{fmt(v)}</text>
+          <text x={x + 14} y={y + 32} fill="#ffffff" fontSize={18} fontWeight={600} fontFamily="Verdana, sans-serif">{short}</text>
+          <text x={x + 14} y={y + 54} fill="#ffffff" fillOpacity={0.85} fontSize={15} fontFamily="Verdana, sans-serif">{fmt(v)}</text>
         </>
       ) : null}
     </g>
@@ -434,7 +431,7 @@ export function FcContent() {
   const colors = [P.blue, '#2f8f83', '#7b4dff', '#0a86c7', '#b3720c', '#4a5aa8', '#a43c63', '#53607f', '#53607f'];
   const data = FC.groups.filter((g) => g.share >= 1).map((g) => ({ name: g.label, size: g.views }));
   return (
-    <Slide section="01" sectionLabel="Web presence · FCCS" title={<>What they <em>read</em></>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>What they <em>read</em></>} logos={['fccs']}
       lede={`${fmt(FC.totals.views)} page views across ${FC.totals.pageTitles} page titles, grouped by purpose.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 920 }}>
@@ -481,7 +478,7 @@ export function FcQuality() {
     { k: 'Key events', big: '0', sub: 'conversions configured in GA4, so form and tour requests are invisible', fix: 'Define 4–5 key events', tone: 'mint' },
   ];
   return (
-    <Slide section="01" sectionLabel="Web presence · FCCS" title={<>Traffic <em>quality</em> &amp; hygiene</>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>Traffic <em>quality</em> &amp; hygiene</>} logos={['fccs']}
       lede="Not all traffic is people, and some of the site needs tidying before we trust the averages.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 800 }}>

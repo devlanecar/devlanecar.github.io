@@ -11,8 +11,8 @@ import { ReportProvider } from '../theme';
 export const BRAND = {
   lanecar: { src: '/brand/lanecar-logo.png', alt: 'La Necar Logistics LLC' },
   fccs: { src: '/brand/fccs-logo.png', alt: 'Four Corners Community Services' },
-  lla: { src: '/brand/lla-logo.png', alt: 'Language Learning Application' },
-  ems: { src: '/brand/ems-fleet-logo.png', alt: 'EMS / Fleet platform' },
+  chepperd: { src: '/brand/chepperd-logo.png', alt: 'Chepperd360' },
+  scimik: { src: '/brand/scimik-logo.png', alt: 'Scimik' },
 } as const;
 export type BrandKey = keyof typeof BRAND;
 
@@ -43,6 +43,7 @@ export function Stage({
   total,
   children,
   id,
+  width,
 }: {
   theme: ThemeName;
   exporting?: boolean;
@@ -50,13 +51,12 @@ export function Stage({
   total: number;
   children: ReactNode;
   id?: string;
+  width?: number;
 }) {
   return (
     <ReportProvider theme={theme} exporting={exporting}>
       <SlideMetaCtx.Provider value={{ index, total }}>
-        <div className="r26 r26-stage" data-theme={theme} data-slide={index + 1} id={id}>
-          <div className="r26-bg" />
-          <div className="r26-grid" />
+        <div className="r26 r26-stage" data-theme={theme} data-slide={index + 1} id={id} style={{ width }}>
           {children}
         </div>
       </SlideMetaCtx.Provider>
@@ -71,6 +71,7 @@ export function Slide({
   title,
   lede,
   logos,
+  branded = false,
   children,
 }: {
   section: string;
@@ -78,14 +79,14 @@ export function Slide({
   title: ReactNode;
   lede?: ReactNode;
   logos?: BrandKey[];
+  branded?: boolean;
   children: ReactNode;
 }) {
   const { index, total } = useContext(SlideMetaCtx);
   return (
     <div className="r26-slide">
-      <div className="r26-head">
+      <div className={`r26-head${branded ? ' branded' : ''}`}>
         <div className="r26-eyebrow">
-          <i />
           <b>{section}</b>
           <span>{sectionLabel}</span>
         </div>
@@ -104,7 +105,7 @@ export function Slide({
 export function Foot({ index, total }: { index: number; total: number }) {
   return (
     <div className="r26-foot">
-      <span>La Necar Logistics LLC · IT Year-End Report 2026</span>
+      <span>FCCS &amp; La Necar · IT Year-End Report 2026</span>
       <span className="pg">
         {String(index + 1).padStart(2, '0')} <span>/ {String(total).padStart(2, '0')}</span>
       </span>
@@ -366,7 +367,6 @@ export function Kpi({
   subTone,
   size = 120,
   delay = 0,
-  accent,
 }: {
   label: string;
   value: number;
@@ -377,11 +377,10 @@ export function Kpi({
   subTone?: 'up' | 'down' | 'muted';
   size?: number;
   delay?: number;
-  accent?: boolean;
 }) {
   return (
     <Reveal delay={delay}>
-      <div className={`panel${accent ? ' accent' : ''}`} style={{ padding: '26px 30px 24px' }}>
+      <div className="panel r26-kpi">
         <div className="label">{label}</div>
         <div className="big" style={{ fontSize: size, marginTop: 14 }}>
           <CountUp to={value} decimals={decimals} prefix={prefix} suffix={suffix} delay={delay + 0.1} />
