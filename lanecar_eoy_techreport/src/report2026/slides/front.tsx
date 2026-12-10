@@ -35,6 +35,13 @@ export function Cover() {
 
 type SectionPhoto = Exclude<SectionId, 'front' | 'appendix'>;
 
+const SECTION_ARTWORK: Record<SectionPhoto, string> = {
+  web: '/images/report-2026-web-trend.webp',
+  software: '/images/report-2026-software-code.webp',
+  hardware: '/images/report-2026-hardware-cutout.webp',
+  outlook: '/images/report-2026-outlook-cutout.webp',
+};
+
 const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[] }[] = [
   { n: '01', title: 'Website analytics', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
   { n: '02', title: 'Software', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
@@ -52,7 +59,7 @@ export function Contents() {
             <Reveal key={section.n} delay={0.1 + index * 0.1}>
               <div className="panel r26-contents-card">
                 <div className="r26-ghost" aria-hidden="true">{section.n}</div>
-                <img className="r26-contents-photo" src={`/images/report-2026-${section.section}-cutout.webp`} alt="" />
+                <img className="r26-contents-photo" src={SECTION_ARTWORK[section.section]} alt="" />
                 <h3 className="h3">{section.title}</h3>
                 <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="label">Pages {first} to {last}</div>
@@ -215,7 +222,7 @@ function Divider({ n, title, subtitle, photo, logos }: { n: string; title: strin
   return (
     <div className="r26-divider r26-divider--pictured">
       <div className="r26-ghost" aria-hidden="true">{n}</div>
-      <img className="r26-divider-photo" src={`/images/report-2026-${photo}-cutout.webp`} alt="" />
+      <img className="r26-divider-photo" src={SECTION_ARTWORK[photo]} alt="" />
       {logos ? <div className="r26-divider-logos"><Logos items={logos} /></div> : null}
       <div className="r26-divider-copy">
         <Reveal><div className="label">Part {n}</div></Reveal>
