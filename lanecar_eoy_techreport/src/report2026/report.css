@@ -724,7 +724,7 @@
 }
 .r26-divider-echo {
   position: absolute;
-  top: 50%;
+  top: var(--divider-echo-top, 50%);
   left: var(--divider-echo-left);
   width: calc(2 * var(--divider-photo-width));
   max-width: none;
@@ -733,14 +733,26 @@
   object-position: left center;
   transform: translateY(-50%);
   filter: grayscale(1);
-  opacity: 0.12;
+  opacity: var(--divider-echo-opacity, 0.12);
   pointer-events: none;
 }
 /* Align the visible edges of the cutouts with the copy beside them. */
-.r26-divider[data-section='web'] { --divider-echo-left: 46.5%; }
-.r26-divider[data-section='software'] { --divider-echo-left: 51%; }
-.r26-divider[data-section='hardware'] { --divider-echo-left: 47%; }
-.r26-divider[data-section='outlook'] { --divider-echo-left: 37.5%; }
+.r26-divider[data-section='web'] {
+  --divider-echo-left: 46%;
+  --divider-echo-opacity: 0.06;
+}
+.r26-divider[data-section='software'] {
+  --divider-echo-left: 50.5%;
+  --divider-echo-opacity: 0.05;
+}
+.r26-divider[data-section='hardware'] {
+  --divider-echo-left: 46.25%;
+  --divider-echo-top: 63%;
+}
+.r26-divider[data-section='outlook'] {
+  --divider-echo-left: 36.75%;
+  --divider-echo-top: 54%;
+}
 .r26-closing { --divider-echo-left: 33%; }
 .r26-divider--pictured .r26-divider-copy {
   top: 50%;
