@@ -37,7 +37,7 @@ type SectionPhoto = Exclude<SectionId, 'front' | 'appendix'>;
 
 const SECTION_ARTWORK: Record<SectionPhoto, string> = {
   web: '/images/report-2026-web-trend.webp',
-  software: '/images/report-2026-software-code.webp',
+  software: '/images/report-2026-software-studio.webp',
   hardware: '/images/report-2026-hardware-cutout.webp',
   outlook: '/images/report-2026-outlook-cutout.webp',
 };
@@ -219,10 +219,13 @@ export function Numbers() {
 
 function Divider({ n, title, subtitle, photo, logos }: { n: string; title: string; subtitle: string; photo: SectionPhoto; logos?: BrandKey[] }) {
   const { index, total } = useSlideMeta();
+  const artwork = SECTION_ARTWORK[photo];
+  const showEcho = photo === 'hardware' || photo === 'outlook';
   return (
-    <div className="r26-divider r26-divider--pictured">
+    <div className="r26-divider r26-divider--pictured" data-section={photo}>
+      {showEcho && <img className="r26-divider-echo" src={artwork} alt="" aria-hidden="true" />}
       <div className="r26-ghost" aria-hidden="true">{n}</div>
-      <img className="r26-divider-photo" src={SECTION_ARTWORK[photo]} alt="" />
+      <img className="r26-divider-photo" src={artwork} alt="" />
       {logos ? <div className="r26-divider-logos"><Logos items={logos} /></div> : null}
       <div className="r26-divider-copy">
         <Reveal><div className="label">Part {n}</div></Reveal>
