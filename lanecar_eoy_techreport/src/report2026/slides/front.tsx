@@ -52,7 +52,7 @@ export function Contents() {
             <Reveal key={section.n} delay={0.1 + index * 0.1}>
               <div className="panel r26-contents-card">
                 <div className="r26-ghost" aria-hidden="true">{section.n}</div>
-                <img className="r26-contents-photo" src={`/images/report-2026-${section.section}.webp`} alt="" />
+                <img className="r26-contents-photo" src={`/images/report-2026-${section.section}-cutout.webp`} alt="" />
                 <h3 className="h3">{section.title}</h3>
                 <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="label">Pages {first} to {last}</div>
@@ -215,7 +215,7 @@ function Divider({ n, title, subtitle, photo, logos }: { n: string; title: strin
   return (
     <div className="r26-divider r26-divider--pictured">
       <div className="r26-ghost" aria-hidden="true">{n}</div>
-      <img className="r26-divider-photo" src={`/images/report-2026-${photo}.webp`} alt="" />
+      <img className="r26-divider-photo" src={`/images/report-2026-${photo}-cutout.webp`} alt="" />
       {logos ? <div className="r26-divider-logos"><Logos items={logos} /></div> : null}
       <div className="r26-divider-copy">
         <Reveal><div className="label">Part {n}</div></Reveal>

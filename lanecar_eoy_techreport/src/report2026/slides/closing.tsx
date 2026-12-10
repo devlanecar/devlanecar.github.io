@@ -209,7 +209,11 @@ export function Closing() {
   return (
     <div className="r26-divider r26-divider--pictured r26-closing">
       <div className="r26-ghost" aria-hidden="true">2026</div>
-      <img className="r26-divider-photo" src="/images/report-2026-closing.webp" alt="" />
+      <img
+        className="r26-divider-photo"
+        src="/images/report-2026-closing-cutout.webp"
+        alt="Service robot with the message ‘Care comes first in accessible transport’ on its screen"
+      />
       <div className="r26-divider-logos"><Logos items={['fccs', 'lanecar']} height={64} /></div>
       <div className="r26-divider-copy">
         <Reveal><h2>Thank you</h2></Reveal>
