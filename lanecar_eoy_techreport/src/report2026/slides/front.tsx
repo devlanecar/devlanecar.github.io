@@ -220,10 +220,9 @@ export function Numbers() {
 function Divider({ n, title, subtitle, photo, logos }: { n: string; title: string; subtitle: string; photo: SectionPhoto; logos?: BrandKey[] }) {
   const { index, total } = useSlideMeta();
   const artwork = SECTION_ARTWORK[photo];
-  const showEcho = photo === 'hardware' || photo === 'outlook';
   return (
     <div className="r26-divider r26-divider--pictured" data-section={photo}>
-      {showEcho && <img className="r26-divider-echo" src={artwork} alt="" aria-hidden="true" />}
+      <img className="r26-divider-echo" src={artwork} alt="" aria-hidden="true" />
       <div className="r26-ghost" aria-hidden="true">{n}</div>
       <img className="r26-divider-photo" src={artwork} alt="" />
       {logos ? <div className="r26-divider-logos"><Logos items={logos} /></div> : null}

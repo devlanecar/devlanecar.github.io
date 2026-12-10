@@ -725,7 +725,7 @@
 .r26-divider-echo {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: var(--divider-echo-left);
   width: calc(2 * var(--divider-photo-width));
   max-width: none;
   height: calc(2 * var(--divider-photo-height));
@@ -736,8 +736,12 @@
   opacity: 0.12;
   pointer-events: none;
 }
-.r26-divider[data-section='outlook'] .r26-divider-echo { left: 43%; }
-.r26-closing .r26-divider-echo { left: 33%; }
+/* Align the visible edges of the cutouts with the copy beside them. */
+.r26-divider[data-section='web'] { --divider-echo-left: 46.5%; }
+.r26-divider[data-section='software'] { --divider-echo-left: 51%; }
+.r26-divider[data-section='hardware'] { --divider-echo-left: 47%; }
+.r26-divider[data-section='outlook'] { --divider-echo-left: 37.5%; }
+.r26-closing { --divider-echo-left: 33%; }
 .r26-divider--pictured .r26-divider-copy {
   top: 50%;
   right: calc(var(--divider-photo-width) + var(--gutter) + 44px);
