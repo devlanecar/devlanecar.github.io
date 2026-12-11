@@ -98,7 +98,7 @@ export function Summary() {
   const metrics = [
     { label: 'FCCS active users', value: fmt(FC.totals.activeUsers), detail: `${fmt(FC.totals.sessions)} sessions` },
     { label: 'La Necar search clicks', value: fmt(LN.totals.clicks), detail: `${fmt(LN.totals.impressions)} impressions · ${LN.totals.ctr}% CTR` },
-    { label: 'Pages scanned', value: fmt(scan.pages), detail: `${fmt(scan.jobs)} jobs · ${scan.successPct}% completed` },
+    { label: 'Pages scanned on printer', value: fmt(scan.pages), detail: `${fmt(scan.jobs)} jobs · ${scan.successPct}% completed` },
     { label: 'Learning app workstreams', value: `${implemented}/${LLA_STATUS.length}`, detail: 'Implemented · launch pending' },
   ];
   const apps = [
@@ -183,7 +183,7 @@ export function Numbers() {
     { value: FC.totals.activeUsers, label: 'Active users', source: 'FCCS website' },
     { value: FC.totals.views, label: 'Page views', source: 'FCCS website' },
     { value: LN.totals.clicks, label: 'Search clicks', source: 'La Necar website' },
-    { value: HW.scan.pages, label: 'Pages scanned', source: 'Epson Scan to Cloud' },
+    { value: HW.scan.pages, label: 'Pages scanned on printer', source: 'Epson Scan to Cloud' },
   ];
   const rings = [
     { value: implemented / LLA_STATUS.length * 100, number: implemented + '/' + LLA_STATUS.length, label: 'LLA workstreams implemented', color: P.mint },

@@ -573,41 +573,88 @@
   position: absolute;
   inset: 0;
   z-index: 50;
-  overflow-y: auto;
-  padding: 36px 44px 60px;
-  background: rgba(3, 6, 22, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(12px, 3vw, 36px) clamp(12px, 4vw, 44px);
+  color: var(--ink);
+  background: #030616;
 }
 .r26-viewer[data-theme='light'] .r26-overview {
-  background: rgba(223, 228, 243, 0.97);
+  background: #dfe4f3;
 }
+.r26-ov-toolbar,
+.r26-ov-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.r26-ov-toolbar { justify-content: space-between; }
+.r26-ov-toolbar h2 { margin: 0; font: 750 26px/1.2 var(--caption); }
+.r26-ov-toolbar h2 span,
+.r26-ov-actions > span { color: var(--ink2); font-size: 0.8em; }
+.r26-ov-actions > span { margin-right: 4px; }
 .r26-ov-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
+  align-content: start;
+  overflow-y: auto;
+  padding: 3px;
   gap: 22px;
 }
 .r26-ov-card {
-  cursor: pointer;
+  width: min(100%, 304px);
+  height: 173px;
+  justify-self: center;
   border-radius: 10px;
   overflow: hidden;
   border: 2px solid transparent;
   position: relative;
 }
-.r26-ov-card:hover {
-  border-color: #f5ab1b;
+.r26-ov-card:hover,
+.r26-ov-card.on { border-color: #f5ab1b; }
+.r26-ov-card.selected { border-color: var(--blue); }
+.r26-ov-card:focus-within { outline: 2px solid #f5ab1b; outline-offset: 2px; }
+.r26-ov-thumbnail { transform: scale(0.15625); transform-origin: top left; }
+.r26-ov-open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
-.r26-ov-card.on {
-  border-color: #f5ab1b;
-}
-.r26-ov-card span {
+.r26-ov-open:disabled { cursor: default; }
+.r26-ov-page {
   position: absolute;
   left: 8px;
   bottom: 8px;
-  z-index: 3;
   background: #f5ab1b;
   color: #0a1240;
   font: 600 12px var(--caption);
   padding: 3px 8px;
   border-radius: 6px;
+  pointer-events: none;
+}
+.r26-ov-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.r26-ov-check input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
 }
 
 @media (max-width: 760px) and (orientation: portrait) {

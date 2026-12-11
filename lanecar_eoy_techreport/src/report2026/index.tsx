@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Play, Sun, X } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/montserrat';
 import './report.css';
@@ -15,6 +15,7 @@ const W = 1920;
 const H = 1080;
 const MAX_VIEWER_WIDTH = 2400;
 const THEME_KEY = 'lanecar-r26-color-mode';
+const FULL_DECK = SLIDES.map((_, i) => i);
 
 function initialTheme(): ThemeName {
   try {
@@ -28,10 +29,21 @@ const hashIndex = () => {
   return Number.isFinite(n) ? Math.min(SLIDES.length, Math.max(1, n)) - 1 : 0;
 };
 
+const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: number; theme: ThemeName }) {
+  const Preview = SLIDES[index].Component;
+  return (
+    <div className="r26-ov-thumbnail" aria-hidden="true" inert>
+      <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
+    </div>
+  );
+});
+
 export default function Report2026() {
   const [index, setIndex] = useState(hashIndex);
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [overview, setOverview] = useState(false);
+  const [checked, setChecked] = useState<Set<number>>(() => new Set());
+  const [presentation, setPresentation] = useState<number[] | null>(null);
   const [menu, setMenu] = useState(false);
   const [job, setJob] = useState<{ format: ExportFormat; theme: ThemeName; p: ExportProgress } | null>(null);
   const [exportTheme, setExportTheme] = useState<ThemeName | null>(null);
@@ -58,16 +70,41 @@ export default function Report2026() {
   }, []);
 
   /* ---- navigation */
-  const go = useCallback((i: number) => setIndex(Math.min(SLIDES.length - 1, Math.max(0, i))), []);
+  const order = presentation ?? FULL_DECK;
+  const position = order.indexOf(index);
+  const go = useCallback((i: number) => setIndex(order[Math.min(order.length - 1, Math.max(0, i))]), [order]);
+
+  function toggleSlide(i: number) {
+    setChecked((previous) => {
+      const next = new Set(previous);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  }
+
+  function presentChecked() {
+    const selected = FULL_DECK.filter((i) => checked.has(i));
+    if (!selected.length) return;
+    setPresentation(selected);
+    setIndex(selected[0]);
+    setOverview(false);
+    setMenu(false);
+  }
+
   useEffect(() => {
     window.history.replaceState(null, '', `#${index + 1}`);
     document.title = `${SLIDES[index].title} · IT Year-End Report 2026`;
   }, [index]);
   useEffect(() => {
-    const onHash = () => setIndex(hashIndex());
+    const onHash = () => {
+      const target = hashIndex();
+      if (order.includes(target)) setIndex(target);
+      else window.history.replaceState(null, '', `#${index + 1}`);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  }, [index, order]);
   useEffect(() => {
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
   }, [theme]);
@@ -80,19 +117,24 @@ export default function Report2026() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || job || document.querySelector('.r26-dialog[open]')) return;
-      if (e.key === ' ' && e.target instanceof Element && e.target.closest('button, a')) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(index + 1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
-      else if (e.key === 'Home') go(0);
-      else if (e.key === 'End') go(SLIDES.length - 1);
+      if (e.key === 'Escape') {
+        if (!overview && !menu) setPresentation(null);
+        setOverview(false);
+        setMenu(false);
+      }
       else if (e.key === 'g' || e.key === 'G') setOverview((o) => !o);
       else if (e.key === 't' || e.key === 'T') setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-      else if (e.key === 'Escape') { setOverview(false); setMenu(false); }
+      else if (!overview && !(e.key === ' ' && e.target instanceof Element && e.target.closest('button, a, input'))) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(position + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(position - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.preventDefault(); go(order.length - 1); }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [go, index, job, toggleFullscreen]);
+  }, [go, job, menu, order.length, overview, position, toggleFullscreen]);
 
   const touch = useRef<number | null>(null);
 
@@ -123,16 +165,16 @@ export default function Report2026() {
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
   return (
     <div className="r26-viewer" data-theme={theme}
-      onTouchStart={(e) => { touch.current = (e.target as Element).closest('dialog') ? null : e.touches[0].clientX; }}
+      onTouchStart={(e) => { touch.current = overview || job || (e.target as Element).closest('dialog') ? null : e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touch.current === null) return;
         const dx = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 50) go(position + (dx < 0 ? 1 : -1));
         touch.current = null;
       }}>
       <div className="r26-canvas" ref={canvasRef} onClick={() => setMenu(false)}>
         <div className="r26-rotate">Rotate your device for the best view</div>
-        <div className="r26-scale" style={{ width: viewport.width, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
+        <div className="r26-scale" inert={overview} style={{ width: viewport.width, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
           <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewport.width, height: H }}>
             <Stage theme={theme} index={index} total={SLIDES.length} width={viewport.width}>
               <Current />
@@ -142,22 +184,28 @@ export default function Report2026() {
 
         {overview ? (
           <div className="r26-overview" onClick={(e) => e.stopPropagation()}>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 26, color: theme === 'dark' ? '#fff' : '#0a1240' }}>
-              <div style={{ fontFamily: 'var(--caption)', fontSize: 32, fontWeight: 700 }}>All slides <span style={{ opacity: 0.65, fontSize: 22 }}>· {SLIDES.length}</span></div>
-              <button className="r26-btn icon" onClick={() => setOverview(false)} aria-label="Close overview"><X size={18} /></button>
+            <div className="r26-ov-toolbar">
+              <h2>All slides <span>· {SLIDES.length}</span></h2>
+              <div className="r26-ov-actions">
+                <span role="status">{checked.size} selected</span>
+                <button type="button" className="r26-btn" onClick={() => setChecked(new Set())} disabled={!checked.size}>Clear</button>
+                {presentation && <button type="button" className="r26-btn" onClick={() => { setPresentation(null); setOverview(false); }}>End presentation</button>}
+                <button type="button" className="r26-btn primary" onClick={presentChecked} disabled={!checked.size}><Play size={18} aria-hidden="true" />Present</button>
+                <button type="button" className="r26-btn icon" onClick={() => setOverview(false)} aria-label="Close overview"><X size={18} /></button>
+              </div>
             </div>
             <div className="r26-ov-grid">
-              {SLIDES.map((s, i) => {
-                const C = s.Component;
-                return (
-                  <div key={s.id} className={`r26-ov-card${i === index ? ' on' : ''}`} style={{ height: 169 }} onClick={() => { go(i); setOverview(false); }}>
-                    <div style={{ width: W, height: H, transform: 'scale(0.15625)', transformOrigin: 'top left', pointerEvents: 'none' }}>
-                      <Stage theme={theme} exporting index={i} total={SLIDES.length}><C /></Stage>
-                    </div>
-                    <span>{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                );
-              })}
+              {SLIDES.map((s, i) => (
+                <div key={s.id} className={`r26-ov-card${i === index ? ' on' : ''}${checked.has(i) ? ' selected' : ''}`}>
+                  <SlideThumbnail index={i} theme={theme} />
+                  <button type="button" className="r26-ov-open" aria-label={`Open slide ${i + 1}: ${s.title}`}
+                    disabled={!order.includes(i)} onClick={() => { setIndex(i); setOverview(false); }} />
+                  <span className="r26-ov-page" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <label className="r26-ov-check">
+                    <input type="checkbox" checked={checked.has(i)} aria-label={`Select slide ${i + 1}: ${s.title}`} onChange={() => toggleSlide(i)} />
+                  </label>
+                </div>
+              ))}
             </div>
           </div>
         ) : null}
@@ -196,17 +244,18 @@ export default function Report2026() {
 
       <div className="r26-bar">
         <div className="row r26-pagination">
-          <button className="r26-btn icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><ChevronLeft size={20} /></button>
-          <button className="r26-btn icon" onClick={() => go(index + 1)} disabled={index === SLIDES.length - 1} aria-label="Next slide"><ChevronRight size={20} /></button>
+          <button className="r26-btn icon" onClick={() => go(position - 1)} disabled={position === 0} aria-label="Previous slide"><ChevronLeft size={20} /></button>
+          <button className="r26-btn icon" onClick={() => go(position + 1)} disabled={position === order.length - 1} aria-label="Next slide"><ChevronRight size={20} /></button>
           <span className="r26-slide-count">
-            {String(index + 1).padStart(2, '0')} / {SLIDES.length}
+            {String(position + 1).padStart(2, '0')} / {order.length}
           </span>
         </div>
         <div className="r26-seg" style={{ flex: 1, justifyContent: 'center', overflow: 'hidden' }}>
-          {SLIDES.map((s, i) => (
-            <button key={s.id} type="button" title={s.title} aria-label={`Slide ${i + 1}: ${s.title}`} aria-current={i === index ? 'step' : undefined} onClick={() => go(i)}
-              style={{ marginRight: s.section !== SLIDES[i + 1]?.section ? 8 : 0 }} />
-          ))}
+          {order.map((i, step) => {
+            const s = SLIDES[i];
+            return <button key={s.id} type="button" title={s.title} aria-label={`Slide ${i + 1}: ${s.title}`} aria-current={i === index ? 'step' : undefined} onClick={() => go(step)}
+              style={{ marginRight: s.section !== SLIDES[order[step + 1]]?.section ? 8 : 0 }} />;
+          })}
         </div>
         <div className="row r26-actions">
           <button className="r26-btn icon" onClick={() => setOverview((o) => !o)} aria-label="Slide overview (G)" title="Overview (G)"><Grid3x3 size={18} /></button>
