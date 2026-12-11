@@ -1,8 +1,8 @@
 /**
- * Deck outline. Order here == order of slides. The Contents slide reads page
+ * Deck outline. Order here == order of slides. The Content slide reads page
  * numbers from this list so it can never drift out of sync with the deck.
  */
-export type SectionId = 'front' | 'web' | 'software' | 'hardware' | 'outlook' | 'appendix';
+export type SectionId = 'front' | 'web' | 'software' | 'hardware' | 'services' | 'outlook' | 'appendix';
 
 export interface OutlineItem {
   id: string;
@@ -12,7 +12,7 @@ export interface OutlineItem {
 
 export const OUTLINE: OutlineItem[] = [
   { id: 'cover', title: 'Cover', section: 'front' },
-  { id: 'contents', title: 'Contents', section: 'front' },
+  { id: 'contents', title: 'Content', section: 'front' },
   { id: 'summary', title: 'Executive summary', section: 'front' },
   { id: 'numbers', title: '2026 by the numbers', section: 'front' },
 
@@ -47,9 +47,13 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'hw-heatmap', title: 'Hardware · Device activity map', section: 'hardware' },
   { id: 'hw-email', title: 'Hardware · Email Print', section: 'hardware' },
   { id: 'hw-watchlist', title: 'Hardware · Printer maintenance priorities', section: 'hardware' },
+  { id: 'hw-tablets', title: 'Hardware · Tablet distribution', section: 'hardware' },
   { id: 'leaderboard', title: '2026 leaderboard', section: 'hardware' },
 
-  { id: 'div-outlook', title: 'Part 04 · Outlook', section: 'outlook' },
+  { id: 'div-services', title: 'Part 04 · 3rd Party Services', section: 'services' },
+  { id: 'services-overview', title: 'Google Workspace and Ooma', section: 'services' },
+
+  { id: 'div-outlook', title: 'Part 05 · Outlook', section: 'outlook' },
   { id: 'roadmap', title: '2027 priorities', section: 'outlook' },
   { id: 'challenges', title: 'Challenges', section: 'outlook' },
   { id: 'budget', title: 'Software project budgets', section: 'outlook' },

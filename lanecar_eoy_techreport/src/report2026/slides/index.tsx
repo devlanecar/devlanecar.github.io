@@ -2,8 +2,9 @@ import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
 import { ApplicationIntegrations, ChepperdActivity, ChepperdFeatures, Portfolio, ScimikActivity, ScimikFeatures, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
-import { Contents, Cover, DividerHardware, DividerOutlook, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
-import { HwEmail, HwHeatmap, HwInventory, HwScan, HwWatchlist, Leaderboard } from './hardware';
+import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
+import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard } from './hardware';
+import { ServiceOverview } from './services';
 import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview, LlaStatus } from './software';
 import { FcAcquisition, FcContent, FcOverview, FcQuality, LnAudience, LnDemand, LnOpportunity, LnPages, LnSearch } from './web';
 
@@ -16,7 +17,8 @@ const MAP: Record<string, ComponentType> = {
   technology: Technology, 'lla-overview': LlaOverview, 'lla-modules': LlaModules,
   'lla-architecture': LlaArchitecture, 'lla-access': LlaAccess, 'lla-status': LlaStatus,
   'div-hardware': DividerHardware, 'hw-inventory': HwInventory, 'hw-scan': HwScan, 'hw-heatmap': HwHeatmap, 'hw-email': HwEmail,
-  'hw-watchlist': HwWatchlist, leaderboard: Leaderboard,
+  'hw-watchlist': HwWatchlist, 'hw-tablets': HwTablets, leaderboard: Leaderboard,
+  'div-services': DividerServices, 'services-overview': ServiceOverview,
   'div-outlook': DividerOutlook, roadmap: Roadmap, challenges: Challenges, budget: ProjectBudget, team: Team, sources: Sources, closing: Closing,
 };
 

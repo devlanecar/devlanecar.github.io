@@ -169,9 +169,7 @@ export default function Report2026() {
                 Building your {job.format === 'pdf' ? 'PDF' : 'PowerPoint'} · {job.theme === 'dark' ? 'Dark' : 'Light'}
               </div>
               <div className="bar"><span style={{ width: `${pct}%` }} /></div>
-              <div className="row" style={{ justifyContent: 'space-between', fontSize: 15, opacity: 0.85 }}>
-                <span>{job.p.phase}</span><span>{pct}%</span>
-              </div>
+              <div className="r26-prog-caption">{`${job.p.phase} — ${pct}%`}</div>
               <div style={{ fontSize: 13, opacity: 0.6, marginTop: 14, lineHeight: 1.45 }}>
                 Every slide is rendered in its finished state, with animations complete and all images loaded, so the file matches the screen exactly.
               </div>

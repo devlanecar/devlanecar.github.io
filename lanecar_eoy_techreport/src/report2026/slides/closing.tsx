@@ -16,8 +16,8 @@ const TRACKS = [
     name: 'Software', icon: PanelsTopLeft,
     items: [
       ['Run acceptance testing and release the learning app', 'Review adoption of Scimik and Chepperd360'],
-      [],
-      [],
+      ['Implement system maintenance policies', 'Introduce FCCS Games Hub for members, with Coloring Studio, Music Maker, Memory Match, Picture Bingo, and Puzzle World'],
+      ['Automate database schema and file backups', 'Roll out the help desk system'],
     ],
   },
   {
@@ -32,7 +32,7 @@ const TRACKS = [
 
 export function Roadmap() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title="2027 priorities">
+    <Slide section="05" sectionLabel="Outlook" title="2027 priorities">
       <div className="r26-plan">
         {LANES.map(([period, title], column) => (
           <Reveal key={period} delay={column * 0.12}>
@@ -64,7 +64,7 @@ const CHALLENGES = [
 
 export function Challenges() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title="Challenges">
+    <Slide section="05" sectionLabel="Outlook" title="Challenges">
       <div className="r26-challenges-grid">
         {CHALLENGES.map(({ icon: Icon, title, text }, i) => (
           <Reveal key={title} delay={i * 0.09}>
@@ -98,7 +98,7 @@ const BUDGET_STEPS = [
 
 export function ProjectBudget() {
   return (
-    <Slide section="04" sectionLabel="Outlook · Budget proposal"
+    <Slide section="05" sectionLabel="Outlook · Budget proposal"
       title={<span className="r26-budget-title"><span>WHAT WE RECOMMEND:</span> EACH SOFTWARE PROJECT NEED ITS BUDGET</span>}>
       <div className="r26-project-budget">
         <Reveal>
@@ -149,7 +149,7 @@ const TEAMS = [
 
 export function Team() {
   return (
-    <Slide section="04" sectionLabel="Outlook" title="IT team">
+    <Slide section="05" sectionLabel="Outlook" title="IT team">
       <div className="r26-technology">
         <Reveal>
           <section className="panel r26-team">
@@ -186,7 +186,7 @@ export function Sources() {
     ['Epson devices', 'Epson Connect logs read 7 Dec 2026', 'Scan to Cloud retains the last 200 entries per device. Email Print begins 7 Oct. Times are Pacific. Local printing and copying are outside the export.'],
   ];
   return (
-    <Slide section="05" sectionLabel="Appendix" title="Sources and data notes">
+    <Slide section="06" sectionLabel="Appendix" title="Sources and data notes">
       <Reveal>
         <div className="panel r26-sources">
           <table className="tbl">

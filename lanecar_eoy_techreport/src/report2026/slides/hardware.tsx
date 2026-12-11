@@ -269,6 +269,36 @@ export function HwWatchlist() {
   );
 }
 
+const TABLETS = [
+  { location: 'Hackensack', assigned: 47, distributed: 27, pending: 0, rate: 57, color: '#184892' },
+  { location: 'Glen Gardner', assigned: 6, distributed: 5, pending: 0, rate: 83, color: '#12a37c' },
+  { location: 'Union City', assigned: 13, distributed: 10, pending: 10, rate: 77, color: '#cb3f3e' },
+  { location: 'Oxford', assigned: 7, distributed: 2, pending: 0, rate: 29, color: '#f1b022' },
+];
+const TABLET_TOTAL = TABLETS.reduce((total, { assigned }) => total + assigned, 0);
+
+export function HwTablets() {
+  return (
+    <Slide section="03" sectionLabel="Hardware" title="Tablet distribution" lede={`${TABLET_TOTAL} tablets across four locations.`}>
+      <div className="r26-tablet-layout">
+        <Reveal>
+          <div className="r26-tablet-distribution">
+            {TABLETS.map(({ location, assigned, distributed, pending, rate, color }) => (
+              <section key={location} className="r26-tablet-location" style={{ backgroundColor: color }}>
+                <div className="r26-tablet-label">Location</div>
+                <h3>{location}</h3>
+                <strong>{assigned}</strong>
+                <div>{`${distributed} distributed · ${pending} pending`}</div>
+                <b>{`Distribution rate · ${rate}%`}</b>
+              </section>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </Slide>
+  );
+}
+
 /* ============================================================ LEADERBOARD */
 export function Leaderboard() {
   const peak = LN.peakDay;
@@ -291,7 +321,7 @@ export function Leaderboard() {
             <div className="panel" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <div className="label">{it.k}</div>
-                <div style={{ width: 62, height: 62, borderRadius: 18, background: 'rgba(245,171,27,0.16)', color: 'var(--gold-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{it.icon}</div>
+                <div className="r26-leaderboard-icon" aria-hidden="true">{it.icon}</div>
               </div>
               <div className="big" style={{ fontSize: 76, marginTop: 'auto' }}>{it.big}</div>
               <p className="p" style={{ fontSize: 21, marginTop: 12 }}>{it.line}</p>

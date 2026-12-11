@@ -39,19 +39,20 @@ const SECTION_ARTWORK: Record<SectionPhoto, string> = {
   web: '/images/report-2026-web-trend.webp',
   software: '/images/report-2026-software-studio.webp',
   hardware: '/images/report-2026-hardware-cutout.webp',
+  services: '/images/report-2026-services.webp',
   outlook: '/images/report-2026-outlook-cutout.webp',
 };
 
 const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[] }[] = [
-  { n: '01', title: 'Website analytics', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
-  { n: '02', title: 'Software', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
-  { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities'] },
-  { n: '04', title: 'Outlook', section: 'outlook', items: ['2027 priorities', 'Challenges', 'Software project budgets', 'IT team'] },
+  { n: '01', title: 'Websites', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
+  { n: '02', title: 'Applications', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
+  { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities', 'Tablet distribution'] },
+  { n: '04', title: '3rd Party Services', section: 'services', items: ['Google Workspace', 'Ooma'] },
 ];
 
 export function Contents() {
   return (
-    <Slide section="00" sectionLabel="Report guide" title="Contents">
+    <Slide section="00" sectionLabel="Report guide" title="Content">
       <div className="r26-contents">
         {CONTENTS.map((section, index) => {
           const [first, last] = rangeOf(section.section);
@@ -239,4 +240,5 @@ function Divider({ n, title, subtitle, photo, logos }: { n: string; title: strin
 export const DividerWeb = () => <Divider n="01" photo="web" title="Website analytics" subtitle="FCCS website engagement and La Necar search performance." logos={['fccs', 'lanecar']} />;
 export const DividerSoftware = () => <Divider n="02" photo="software" title="Software" subtitle="Business applications, observed usage, and the technical stack." logos={['chepperd', 'scimik']} />;
 export const DividerHardware = () => <Divider n="03" photo="hardware" title="Hardware" subtitle="Epson printers and scanners, Scan to Cloud, and Email Print." />;
-export const DividerOutlook = () => <Divider n="04" photo="outlook" title="Outlook" subtitle="2027 priorities, project budgets, and the IT team." />;
+export const DividerServices = () => <Divider n="04" photo="services" title="3rd Party Services" subtitle="Google Workspace and Ooma." />;
+export const DividerOutlook = () => <Divider n="05" photo="outlook" title="Outlook" subtitle="2027 priorities, project budgets, and the IT team." />;

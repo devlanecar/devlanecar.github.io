@@ -111,7 +111,7 @@ export async function exportDeck(opts: {
     }
   }
   onProgress({ done: total, total, phase: 'Saving file' });
-  const name = `LaNecar_IT_Year-End_Report_2026_${theme === 'dark' ? 'Dark' : 'Light'}`;
+  const name = `IT_Year-End_Report_2026_${theme === 'dark' ? 'Dark' : 'Light'}`;
   if (pdf) pdf.save(`${name}.pdf`);
   else if (pptx) await pptx.writeFile({ fileName: `${name}.pptx` });
 }
