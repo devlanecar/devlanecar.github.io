@@ -105,7 +105,7 @@
   font-weight: 500;
   color: var(--gold-ink);
 }
-/* The opening page of website analytics keeps its branded masthead. */
+/* The opening Websites slide keeps its branded masthead. */
 .r26-head.branded {
   padding: 0 14px 0 20px;
   background: var(--panel2);
@@ -802,6 +802,7 @@
 .r26-contents-card > .label { margin-top: auto; }
 .r26-contents-card ul {
   height: 172px;
+  margin-top: 14px;
   padding-left: 0;
   list-style: none;
   font-size: 22px;
@@ -862,8 +863,8 @@
 .r26-tablet-layout { display: grid; align-content: center; min-height: 680px; }
 .r26-tablet-distribution {
   display: grid;
-  grid-template-columns: 310fr 310fr 17fr 459fr 465fr;
-  aspect-ratio: 1561 / 304;
+  grid-template-columns: 310fr 310fr 459fr 465fr;
+  aspect-ratio: 1544 / 304;
   color: #fff;
   font: 500 22px/1.2 'Segoe UI', Arial, sans-serif;
   font-variant-numeric: normal;
@@ -875,7 +876,6 @@
   align-items: center;
   text-align: center;
 }
-.r26-tablet-location:nth-child(3) { grid-column: 4; }
 .r26-tablet-label { font-size: 16px; font-weight: 700; text-transform: uppercase; }
 .r26-tablet-location h3 { font-size: 38px; font-weight: 700; margin: 14px 0 3px; }
 .r26-tablet-location strong { font-size: 58px; line-height: 1.1; margin-bottom: 20px; }

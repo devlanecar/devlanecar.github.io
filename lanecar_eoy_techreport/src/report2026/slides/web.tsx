@@ -18,7 +18,7 @@ export function LnSearch() {
   const maxM = Math.max(...full.map((m) => m.clicks));
   const peaks = full.filter((m) => m.clicks === maxM).map((m) => m.label).join(' & ');
   return (
-    <Slide section="01" sectionLabel="Website analytics · La Necar" title="Search visibility" logos={['lanecar']} branded
+    <Slide section="01" sectionLabel="Websites · La Necar" title="Search visibility" logos={['lanecar']} branded
       lede={`Google Web Search · ${LN.period.start} to ${LN.period.end}.`}>
       <div className="row" style={{ gap: 24 }}>
         <div style={{ flex: 1 }}><Kpi label="Clicks" value={LN.totals.clicks} sub={`Peak: ${peaks} (${maxM} each)`} size={104} /></div>
@@ -82,7 +82,7 @@ export function LnAudience() {
   const west = LN.regions.find((r) => r.name === 'West Africa')!;
   const total = LN.totals.clicks;
   return (
-    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Who finds <em>us</em></>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Websites · La Necar" title={<>Who finds <em>us</em></>} logos={['lanecar']}
       lede={`${LN.totals.countriesWithImpressions} countries saw results · ${LN.totals.countriesWithClicks} recorded clicks.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 690 }}>
@@ -144,7 +144,7 @@ export function LnPages() {
   const q = LN.queries;
   const itemized = q.listedClicks;
   return (
-    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Pages &amp; <em>queries</em></>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Websites · La Necar" title={<>Pages &amp; <em>queries</em></>} logos={['lanecar']}
       lede={`${LN.pageUrlEntries} URL entries grouped into ${LN.pages.length} pages.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 960 }}>
@@ -203,7 +203,7 @@ export function LnDemand() {
   const groups = LN.pageGroups;
   const queryShare = fmt(LN.queries.listedClicks / LN.totals.clicks * 100, 1);
   return (
-    <Slide section="01" sectionLabel="Website analytics · La Necar" title="Search demand by page group" logos={['lanecar']}
+    <Slide section="01" sectionLabel="Websites · La Necar" title="Search demand by page group" logos={['lanecar']}
       lede={`${fmt(LN.pageTotals.impressions)} page impressions across ${LN.pages.length} URLs.`}>
       <div className="r26-demand-grid">
         <Reveal>
@@ -274,7 +274,7 @@ export function LnOpportunity() {
   const top = LN.queries.topNonBrandByImpressions;
   const pharma = top.find((t) => /affordable secure pharmaceutical/.test(t.q));
   return (
-    <Slide section="01" sectionLabel="Website analytics · La Necar" title={<>Where the <em>upside</em> is</>} logos={['lanecar']}
+    <Slide section="01" sectionLabel="Websites · La Necar" title={<>Where the <em>upside</em> is</>} logos={['lanecar']}
       lede="High-ranking pages with low click-through rates.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 1060 }}>
@@ -342,7 +342,7 @@ export function FcOverview() {
   });
   const ticks = weekly.filter((w, i) => i === 0 || Number(w.d.slice(8, 10)) <= 7).map((w) => w.d);
   return (
-    <Slide section="01" sectionLabel="Website analytics · FCCS" title="Audience and engagement" logos={['fccs']} branded
+    <Slide section="01" sectionLabel="Websites · FCCS" title="Audience and engagement" logos={['fccs']} branded
       lede={`Google Analytics 4, ${FC.period.start.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')} to ${FC.period.end.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')}.`}>
       <div className="row" style={{ gap: 24 }}>
         <div style={{ flex: 1 }}><Kpi label="Active users" value={T.activeUsers} sub={`${fmt(T.sessions)} sessions`} size={104} /></div>
@@ -395,7 +395,7 @@ export function FcAcquisition() {
   const email = FC.channels.find((c) => c.name === 'Email');
   const direct = FC.channels.find((c) => c.name === 'Direct');
   return (
-    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>How people <em>arrive</em></>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Websites · FCCS" title={<>How people <em>arrive</em></>} logos={['fccs']}
       lede={`${fmt(FC.totals.sessions)} sessions by source and medium.`}>
       <div className="r26-acquisition-grid">
         <Reveal>
@@ -519,7 +519,7 @@ function ContentTreemap() {
 export function FcContent() {
   const { P } = useReport();
   return (
-    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>What they <em>read</em></>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Websites · FCCS" title={<>What they <em>read</em></>} logos={['fccs']}
       lede={`${fmt(FC.totals.views)} views across ${FC.totals.pageTitles} page titles.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 920 }}>
@@ -562,7 +562,7 @@ export function FcQuality() {
     { k: 'Key events', big: '0', sub: 'conversions configured in GA4, so form and tour requests are invisible', fix: 'Define 4–5 key events', tone: 'mint' },
   ];
   return (
-    <Slide section="01" sectionLabel="Website analytics · FCCS" title={<>Traffic <em>quality</em> &amp; hygiene</>} logos={['fccs']}
+    <Slide section="01" sectionLabel="Websites · FCCS" title={<>Traffic <em>quality</em> &amp; hygiene</>} logos={['fccs']}
       lede="Reporting gaps and site fixes.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 800 }}>

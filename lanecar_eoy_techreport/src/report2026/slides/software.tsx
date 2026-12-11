@@ -18,7 +18,7 @@ export function LlaOverview() {
     { v: count(['pending']), c: P.blue, l: 'Pending' },
   ];
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title="Launch readiness"
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Launch readiness"
       lede={LLA_META.stage}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 560 }}>
@@ -73,7 +73,7 @@ function ModuleList({ title, tone, rows }: { title: string; tone: string; rows: 
 }
 export function LlaModules() {
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Two sides, <em>one platform</em></>}
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title={<>Two sides, <em>one platform</em></>}
       lede="Learner and administrator tools share one API.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ flex: 1 }}><ModuleList title="Learner" tone="mint" rows={LLA_LEARNER_MODULES} /></Reveal>
@@ -86,7 +86,7 @@ export function LlaModules() {
 /* ====================================================== LLA ARCHITECTURE */
 export function LlaArchitecture() {
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title="Architecture and hosting plan">
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Architecture and hosting plan">
       <div className="r26-architecture">
         <Reveal>
           <section className="panel r26-architecture-panel">
@@ -134,7 +134,7 @@ export function LlaAccess() {
   const cell = (v: string) =>
     v === 'yes' ? <Check size={22} color="var(--mint)" strokeWidth={3} /> : v === 'no' ? <Minus size={22} color="var(--ink3)" /> : <span className="tag" style={{ fontSize: 12, padding: '2px 10px' }}>{v}</span>;
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Access, security &amp; <em>quality</em></>}
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title={<>Access, security &amp; <em>quality</em></>}
       lede="Permissions by role and current security controls.">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 930 }}>
@@ -195,7 +195,7 @@ export function LlaStatus() {
   const done = LLA_STATUS.filter((s) => s.state === 'implemented');
   const rest = LLA_STATUS.filter((s) => s.state !== 'implemented');
   return (
-    <Slide section="02" sectionLabel="Software · Language Learning App" title={<>Year-end <em>status board</em></>}
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title={<>Year-end <em>status board</em></>}
       lede={`Status as of ${LLA_META.asOf}.`}>
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ flex: 1 }}>

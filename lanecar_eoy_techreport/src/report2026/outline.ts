@@ -16,7 +16,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'summary', title: 'Executive summary', section: 'front' },
   { id: 'numbers', title: '2026 by the numbers', section: 'front' },
 
-  { id: 'div-web', title: 'Part 01 · Web presence', section: 'web' },
+  { id: 'div-web', title: 'Part 01 · Websites', section: 'web' },
   { id: 'fc-overview', title: 'FCCS · Audience & engagement', section: 'web' },
   { id: 'fc-acquisition', title: 'FCCS · Acquisition', section: 'web' },
   { id: 'fc-content', title: 'FCCS · Content map', section: 'web' },
@@ -27,8 +27,8 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'ln-demand', title: 'La Necar · Search demand by page group', section: 'web' },
   { id: 'ln-opportunity', title: 'La Necar · Opportunity map', section: 'web' },
 
-  { id: 'div-software', title: 'Part 02 · Software', section: 'software' },
-  { id: 'portfolio', title: 'Software portfolio', section: 'software' },
+  { id: 'div-software', title: 'Part 02 · Web Apps', section: 'software' },
+  { id: 'portfolio', title: 'Web app portfolio', section: 'software' },
   { id: 'technology', title: 'Technical stack', section: 'software' },
   { id: 'scimik-features', title: 'Scimik · Features & roles', section: 'software' },
   { id: 'scimik-usage', title: 'Scimik · Audit activity', section: 'software' },
@@ -47,7 +47,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'hw-heatmap', title: 'Hardware · Device activity map', section: 'hardware' },
   { id: 'hw-email', title: 'Hardware · Email Print', section: 'hardware' },
   { id: 'hw-watchlist', title: 'Hardware · Printer maintenance priorities', section: 'hardware' },
-  { id: 'hw-tablets', title: 'Hardware · Tablet distribution', section: 'hardware' },
+  { id: 'hw-tablets', title: 'Hardware · Tablets', section: 'hardware' },
   { id: 'leaderboard', title: '2026 leaderboard', section: 'hardware' },
 
   { id: 'div-services', title: 'Part 04 · 3rd Party Services', section: 'services' },

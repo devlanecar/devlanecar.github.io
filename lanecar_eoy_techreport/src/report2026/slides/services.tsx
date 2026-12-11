@@ -5,7 +5,7 @@ const GOOGLE_SERVICES = [
   { icon: Mail, title: 'Gmail accounts', detail: 'Manage Gmail accounts across FCCS and La Necar.' },
   { icon: FolderOpen, title: 'Department folders', detail: 'Organize and manage shared folders across departments.' },
   { icon: KeyRound, title: 'Access controls', detail: 'Manage permissions for department folders and shared files.' },
-  { icon: ShieldCheck, title: 'Account and email security', detail: 'Handle password resets and two-factor authentication (2FA), respond to phishing attacks, and use periodic sign-outs.' },
+  { icon: ShieldCheck, title: 'Account and email security', detail: 'Handle password resets and two-factor authentication (2FA), respond to phishing attacks, and implement periodic sign-outs.' },
 ];
 
 const OOMA = [

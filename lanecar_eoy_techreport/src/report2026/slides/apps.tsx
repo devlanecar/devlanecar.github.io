@@ -25,7 +25,7 @@ const portfolio: { name: string; brand?: BrandKey; area: string; status: string;
 
 export function Portfolio() {
   return (
-    <Slide section="02" sectionLabel="Software" title="Application portfolio">
+    <Slide section="02" sectionLabel="Web Apps" title="Web app portfolio">
       <div className="r26-portfolio">
         {portfolio.map((app, i) => (
           <Reveal key={app.name} delay={0.1 + i * 0.1}>
@@ -51,7 +51,7 @@ function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; nam
   const firstMonth = report.start.slice(0, 7);
   const lastMonth = report.end.slice(0, 7);
   return (
-    <Slide section="02" sectionLabel="Software · Audit activity" title={name} logos={[brand]}
+    <Slide section="02" sectionLabel="Web Apps · Audit activity" title={name} logos={[brand]}
       lede={date.format(new Date(report.start)) + ' to ' + date.format(new Date(report.end)) + ' 2026 UTC · ' + fmt(report.events) + ' events on ' + report.activeDays + ' days'}>
       <div className="r26-usage-grid">
         <Reveal>
@@ -127,7 +127,7 @@ function ApplicationFeatures({ app }: { app: keyof typeof applicationDetails }) 
   const details = applicationDetails[app];
   const log = APP_USAGE[app];
   return (
-    <Slide section="02" sectionLabel="Software · Features and roles" title={details.name} logos={[app]}>
+    <Slide section="02" sectionLabel="Web Apps · Features and roles" title={details.name} logos={[app]}>
       <div className="r26-app-details">
         <Reveal>
           <section className="panel r26-app-feature-panel">
@@ -178,7 +178,7 @@ const integrations = [
 
 export function ApplicationIntegrations() {
   return (
-    <Slide section="02" sectionLabel="Software" title="Application integrations"
+    <Slide section="02" sectionLabel="Web Apps" title="Application integrations"
       lede="Configuration from the app screenshots and activity from the audit exports.">
       <div className="r26-integrations">
         {integrations.map(({ app, groups }, i) => (
@@ -225,7 +225,7 @@ const technology: { title: string; groups: { label: string; items: string[] }[] 
 
 export function Technology() {
   return (
-    <Slide section="02" sectionLabel="Software" title="Technical stack"
+    <Slide section="02" sectionLabel="Web Apps" title="Technical stack"
       lede="Shared platforms, application stacks, controls, and modules.">
       <div className="r26-technology">
         {technology.map((column, i) => (

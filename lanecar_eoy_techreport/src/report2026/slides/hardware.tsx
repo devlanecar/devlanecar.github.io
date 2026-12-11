@@ -279,7 +279,7 @@ const TABLET_TOTAL = TABLETS.reduce((total, { assigned }) => total + assigned, 0
 
 export function HwTablets() {
   return (
-    <Slide section="03" sectionLabel="Hardware" title="Tablet distribution" lede={`${TABLET_TOTAL} tablets across four locations.`}>
+    <Slide section="03" sectionLabel="Hardware" title="Tablets" lede={`${TABLET_TOTAL} tablets across four locations.`}>
       <div className="r26-tablet-layout">
         <Reveal>
           <div className="r26-tablet-distribution">
