@@ -44,6 +44,34 @@ export function Portfolio() {
   );
 }
 
+const yearEndStatuses = [
+  { name: 'Scimik', status: 'In use', tone: 'mint', evidence: `${fmt(scimik.events)} audit events across ${scimik.activeDays} days. Resource Hub and intake imports logged.`, next: 'Review adoption in Q1.' },
+  { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days. QA Portal integration tested.`, next: 'Review adoption in Q1.' },
+  { name: 'Language Learning App', status: 'Launch pending', tone: 'gold', evidence: `${implemented} of ${LLA_STATUS.length} workstreams implemented, including learner and admin tools in English and Spanish.`, next: 'Complete acceptance testing and target a Q1 release.' },
+  { name: 'FCCS Interactive Games Hub', status: 'Rollout planned', tone: 'gold', evidence: 'Developed accessible member games and tested functionality.', next: 'Introduce the hub to members in Q2.' },
+  { name: 'IT Help Desk Center', status: 'Rollout planned', tone: 'gold', evidence: 'Built a central place for staff to request technical support.', next: 'Roll out the help desk in the second half of 2027.' },
+  { name: 'Chepperd Forms', status: 'Restored', tone: 'blue', evidence: 'Restored the WordPress site, preserved form references and improved navigation and search.', next: 'Continue monitoring and maintenance.' },
+] as const;
+
+export function AppStatusBoard() {
+  return (
+    <Slide section="02" sectionLabel="Web Apps" title="Year-end status board">
+      <Reveal className="r26-status-board">
+        <section className="panel">
+          <table aria-label="Year-end app status and 2027 follow-up">
+            <thead><tr><th scope="col">Application</th><th scope="col">Year-end status</th><th scope="col">2026 progress</th><th scope="col">2027 follow-up</th></tr></thead>
+            <tbody>{yearEndStatuses.map(({ name, status, tone, evidence, next }) => (
+              <tr key={name}>
+                <th scope="row">{name}</th><td><span className={`tag ${tone}`}>{status}</span></td><td>{evidence}</td><td>{next}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </section>
+      </Reveal>
+    </Slide>
+  );
+}
+
 function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; name: string; notes: string }) {
   const report = APP_USAGE[brand];
   const entered = useEntered(220);
@@ -159,40 +187,43 @@ function ApplicationFeatures({ app }: { app: keyof typeof applicationDetails }) 
 export const ScimikFeatures = () => <ApplicationFeatures app="scimik" />;
 export const ChepperdFeatures = () => <ApplicationFeatures app="chepperd" />;
 
-const integrations = [
-  {
-    app: 'scimik', groups: [
+const integrations = {
+  scimik: [
       ['Communications', 'Twilio automated voice and live call bridge were enabled in the supplied dashboard view. SMS, MMS, and emergency calling were off.'],
       ['Dispatch and service controls', 'Dispatch cadence is configurable. The integrations panel includes Webhook Controls, Google Workspace, LiveKit, and Resource Hub.'],
       ['Audit evidence', 'The log records Resource Hub events and ISP and SDR imports. Communication settings show configuration at the time of the screenshot.'],
-    ],
-  },
-  {
-    app: 'chepperd', groups: [
+  ],
+  chepperd: [
       ['Intake webhooks', 'Webhook configuration and logs are available. Audit events include payload views and historical backfill batches.'],
       ['Background jobs', 'The dashboard can read priority folders and optimize stored files. Jobs can run on demand, once on a schedule, or on a repeating interval.'],
       ['AI and file access', 'AI settings and job logs sit beside worker controls. Asset Library combines file processing with attribute-based access.'],
-    ],
-  },
-] as const;
+  ],
+} as const;
 
-export function ApplicationIntegrations() {
+function ApplicationIntegrations({ app }: { app: keyof typeof integrations }) {
+  const { name } = applicationDetails[app];
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Application integrations"
-      lede="Configuration from the app screenshots and activity from the audit exports.">
+    <Slide section="02" sectionLabel={`Web Apps · ${name}`} title={`${name} integrations`} logos={[app]}>
       <div className="r26-integrations">
-        {integrations.map(({ app, groups }, i) => (
-          <Reveal key={app} delay={i * 0.16}>
-            <section className="panel r26-app-feature-panel">
-              <div className="r26-app-integration-head"><h3 className="h3">{applicationDetails[app].name}</h3><Logos items={[app]} height={58} /></div>
-              <dl>{groups.map(([name, description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
-            </section>
-          </Reveal>
-        ))}
+        <Reveal>
+          <section className="panel r26-integration-detail">
+            <h3 className="h3">Configuration and activity</h3>
+            <dl>{integrations[app].map(([topic, description]) => <div key={topic}><dt>{topic}</dt><dd>{description}</dd></div>)}</dl>
+          </section>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <figure className="panel r26-integration-screen">
+            <img src={`/images/report-2026-${app}-integrations.webp`} alt={`${name} integrations dashboard`} />
+            <figcaption>{app === 'scimik' ? 'Communications and dispatch configuration' : 'Background jobs, webhooks, AI settings and logs'}</figcaption>
+          </figure>
+        </Reveal>
       </div>
     </Slide>
   );
 }
+
+export const ScimikIntegrations = () => <ApplicationIntegrations app="scimik" />;
+export const ChepperdIntegrations = () => <ApplicationIntegrations app="chepperd" />;
 
 const technology: { title: string; groups: { label: string; items: string[] }[] }[] = [
   {

@@ -1,4 +1,5 @@
 import { Reveal, Slide } from '../components/kit';
+import { ReportBars } from '../components/report-bars';
 
 const PROVIDERS = [
   ['Google Workspace', 'All departments', 'Email, collaboration and security'],
@@ -42,9 +43,9 @@ const VPN_GROUPS = [
   'IT Department', 'FCCS Human Resources', 'Intake Department', 'FCCS Administrator',
 ];
 
-function ServiceTable({ columns, rows }: { columns: string[]; rows: (string | number)[][] }) {
+function ServiceTable({ columns, rows, fill = false }: { columns: string[]; rows: (string | number)[][]; fill?: boolean }) {
   return (
-    <table className="r26-ops-table">
+    <table className={fill ? 'r26-ops-table r26-ops-table-fill' : 'r26-ops-table'}>
       <thead><tr>{columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
       <tbody>{rows.map(([label, ...values]) => (
         <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={columns[index + 1]}>{value}</td>)}</tr>
@@ -53,30 +54,30 @@ function ServiceTable({ columns, rows }: { columns: string[]; rows: (string | nu
   );
 }
 
-function Rates({ metrics }: { metrics: { label: string; value: number; detail: string }[] }) {
-  return (
-    <div className="r26-ops-rates">
-      {metrics.map(({ label, value, detail }) => (
-        <div key={label}>
-          <div className="r26-ops-rate-label"><strong>{label}</strong><strong>{value.toFixed(2)}%</strong></div>
-          <div className="r26-ops-meter" aria-hidden="true"><span style={{ width: `${value}%` }} /></div>
-          <p>{detail}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function ServiceOverview() {
   return (
     <Slide section="04" sectionLabel="3rd Party Services" title="Third-party service directory"
       lede="13 managed services across seven operational areas.">
-      <Reveal>
-        <div className="panel r26-ops-directory">
-          <ServiceTable columns={['Provider', 'Department or users', 'Operational purpose']} rows={PROVIDERS} />
-          <p className="r26-ops-note">IT handles configuration, access management, technical support and vendor coordination. Snapshot as of 11 December 2026.</p>
-        </div>
-      </Reveal>
+      <div className="r26-ops-split r26-directory-layout">
+        <Reveal>
+          <div className="panel r26-ops-directory">
+            <ServiceTable columns={['Provider', 'Department or users', 'Operational purpose']} rows={PROVIDERS} />
+            <p className="r26-ops-note">IT handles configuration, access management, technical support and vendor coordination. Snapshot as of 11 December 2026.</p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <section className="panel r26-ops-panel">
+            <div className="r26-report-stat"><strong>13</strong><span>managed providers</span></div>
+            <ReportBars title="Providers by primary use" max={4} colorful rows={[
+              { label: 'Marketing', values: [4] },
+              { label: 'Cloud and hosting', values: [3] },
+              { label: 'Used by all departments', values: [2] },
+              { label: 'Specialist services', values: [4] },
+            ]} />
+            <p className="r26-ops-note">Specialist services cover remote access, notifications, transcription and website accessibility.</p>
+          </section>
+        </Reveal>
+      </div>
     </Slide>
   );
 }
@@ -89,10 +90,10 @@ export function WorkspaceAccounts() {
           <section className="panel r26-ops-panel">
             <h3 className="h3">Account status</h3>
             <ServiceTable columns={['Account status', ...ORGANIZATIONS]} rows={ACCOUNTS} />
-            <Rates metrics={[
-              { label: 'FCCS share of registered accounts', value: 66.39, detail: '243 FCCS and 123 La Necar accounts, 366 combined.' },
-              { label: 'Active accounts across both organizations', value: 97.54, detail: '357 active and 9 suspended (2.46%).' },
+            <ReportBars title="Account status by organization" max={400} series={['Active', 'Suspended']} rows={[
+              { label: 'FCCS', values: [241, 2] }, { label: 'La Necar', values: [116, 7] }, { label: 'Combined', values: [357, 9] },
             ]} />
+            <p className="r26-ops-note">FCCS holds 66.39% of registered accounts. Overall, 9 accounts are suspended (2.46%).</p>
             <p className="r26-ops-note">Includes department and device accounts. Excludes deleted accounts and cumulative changes during the year.</p>
           </section>
         </Reveal>
@@ -119,7 +120,7 @@ export function WorkspaceAuthentication() {
         <Reveal>
           <section className="panel r26-ops-panel">
             <h3 className="h3">2FA by organization</h3>
-            <ServiceTable columns={['Security indicator', ...ORGANIZATIONS]} rows={AUTHENTICATION} />
+            <ServiceTable columns={['Security indicator', ...ORGANIZATIONS]} rows={AUTHENTICATION} fill />
             <p className="r26-ops-note">Enforcement counts accounts subject to the policy. Enrollment counts those that have completed setup.</p>
           </section>
         </Reveal>
@@ -127,9 +128,8 @@ export function WorkspaceAuthentication() {
           <section className="panel r26-ops-panel">
             <h3 className="h3">Policy and follow-up</h3>
             <p className="p">After a phishing email attack originating from the La Necar website, IT introduced mandatory 2FA and a mandatory 90-day password reset cycle.</p>
-            <Rates metrics={[
-              { label: '2FA enrollment', value: 77.87, detail: '285 enrolled. 81 still to enroll.' },
-              { label: '2FA enforcement', value: 99.18, detail: '363 enforced. 3 accounts outside enforcement.' },
+            <ReportBars title="Enrollment and enforcement" max={100} unit="%" colorful rows={[
+              { label: 'Enrollment', values: [77.87] }, { label: 'Enforcement', values: [99.18] },
             ]} />
             <p className="r26-ops-note">Prioritize active users among the 81 unenrolled accounts. Review legitimate exceptions, monitor password compliance, and continue enrollment and authentication support.</p>
           </section>
@@ -148,10 +148,10 @@ export function OomaOffice() {
           <section className="panel r26-ops-panel">
             <h3 className="h3">Telephone line inventory</h3>
             <ServiceTable columns={['Organization', 'Voice', 'Virtual fax', 'Total']} rows={PHONE_LINES} />
-            <Rates metrics={[
-              { label: 'Voice share of all lines', value: 84.91, detail: '90 voice lines and 16 virtual fax lines (15.09%).' },
-              { label: 'FCCS share of all lines', value: 69.81, detail: '74 FCCS and 32 La Necar lines (30.19%).' },
+            <ReportBars title="Voice and fax lines on a common scale" max={110} series={['Voice', 'Virtual fax']} rows={[
+              { label: 'FCCS', values: [62, 12] }, { label: 'La Necar', values: [28, 4] }, { label: 'Combined', values: [90, 16] },
             ]} />
+            <p className="r26-ops-note">Voice represents 84.91% of all lines. FCCS holds 69.81% of the inventory.</p>
             <p className="r26-ops-note">The 106 lines are an inventory count. Annual call volume is outside this measure.</p>
           </section>
         </Reveal>
@@ -181,11 +181,11 @@ export function VpnAndHosting() {
         <Reveal>
           <section className="panel r26-ops-panel">
             <h3 className="h3">NordLayer VPN</h3>
-            <p className="p">12 departmental and functional accounts, up to six devices per account.</p>
+            <div className="r26-report-stat"><strong>72</strong><span>maximum devices across 12 accounts</span></div>
             <ul className="r26-ops-vpn">
               {VPN_GROUPS.map((group) => <li key={group}><span>{group}</span><strong>6</strong></li>)}
             </ul>
-            <p className="r26-ops-note">72 devices is the theoretical capacity. Actual utilization remains to be reviewed.</p>
+            <p className="r26-ops-note">Each account allows six devices. The source reports theoretical capacity. Actual utilization remains to be reviewed.</p>
           </section>
         </Reveal>
         <Reveal delay={0.12}>
@@ -210,7 +210,7 @@ export function ServiceOperations() {
         <Reveal>
           <section className="panel r26-ops-panel">
             <h3 className="h3">Day-to-day support</h3>
-            <ServiceTable columns={['Area', 'Activities']} rows={[
+            <ServiceTable columns={['Area', 'Activities']} fill rows={[
               ['Email and authentication', 'Account setup, password resets, suspension, 2FA enrollment and troubleshooting, and access restoration.'],
               ['Telephone', 'Account configuration, extensions and troubleshooting.'],
               ['Devices and printers', 'Lenovo tablets, computers, printer configuration and staff access.'],

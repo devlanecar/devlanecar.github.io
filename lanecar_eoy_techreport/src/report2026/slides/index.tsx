@@ -1,12 +1,12 @@
 import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
-import { ApplicationIntegrations, ChepperdActivity, ChepperdFeatures, Portfolio, ScimikActivity, ScimikFeatures, Technology } from './apps';
+import { AppStatusBoard, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
 import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard } from './hardware';
 import { OomaOffice, ServiceOperations, ServiceOverview, VpnAndHosting, WorkspaceAccounts, WorkspaceAuthentication } from './services';
 import { HardwareTraining, IndustryTrends, OperatingReview, OperatingRoadmap, ProjectDelivery } from './updates';
-import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview, LlaStatus } from './software';
+import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview } from './software';
 import { FcAcquisition, FcContent, FcOverview, FcQuality, LnAudience, LnDemand, LnOpportunity, LnPages, LnSearch } from './web';
 
 const MAP: Record<string, ComponentType> = {
@@ -14,9 +14,9 @@ const MAP: Record<string, ComponentType> = {
   'div-web': DividerWeb, 'ln-search': LnSearch, 'ln-audience': LnAudience, 'ln-pages': LnPages, 'ln-demand': LnDemand, 'ln-opportunity': LnOpportunity,
   'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
   'div-software': DividerSoftware, portfolio: Portfolio, 'chepperd-usage': ChepperdActivity, 'scimik-usage': ScimikActivity,
-  'chepperd-features': ChepperdFeatures, 'scimik-features': ScimikFeatures, 'app-integrations': ApplicationIntegrations,
+  'chepperd-features': ChepperdFeatures, 'scimik-features': ScimikFeatures, 'scimik-integrations': ScimikIntegrations, 'chepperd-integrations': ChepperdIntegrations,
   technology: Technology, 'lla-overview': LlaOverview, 'lla-modules': LlaModules,
-  'lla-architecture': LlaArchitecture, 'lla-access': LlaAccess, 'lla-status': LlaStatus,
+  'lla-architecture': LlaArchitecture, 'lla-access': LlaAccess, 'app-status': AppStatusBoard,
   'div-hardware': DividerHardware, 'hw-inventory': HwInventory, 'hw-scan': HwScan, 'hw-heatmap': HwHeatmap, 'hw-email': HwEmail,
   'hw-watchlist': HwWatchlist, 'hw-tablets': HwTablets, 'hw-training': HardwareTraining, leaderboard: Leaderboard,
   'project-delivery': ProjectDelivery,
