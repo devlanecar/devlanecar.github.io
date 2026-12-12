@@ -184,6 +184,7 @@ export function Sources() {
     ['Scimik', 'Audit export, ' + scimik.start + ' to ' + scimik.end + ' UTC', 'Events grouped by audited feature. Import batches can produce many record-level events. Interface screenshots confirm feature labels.'],
     ['Language Learning App', 'IT status report, 7 Dec 2026', 'The AWS architecture is proposed. The 119 passing tests were reported by an earlier audit.'],
     ['Epson devices', 'Epson Connect logs read 7 Dec 2026', 'Scan to Cloud retains the last 200 entries per device. Email Print begins 7 Oct. Times are Pacific. Local printing and copying are outside the export.'],
+    ['Service operations and hardware', '2026 Annual IT Performance and Digital Transformation Report, 11 Dec snapshot', 'Service, email, 2FA, Ooma, VPN and tablet figures are point-in-time. VPN capacity is theoretical.'],
   ];
   return (
     <Slide section="06" sectionLabel="Appendix" title="Sources and data notes">

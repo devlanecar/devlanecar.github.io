@@ -38,16 +38,16 @@ type SectionPhoto = Exclude<SectionId, 'front' | 'appendix'>;
 const SECTION_ARTWORK: Record<SectionPhoto, string> = {
   web: '/images/report-2026-web-trend-color.webp',
   software: '/images/report-2026-software-studio.webp',
-  hardware: '/images/report-2026-hardware-cutout.webp',
+  hardware: '/images/report-2026-hardware-workstation.webp',
   services: '/images/report-2026-services.webp',
   outlook: '/images/report-2026-outlook-cutout.webp',
 };
 
-const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[] }[] = [
+const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[]; planned?: string[] }[] = [
   { n: '01', title: 'Websites', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
-  { n: '02', title: 'Web Apps', section: 'software', items: ['Scimik', 'Chepperd360', 'Language Learning App'] },
-  { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities', 'Tablets'] },
-  { n: '04', title: '3rd Party Services', section: 'services', items: ['Google Workspace', 'Ooma'] },
+  { n: '02', title: 'Web Apps', section: 'software', items: ['Scimik', 'Chepperd360'], planned: ['Language Learning App', 'FCCS Interactive Games Hub', 'IT Help Desk Center'] },
+  { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities', 'Tablets', 'Device support and training'] },
+  { n: '04', title: '3rd Party Services', section: 'services', items: ['13-service directory', 'Google Workspace and 2FA', 'Ooma Office', 'NordLayer and cloud hosting', 'Support and security'] },
 ];
 
 export function Contents() {
@@ -63,7 +63,11 @@ export function Contents() {
                 <img className="r26-contents-photo" src={SECTION_ARTWORK[section.section]} alt="" />
                 <h3 className="h3">{section.title}</h3>
                 <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                <div className="label">Pages {first} to {last}</div>
+                {section.planned && <div className="r26-contents-planned">
+                  <div className="label">Planned 2027 rollouts</div>
+                  <ul>{section.planned.map((item) => <li key={item}>{item}</li>)}</ul>
+                </div>}
+                <div className="label r26-contents-pages">Pages {first} to {last}</div>
               </div>
             </Reveal>
           );
@@ -239,6 +243,6 @@ function Divider({ n, title, subtitle, photo, logos }: { n: string; title: strin
 
 export const DividerWeb = () => <Divider n="01" photo="web" title="Websites" subtitle="FCCS website engagement and La Necar search performance." logos={['fccs', 'lanecar']} />;
 export const DividerSoftware = () => <Divider n="02" photo="software" title="Web Apps" subtitle="Business applications, observed usage, and the technical stack." logos={['chepperd', 'scimik']} />;
-export const DividerHardware = () => <Divider n="03" photo="hardware" title="Hardware" subtitle="Epson printers and scanners, Scan to Cloud, and Email Print." />;
-export const DividerServices = () => <Divider n="04" photo="services" title="3rd Party Services" subtitle="Google Workspace and Ooma." />;
-export const DividerOutlook = () => <Divider n="05" photo="outlook" title="Outlook" subtitle="2027 priorities, project budgets, and the IT team." />;
+export const DividerHardware = () => <Divider n="03" photo="hardware" title="Hardware" subtitle="Printers, scanners, tablet distribution and device support." />;
+export const DividerServices = () => <Divider n="04" photo="services" title="3rd Party Services" subtitle="Accounts, communications, infrastructure and support." />;
+export const DividerOutlook = () => <Divider n="05" photo="outlook" title="Outlook" subtitle="Industry trends, 2027 priorities and project budgets." />;

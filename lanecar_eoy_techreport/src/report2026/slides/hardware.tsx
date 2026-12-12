@@ -270,29 +270,45 @@ export function HwWatchlist() {
 }
 
 const TABLETS = [
-  { location: 'Hackensack', assigned: 47, distributed: 27, pending: 0, rate: 57, color: '#184892' },
-  { location: 'Glen Gardner', assigned: 6, distributed: 5, pending: 0, rate: 83, color: '#12a37c' },
-  { location: 'Union City', assigned: 13, distributed: 10, pending: 10, rate: 77, color: '#cb3f3e' },
-  { location: 'Oxford', assigned: 7, distributed: 2, pending: 0, rate: 29, color: '#f1b022' },
+  { location: 'Hackensack', assigned: 47, distributed: 27, pending: 0, rate: 57.45 },
+  { location: 'Glen Gardner', assigned: 6, distributed: 5, pending: 0, rate: 83.33 },
+  { location: 'Union City', assigned: 13, distributed: 10, pending: 10, rate: 76.92 },
+  { location: 'Oxford', assigned: 7, distributed: 2, pending: 0, rate: 28.57 },
 ];
 const TABLET_TOTAL = TABLETS.reduce((total, { assigned }) => total + assigned, 0);
+const TABLET_DISTRIBUTED = TABLETS.reduce((total, { distributed }) => total + distributed, 0);
+const TABLET_PENDING = TABLETS.reduce((total, { pending }) => total + pending, 0);
+const TABLET_RATE = (100 * TABLET_DISTRIBUTED / TABLET_TOTAL).toFixed(2);
 
 export function HwTablets() {
   return (
-    <Slide section="03" sectionLabel="Hardware" title="Tablets" lede={`${TABLET_TOTAL} tablets across four locations.`}>
+    <Slide section="03" sectionLabel="Hardware" title="Tablets" lede={`${TABLET_DISTRIBUTED} of ${TABLET_TOTAL} distributed across four FCCS centers.`}>
       <div className="r26-tablet-layout">
         <Reveal>
           <div className="r26-tablet-distribution">
-            {TABLETS.map(({ location, assigned, distributed, pending, rate, color }) => (
-              <section key={location} className="r26-tablet-location" style={{ backgroundColor: color }}>
-                <div className="r26-tablet-label">Location</div>
+            {TABLETS.map(({ location, assigned, distributed, pending, rate }) => (
+              <section key={location} className="r26-tablet-location">
                 <h3>{location}</h3>
                 <strong>{assigned}</strong>
-                <div>{`${distributed} distributed · ${pending} pending`}</div>
-                <b>{`Distribution rate · ${rate}%`}</b>
+                <div>{`${distributed} distributed · ${pending} reported pending`}</div>
+                <b>{`Distribution rate · ${rate.toFixed(2)}%`}</b>
+                <div className="r26-ops-meter" aria-hidden="true"><span style={{ width: `${rate}%` }} /></div>
               </section>
             ))}
           </div>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <section className="panel r26-tablet-summary">
+            <div>
+              <h3 className="h3">Overall distribution</h3>
+              <strong className="big">{`${TABLET_RATE}%`}</strong>
+              <div className="r26-ops-meter" aria-hidden="true"><span style={{ width: `${TABLET_RATE}%` }} /></div>
+            </div>
+            <div>
+              <p className="p">{`${TABLET_DISTRIBUTED} recorded as distributed · ${TABLET_TOTAL - TABLET_DISTRIBUTED} not recorded as distributed (39.73%) · ${TABLET_PENDING} reported pending.`}</p>
+              <p className="r26-ops-note">Tablets are allocated to mentors for digital reporting and daily work. The source records 10 pending at Union City alongside 13 total and 10 distributed. This does not reconcile. Reported pending is separate from undistributed inventory.</p>
+            </div>
+          </section>
         </Reveal>
       </div>
     </Slide>
