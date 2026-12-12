@@ -1,6 +1,6 @@
 import { CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import type { BrandKey } from '../components/kit';
-import { APP_USAGE, FC, HW, LN } from '../data';
+import { APP_USAGE, FC, HW, LN, TABLET_RATE } from '../data';
 import { LLA_STATUS } from '../lla';
 import { pageOf, rangeOf } from '../outline';
 import type { SectionId } from '../outline';
@@ -46,7 +46,7 @@ const SECTION_ARTWORK: Record<SectionPhoto, string> = {
 const CONTENTS: { n: string; title: string; section: SectionPhoto; items: string[]; planned?: string[] }[] = [
   { n: '01', title: 'Websites', section: 'web', items: ['FCCS website', 'La Necar website', 'Traffic quality and opportunities'] },
   { n: '02', title: 'Web Apps', section: 'software', items: ['Scimik', 'Chepperd360'], planned: ['Language Learning App', 'FCCS Interactive Games Hub', 'IT Help Desk Center'] },
-  { n: '03', title: 'Hardware', section: 'hardware', items: ['Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities', 'Tablets', 'Device support and training'] },
+  { n: '03', title: 'Hardware', section: 'hardware', items: ['Tablets', 'Device support and training', 'Printer and scanner inventory', 'Scan to Cloud and Email Print', 'Printer maintenance priorities'] },
   { n: '04', title: '3rd Party Services', section: 'services', items: ['13-service directory', 'Google Workspace and 2FA', 'Ooma Office', 'NordLayer and cloud hosting', 'Support and security'] },
 ];
 
@@ -183,26 +183,28 @@ export function Summary() {
 
 export function Numbers() {
   const { P } = useReport();
+  const { chepperd, scimik } = APP_USAGE;
+  const auditTotal = chepperd.events + scimik.events;
   const totals = [
-    { value: FC.totals.activeUsers, label: 'Active users', source: 'FCCS website' },
     { value: FC.totals.views, label: 'Page views', source: 'FCCS website' },
     { value: LN.totals.clicks, label: 'Search clicks', source: 'La Necar website' },
+    { value: TABLET_RATE, decimals: 2, suffix: '%', label: 'Tablet distribution', source: 'FCCS hardware' },
     { value: HW.scan.pages, label: 'Pages scanned on printer', source: 'Epson Scan to Cloud' },
   ];
   const rings = [
-    { value: implemented / LLA_STATUS.length * 100, number: implemented + '/' + LLA_STATUS.length, label: 'LLA workstreams implemented', color: P.mint },
-    { value: HW.scan.successPct, number: HW.scan.successPct + '%', label: 'Scan jobs completed', color: P.blue },
-    { value: HW.email.printedPct, number: HW.email.printedPct + '%', label: 'Email Print jobs printed', color: P.gold },
-    { value: HW.devicesWithScans / HW.inventory.total * 100, number: HW.devicesWithScans + '/' + HW.inventory.total, label: 'Devices with scan activity', color: P.cyan },
+    { value: scimik.events / auditTotal * 100, number: fmt(scimik.events), label: 'Scimik', detail: 'Logged audit events', color: P.mint },
+    { value: chepperd.events / auditTotal * 100, number: fmt(chepperd.events), label: 'Chepperd360', detail: 'Logged audit events', color: P.violet },
+    { value: HW.scan.successPct, number: HW.scan.successPct + '%', label: 'Scan Jobs', detail: 'Completed in Epson Scan to Cloud', color: P.blue },
+    { value: HW.email.printedPct, number: HW.email.printedPct + '%', label: 'Print Jobs', detail: 'Printed via Epson Email Print', color: P.gold },
   ];
   return (
-    <Slide section="00" sectionLabel="Key totals and rates" title="2026 by the numbers">
+    <Slide section="03" sectionLabel="Key totals and rates" title="2026 by the numbers">
       <div className="r26-number-grid">
         {totals.map((metric, i) => (
           <Reveal key={metric.label} delay={0.1 + i * 0.1}>
             <div className="panel r26-number-card">
               <div className="label">{metric.source}</div>
-              <div className="big"><CountUp to={metric.value} delay={0.2 + i * 0.1} /></div>
+              <div className="big"><CountUp to={metric.value} decimals={metric.decimals} suffix={metric.suffix} delay={0.2 + i * 0.1} /></div>
               <h3 className="h3">{metric.label}</h3>
             </div>
           </Reveal>
@@ -213,7 +215,7 @@ export function Numbers() {
               <Donut segments={[{ value: metric.value, color: metric.color }]} total={100} size={178} thickness={20} delay={0.4 + i * 0.1}>
                 <div className="big">{metric.number}</div>
               </Donut>
-              <div className="p">{metric.label}</div>
+              <div><h3 className="h3">{metric.label}</h3><p className="p">{metric.detail}</p></div>
             </div>
           </Reveal>
         ))}

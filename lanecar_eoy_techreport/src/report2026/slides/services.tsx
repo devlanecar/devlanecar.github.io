@@ -7,7 +7,9 @@ const PROVIDERS = [
   ['DialMyCalls', 'La Necar Customer Support and Communication', 'Mass communication and notifications'],
   ['NordLayer', 'Departmental teams and authorized staff', 'Secure remote access'],
   ['AWS', 'IT / Development', 'Cloud infrastructure and hosting'],
-  ['Google Cloud Platform', 'IT / Development', 'Cloud services and APIs'],
+  ['Google Cloud Platform (GCP)', 'IT / Development', 'Cloud services and APIs'],
+  ['Vercel', 'IT / Development', 'Application hosting and deployment'],
+  ['TiDB', 'IT / Development', 'Managed MySQL-compatible database'],
   ['Bluehost', 'IT Department', 'Website hosting and domains'],
   ['Otter.ai', 'All management meetings', 'Transcription and documentation'],
   ['MailerLite', 'Marketing', 'Email campaigns and newsletters'],
@@ -57,7 +59,7 @@ function ServiceTable({ columns, rows, fill = false }: { columns: string[]; rows
 export function ServiceOverview() {
   return (
     <Slide section="04" sectionLabel="3rd Party Services" title="Third-party service directory"
-      lede="13 managed services across seven operational areas.">
+      lede={`${PROVIDERS.length} managed services across seven operational areas.`}>
       <div className="r26-ops-split r26-directory-layout">
         <Reveal>
           <div className="panel r26-ops-directory">
@@ -67,10 +69,10 @@ export function ServiceOverview() {
         </Reveal>
         <Reveal delay={0.1}>
           <section className="panel r26-ops-panel">
-            <div className="r26-report-stat"><strong>13</strong><span>managed providers</span></div>
-            <ReportBars title="Providers by primary use" max={4} colorful rows={[
+            <div className="r26-report-stat"><strong>{PROVIDERS.length}</strong><span>managed providers</span></div>
+            <ReportBars title="Providers by primary use" max={6} colorful rows={[
               { label: 'Marketing', values: [4] },
-              { label: 'Cloud and hosting', values: [3] },
+              { label: 'Cloud, hosting and databases', values: [5] },
               { label: 'Used by all departments', values: [2] },
               { label: 'Specialist services', values: [4] },
             ]} />
@@ -192,7 +194,8 @@ export function VpnAndHosting() {
           <section className="panel r26-ops-panel">
             <h3 className="h3">Cloud infrastructure</h3>
             <ul className="r26-ops-list">
-              <li><strong>AWS and Google Cloud</strong><br />Infrastructure, application hosting, server administration, APIs and service accounts.</li>
+              <li><strong>AWS and Google Cloud Platform (GCP)</strong><br />Infrastructure, application hosting, server administration, APIs and service accounts.</li>
+              <li><strong>Vercel and TiDB</strong><br />Application deployment and hosting on Vercel, with managed MySQL-compatible data storage on TiDB.</li>
               <li><strong>Bluehost</strong><br />Website hosting, domains and related troubleshooting.</li>
               <li><strong>Operating focus</strong><br />Availability, maintenance, access management, security and continuity.</li>
             </ul>
@@ -226,7 +229,7 @@ export function ServiceOperations() {
             <ul className="r26-ops-list">
               <li>Helped staff identify, report and respond to phishing. Introduced mandatory 2FA and the 90-day reset policy.</li>
               <li>Reviewed Drive permissions, administered VPN access, suspended accounts and revoked access where needed.</li>
-              <li>Recovered Chepperd Forms. Follow-up covers authentication exceptions, password compliance, VPN accountability, website monitoring and recovery testing.</li>
+              <li>Recovered IT Forms. Follow-up covers authentication exceptions, password compliance, VPN accountability, website monitoring and recovery testing.</li>
             </ul>
           </section>
         </Reveal>

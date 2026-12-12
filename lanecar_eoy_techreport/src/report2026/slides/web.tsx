@@ -11,6 +11,19 @@ import { fmt, useReport } from '../theme';
 const axisText = (P: { ink3: string }) => ({ fill: P.ink3, fontSize: 15, fontFamily: "Verdana, sans-serif" });
 const monthTicks = (rows: { d: string }[]) => rows.filter((r, i) => i === 0 || r.d.endsWith('-01')).map((r) => r.d);
 
+function WebsitePreview({ brand, title, alt }: { brand: 'fccs' | 'lanecar'; title: string; alt: string }) {
+  return (
+    <Slide section="01" sectionLabel="Websites" title={title} logos={[brand]} branded>
+      <Reveal className="r26-website-preview">
+        <img src={`/images/report-2026-${brand}-website.webp`} alt={alt} />
+      </Reveal>
+    </Slide>
+  );
+}
+
+export const FcWebsite = () => <WebsitePreview brand="fccs" title="FCCS Website" alt="FCCS website section on independent and inclusive living" />;
+export const LnWebsite = () => <WebsitePreview brand="lanecar" title="La Necar Website" alt="La Necar website showing its accessible vehicles and client testimonials" />;
+
 /* ===================================================== LA NECAR · SEARCH */
 export function LnSearch() {
   const { P, exporting } = useReport();

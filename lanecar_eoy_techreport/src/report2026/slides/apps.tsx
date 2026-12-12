@@ -46,11 +46,11 @@ export function Portfolio() {
 
 const yearEndStatuses = [
   { name: 'Scimik', status: 'In use', tone: 'mint', evidence: `${fmt(scimik.events)} audit events across ${scimik.activeDays} days. Resource Hub and intake imports logged.`, next: 'Review adoption in Q1.' },
-  { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days. QA Portal integration tested.`, next: 'Review adoption in Q1.' },
+  { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days. Webhook activity recorded.`, next: 'Review adoption in Q1.' },
   { name: 'Language Learning App', status: 'Launch pending', tone: 'gold', evidence: `${implemented} of ${LLA_STATUS.length} workstreams implemented, including learner and admin tools in English and Spanish.`, next: 'Complete acceptance testing and target a Q1 release.' },
   { name: 'FCCS Interactive Games Hub', status: 'Rollout planned', tone: 'gold', evidence: 'Developed accessible member games and tested functionality.', next: 'Introduce the hub to members in Q2.' },
   { name: 'IT Help Desk Center', status: 'Rollout planned', tone: 'gold', evidence: 'Built a central place for staff to request technical support.', next: 'Roll out the help desk in the second half of 2027.' },
-  { name: 'Chepperd Forms', status: 'Restored', tone: 'blue', evidence: 'Restored the WordPress site, preserved form references and improved navigation and search.', next: 'Continue monitoring and maintenance.' },
+  { name: 'IT Forms', status: 'Restored', tone: 'blue', evidence: 'Restored the WordPress site, preserved form references and improved navigation and search.', next: 'Continue monitoring and maintenance.' },
 ] as const;
 
 export function AppStatusBoard() {

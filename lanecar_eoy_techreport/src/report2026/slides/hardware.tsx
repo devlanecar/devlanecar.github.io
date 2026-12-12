@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Bar, ComposedChart, Line, Tooltip, XAxis, YAxis, Cell } from 'recharts';
 import { ChartTip, Donut, HBarList, Kpi, Legend, Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
-import { FC, HW, LN } from '../data';
+import { FC, HW, LN, TABLETS, TABLET_DISTRIBUTED, TABLET_PENDING, TABLET_RATE, TABLET_TOTAL } from '../data';
 import { fmt, useReport } from '../theme';
 import type { Palette } from '../theme';
 
@@ -16,6 +16,7 @@ export function HwInventory() {
   const { P } = useReport();
   const sc = statusColor(P);
   const modelCols = [P.blue, P.gold, P.mint, P.cyan, P.violet];
+  const scanDevices = HW.devices.filter((device) => device.totalPages > 0);
   return (
     <Slide section="03" sectionLabel="Hardware · Epson Connect" title="Printer and scanner inventory"
       lede={`Epson Connect inventory as of ${HW.asOf}.`}>
@@ -36,10 +37,11 @@ export function HwInventory() {
                 <span key={s.status} className="tag" style={{ borderColor: sc[s.status], color: sc[s.status] }}>{statusLabel[s.status]} · {s.count}</span>
               ))}
             </div>
+            <p className="r26-ops-note" style={{ marginTop: 18 }}>Scan charts show the {scanDevices.length} devices with pages recorded in Scan to Cloud.</p>
           </div>
         </Reveal>
-        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gridTemplateRows: 'repeat(3, 1fr)', gap: 14, height: 768 }}>
-          {HW.devices.map((d, i) => {
+        <div className="r26-printer-grid">
+          {scanDevices.map((d, i) => {
             const max = Math.max(...d.pages.map((p) => p ?? 0), 1);
             return (
               <Reveal key={d.serial} delay={0.05 + i * 0.04}>
@@ -48,11 +50,11 @@ export function HwInventory() {
                     <span className="mono" style={{ fontSize: 14, color: 'var(--ink3)' }}>{d.model}</span>
                     <span className="dot" style={{ background: sc[d.status] }} />
                   </div>
-                  <div style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.15, marginTop: 8, height: 42, overflow: 'hidden' }}>{d.location}</div>
-                  <div className="big" style={{ fontSize: 46, marginTop: 'auto' }}>{fmt(d.totalPages)}</div>
-                  <div className="row" style={{ alignItems: 'flex-end', gap: 3, height: 34, marginTop: 8 }}>
+                  <div className="r26-printer-location">{d.location}</div>
+                  <div className="big" style={{ fontSize: 43, marginTop: 'auto' }}>{fmt(d.totalPages)}</div>
+                  <div className="row r26-printer-bars" aria-label="Monthly pages scanned">
                     {d.pages.map((p, k) => (
-                      <div key={k} style={{ flex: 1, height: p ? Math.max(3, (p / max) * 34) : 0, borderRadius: 2, background: sc[d.status] }} />
+                      <div key={k} style={{ flex: 1, height: p ? `${Math.max(7, p / max * 100)}%` : 0, borderRadius: 2, background: sc[d.status] }} />
                     ))}
                   </div>
                 </div>
@@ -269,17 +271,6 @@ export function HwWatchlist() {
     </Slide>
   );
 }
-
-const TABLETS = [
-  { location: 'Hackensack', assigned: 47, distributed: 27, pending: 0, rate: 57.45, color: '#184892' },
-  { location: 'Glen Gardner', assigned: 6, distributed: 5, pending: 0, rate: 83.33, color: '#12a37c' },
-  { location: 'Union City', assigned: 13, distributed: 10, pending: 10, rate: 76.92, color: '#cb3f3e' },
-  { location: 'Oxford', assigned: 7, distributed: 2, pending: 0, rate: 28.57, color: '#f1b022' },
-];
-const TABLET_TOTAL = TABLETS.reduce((total, { assigned }) => total + assigned, 0);
-const TABLET_DISTRIBUTED = TABLETS.reduce((total, { distributed }) => total + distributed, 0);
-const TABLET_PENDING = TABLETS.reduce((total, { pending }) => total + pending, 0);
-const TABLET_RATE = (100 * TABLET_DISTRIBUTED / TABLET_TOTAL).toFixed(2);
 
 export function HwTablets() {
   return (

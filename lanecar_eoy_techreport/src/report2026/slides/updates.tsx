@@ -1,20 +1,17 @@
-import { ArrowDown, BookOpen, Gamepad2, Globe2, MapPin, ShieldCheck, Workflow } from 'lucide-react';
-import { Reveal, Slide } from '../components/kit';
+import { ArrowUpRight, BookOpen, FileText, Gamepad2, Globe2, MapPin, Megaphone, MessagesSquare, ShieldCheck } from 'lucide-react';
+import { Donut, Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
+import { TABLET_RATE } from '../data';
+import { useReport } from '../theme';
 
 const PROJECTS = [
-  {
-    icon: Workflow, title: 'Chepperd360 and the QA Portal',
-    text: 'The integration brings QA operations into Chepperd360 with shared permissions and reporting.',
-    detail: 'Functional tests and production-readiness assessments supported the integration.',
-  },
   {
     icon: Gamepad2, title: 'FCCS Interactive Games Hub',
     text: 'Development focused on accessibility, simplified interfaces, multiplayer support and stability. The team tested game functionality.',
     detail: 'Member rollout is listed in the 2027 priorities.',
   },
   {
-    icon: Globe2, title: 'Chepperd Forms',
+    icon: Globe2, title: 'IT Forms',
     text: 'After a website compromise, IT investigated the environment, restored WordPress, preserved form references and improved navigation and search.',
     detail: '152 pages published. 150 original pages preserved.',
   },
@@ -22,24 +19,27 @@ const PROJECTS = [
 
 export function ProjectDelivery() {
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Internal project delivery">
+    <Slide section="02" sectionLabel="Web Apps" title="Extra Project Delivery">
       <div className="r26-project-layout">
       <div className="r26-ops-cards">
+        <Reveal>
+          <section className="panel r26-ops-panel r26-lead-magnet">
+            <h3 className="h3">La Necar lead magnet</h3>
+            <p className="p">A transport resource for families and caregivers, with a downloadable plan, a video and a way to contact La Necar.</p>
+            <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
+            <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">connect.lanecarlogisticsllc.com <ArrowUpRight size={21} aria-hidden="true" /></a>
+          </section>
+        </Reveal>
         {PROJECTS.map(({ icon: Icon, title, text, detail }, i) => (
-          <Reveal key={title} delay={i * 0.08}>
+          <Reveal key={title} delay={(i + 1) * 0.08}>
             <section className="panel r26-ops-panel">
               <Icon size={36} aria-hidden="true" />
               <h3 className="h3">{title}</h3><p className="p">{text}</p>
               <p className="r26-ops-note">{detail}</p>
-              {i === 0 && <ol className="r26-project-flow" aria-label="Integrated QA workflow">
-                <li>Attendance and member management<ArrowDown size={22} aria-hidden="true" /></li>
-                <li>QA Behavior and ISP outcomes<ArrowDown size={22} aria-hidden="true" /></li>
-                <li>Approvals and automated reporting</li>
-              </ol>}
-              {i === 1 && <ul className="r26-project-games" aria-label="Games for members">
+              {i === 0 && <ul className="r26-project-games" aria-label="Games for members">
                 {['Coloring Studio', 'Music Maker', 'Memory Match', 'Picture Bingo', 'Puzzle World'].map(game => <li key={game}>{game}</li>)}
               </ul>}
-              {i === 2 && <ReportBars title="Recovery indicators" max={160} colorful rows={[
+              {i === 1 && <ReportBars title="Recovery indicators" max={160} colorful rows={[
                 { label: 'Pages published', values: [152] },
                 { label: 'Original pages preserved', values: [150] },
               ]} />}
@@ -101,54 +101,72 @@ export function HardwareTraining() {
 
 const AI_LEADERS = [
   {
-    name: 'Dario Amodei', company: 'Anthropic CEO', label: 'Dwarkesh Podcast · February 2026',
-    point: 'Amodei distinguished the share of code an agent writes from whether it can take responsibility for the entire engineering job.',
-    url: 'https://www.dwarkesh.com/p/dario-amodei-2',
+    name: 'Satya Nadella', company: 'Microsoft CEO', label: 'Earnings call · October 2026',
+    quote: 'helping clinicians spend less time on administrative work and more time with patients',
+    context: 'On automating documentation for patient encounters.',
+    url: 'https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1',
   },
   {
-    name: 'Ryan Lopopolo', company: 'OpenAI engineering', label: 'OpenAI engineering case study · February 2026',
-    point: 'His Codex team shifted engineering time toward clear requirements, test environments and fast feedback for agents.',
-    url: 'https://openai.com/index/harness-engineering/',
+    name: 'Sundar Pichai', company: 'Alphabet and Google CEO', label: 'Gemini for business · December 2026',
+    quote: 'team minis handle continuous coordination work across teammates and systems',
+    context: 'On using AI for recurring tasks such as onboarding and pipeline reports.',
+    url: 'https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/',
   },
   {
-    name: 'Sundar Pichai', company: 'Alphabet and Google CEO', label: 'Alphabet earnings call · July 2026',
-    point: 'Pichai highlighted Antigravity as a development environment built around agents that can work across a project.',
-    url: 'https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/',
+    name: 'Yamini Rangan', company: 'HubSpot CEO', label: 'Spring Spotlight · April 2026',
+    quote: 'It then generates personalized messages that our BDR teams, as well as our reps can use in terms of outreach',
+    context: 'On giving sales teams outreach drafts based on prospect intent.',
+    url: 'https://ir.hubspot.com/static-files/fab900bc-96d8-4978-8568-97f0c32c1b72',
   },
 ];
 
+const AI_WORKFLOWS = [
+  { app: 'Scimik', status: 'In use', icon: FileText, text: 'Extract data from files, draft documents in the background and summarize Resource Hub content when needed.', metric: 'Track processing time and corrections per document.' },
+  { app: 'Chepperd360', status: 'In use', icon: MessagesSquare, text: 'Parse incoming files, run background tasks and assist with messaging.', metric: 'Track background job completion and edits to drafts.' },
+  { app: 'Marketing automation', status: 'Proposed pilot', icon: Megaphone, text: 'Draft follow-ups from La Necar campaign inquiries for staff review.', metric: 'Compare time to first response and qualified inquiries.' },
+];
+
 export function IndustryTrends() {
+  const { P } = useReport();
   return (
-    <Slide section="05" sectionLabel="Outlook" title="Industry Trends" lede="From AI suggestions to delegated development work.">
+    <Slide section="05" sectionLabel="Outlook" title="Industry Trends" lede="Where AI can improve day-to-day productivity.">
       <div className="r26-industry-layout">
         <div className="r26-ops-split r26-industry-split">
           <Reveal>
-            <section className="panel r26-ops-panel r26-industry-chart">
-              <div className="r26-report-stat"><strong>39.7</strong><span>percentage-point gap between coding tools and automated workflows</span></div>
-              <ReportBars title="How developers use AI at work" max={100} unit="%" colorful rows={[
-                { label: 'AI coding assistants or coding agents', values: [65.9] },
-                { label: 'General-purpose AI chat', values: [62.5] },
-                { label: 'AI agents or automated workflows', values: [26.2] },
-                { label: 'Internal company AI tools', values: [17.8] },
-              ]} />
-              <p className="r26-ops-note">17,464 respondents. Multiple selections were allowed, so shares overlap.</p>
-              <a href="https://survey.stackoverflow.co/2026/ai/data" target="_blank" rel="noreferrer">2026 Stack Overflow Developer Survey</a>
+            <section className="panel r26-ops-panel r26-industry-workflows">
+              <h3 className="h3">AI in our workflows</h3>
+              <ul>{AI_WORKFLOWS.map(({ app, status, icon: Icon, text, metric }) => (
+                <li key={app}>
+                  <Icon size={30} aria-hidden="true" />
+                  <div>
+                    <h4>{app} <span>{status}</span></h4>
+                    <p>{text}</p>
+                    <p className="r26-industry-metric">{metric}</p>
+                  </div>
+                </li>
+              ))}</ul>
             </section>
           </Reveal>
           <Reveal delay={0.1}>
-            <section className="r26-industry-leaders" aria-label="Perspectives from AI leaders">
-              {AI_LEADERS.map(({ name, company, label, point, url }) => (
+            <section className="r26-industry-leaders" aria-label="Executive perspectives on AI productivity">
+              {AI_LEADERS.map(({ name, company, label, quote, context, url }) => (
                 <article key={name}>
                   <h3>{name} <span>{company}</span></h3>
-                  <p>{point}</p>
-                  <a href={url} target="_blank" rel="noreferrer">{label}</a>
+                  <blockquote>“{quote}”</blockquote>
+                  <p>{context} <a href={url} target="_blank" rel="noreferrer">{label}</a></p>
                 </article>
               ))}
             </section>
           </Reveal>
         </div>
-        <div className="r26-ops-callout r26-industry-takeaway">
-          <p><strong>What to try next</strong> Use an agent to take one website accessibility fix or app regression from ticket to pull request. Require passing checks and human approval. Compare review time and defects with the team’s usual workflow.</p>
+        <div className="r26-ops-callout r26-industry-benchmark">
+          <Donut segments={[{ value: 85, color: P.mint }]} total={100} size={100} thickness={12}>
+            <strong>85%</strong>
+          </Donut>
+          <div>
+            <p><strong>Faster campaign execution</strong> was reported by 85% of marketing and product users in OpenAI’s enterprise survey.</p>
+            <a href="https://openai.com/index/the-state-of-enterprise-ai-2025-report/" target="_blank" rel="noreferrer">OpenAI’s State of Enterprise AI · 2025</a>
+          </div>
         </div>
       </div>
     </Slide>
@@ -180,7 +198,7 @@ export function OperatingRoadmap() {
             <dl className="r26-ops-definitions r26-quarter-timeline">
               {MILESTONES.map(([period, text]) => <div key={period}><dt>{period}</dt><dd>{text}</dd></div>)}
             </dl>
-            <p className="r26-ops-note">Review costs, licence use, renewals, unused accounts and potential savings across all 13 services. Annual expenditure totals are unavailable in the source.</p>
+            <p className="r26-ops-note">Review costs, licence use, renewals, unused accounts and potential savings across the service directory. Annual expenditure totals are unavailable in the source.</p>
           </section>
         </Reveal>
         <Reveal delay={0.12}>
@@ -201,8 +219,8 @@ const CORRECTIVE_MEASURES = [
   ['Phishing incident', 'Introduced mandatory 2FA and a 90-day reset policy.'],
   ['Outstanding 2FA enrollment', 'Monitor enrollment and provide authentication support.'],
   ['Employee-dependent phone accounts', 'Moved numbers to department ownership.'],
-  ['Website compromise', 'Recovered and redeveloped Chepperd Forms.'],
-  ['Fragmented QA workflows', 'Integrated QA workflows into Chepperd360.'],
+  ['Website compromise', 'Recovered and redeveloped IT Forms.'],
+  ['Fragmented QA workflows', 'Connected QA workflows through Chepperd360 webhooks.'],
   ['Limited historical analytics', 'Consolidate available exports and records.'],
   ['VPN accountability', 'Review access and actual device utilization.'],
   ['Incomplete centralized reporting', 'Establish regular performance reporting.'],
@@ -211,7 +229,7 @@ const OPERATING_RATES = [
   { label: 'Active email accounts', values: [97.54] },
   { label: '2FA enforcement', values: [99.18] },
   { label: '2FA enrollment', values: [77.87] },
-  { label: 'Tablet distribution', values: [60.27] },
+  { label: 'Tablet distribution', values: [TABLET_RATE] },
 ];
 
 export function OperatingReview() {

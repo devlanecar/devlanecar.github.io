@@ -7,12 +7,12 @@ import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leader
 import { OomaOffice, ServiceOperations, ServiceOverview, VpnAndHosting, WorkspaceAccounts, WorkspaceAuthentication } from './services';
 import { HardwareTraining, IndustryTrends, OperatingReview, OperatingRoadmap, ProjectDelivery } from './updates';
 import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview } from './software';
-import { FcAcquisition, FcContent, FcOverview, FcQuality, LnAudience, LnDemand, LnOpportunity, LnPages, LnSearch } from './web';
+import { FcAcquisition, FcContent, FcOverview, FcQuality, FcWebsite, LnAudience, LnDemand, LnOpportunity, LnPages, LnSearch, LnWebsite } from './web';
 
 const MAP: Record<string, ComponentType> = {
   cover: Cover, contents: Contents, summary: Summary, numbers: Numbers,
-  'div-web': DividerWeb, 'ln-search': LnSearch, 'ln-audience': LnAudience, 'ln-pages': LnPages, 'ln-demand': LnDemand, 'ln-opportunity': LnOpportunity,
-  'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
+  'div-web': DividerWeb, 'ln-website': LnWebsite, 'ln-search': LnSearch, 'ln-audience': LnAudience, 'ln-pages': LnPages, 'ln-demand': LnDemand, 'ln-opportunity': LnOpportunity,
+  'fc-website': FcWebsite, 'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
   'div-software': DividerSoftware, portfolio: Portfolio, 'chepperd-usage': ChepperdActivity, 'scimik-usage': ScimikActivity,
   'chepperd-features': ChepperdFeatures, 'scimik-features': ScimikFeatures, 'scimik-integrations': ScimikIntegrations, 'chepperd-integrations': ChepperdIntegrations,
   technology: Technology, 'lla-overview': LlaOverview, 'lla-modules': LlaModules,
