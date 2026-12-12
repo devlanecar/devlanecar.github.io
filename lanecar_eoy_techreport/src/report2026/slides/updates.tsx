@@ -26,8 +26,8 @@ export function ProjectDelivery() {
           <section className="panel r26-ops-panel r26-lead-magnet">
             <h3 className="h3">La Necar lead magnet</h3>
             <p className="p">A transport resource for families and caregivers, with a downloadable plan, a video and a way to contact La Necar.</p>
-            <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
             <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">connect.lanecarlogisticsllc.com <ArrowUpRight size={21} aria-hidden="true" /></a>
+            <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
           </section>
         </Reveal>
         {PROJECTS.map(({ icon: Icon, title, text, detail }, i) => (
@@ -66,11 +66,18 @@ const TRAINING = [
   ['Staff engagement', 'Help understanding system changes and technology requirements.'],
 ];
 
+const TRAINING_SITES = [
+  ['Hackensack', 'hackensack'],
+  ['Glen Gardner', 'glen-gardner'],
+  ['Union City', 'union-city'],
+  ['Oxford', 'oxford'],
+] as const;
+
 export function HardwareTraining() {
   return (
     <Slide section="03" sectionLabel="Hardware · Staff enablement" title="Device support and staff training"
       lede="Four in-service sessions, one at each FCCS center.">
-      <div className="r26-ops-split">
+      <div className="r26-ops-split r26-training-layout">
         <Reveal>
           <section className="panel r26-ops-panel">
             <h3 className="h3">What staff practiced</h3>
@@ -80,15 +87,20 @@ export function HardwareTraining() {
           </section>
         </Reveal>
         <Reveal delay={0.1}>
-          <section className="panel r26-ops-panel">
+          <section className="panel r26-ops-panel r26-training-overview">
             <BookOpen size={36} aria-hidden="true" />
             <h3 className="h3">Where IT supported staff</h3>
             <div className="r26-report-stat"><strong>4</strong><span>in-service sessions across FCCS</span></div>
             <ol className="r26-training-sites" aria-label="Locations with one training session">
-              {['Hackensack', 'Glen Gardner', 'Union City', 'Oxford'].map((site) => (
-                <li key={site}><MapPin size={20} aria-hidden="true" />{site}</li>
+              {TRAINING_SITES.map(([name, slug]) => (
+                <li key={slug}>
+                  <img src={`/images/report-2026-training-${slug}.webp`} alt="" />
+                  <MapPin size={20} aria-hidden="true" />
+                  <span>{name}</span>
+                </li>
               ))}
             </ol>
+            <a className="r26-training-map-credit" href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation_LargeScale/MapServer" target="_blank" rel="noreferrer">Map data from the U.S. Census Bureau</a>
             <p className="p">IT also joined drivers’ meetings to share implementation updates and explain why 2FA setup matters.</p>
             <p className="p">Support covered Lenovo tablets, computers, printer configuration and staff access. Tablets go to mentors for digital reporting and daily operations.</p>
             <p className="r26-ops-note">The sessions supported digital literacy, cybersecurity awareness, responsible device use and adoption of new systems.</p>

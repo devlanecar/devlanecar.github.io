@@ -41,8 +41,8 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'lla-modules', title: 'LLA · Product modules', section: 'software' },
   { id: 'lla-architecture', title: 'LLA · Architecture & hosting plan', section: 'software' },
   { id: 'lla-access', title: 'LLA · Access control & security', section: 'software' },
-  { id: 'app-status', title: 'Web Apps · Year-end status board', section: 'software' },
   { id: 'project-delivery', title: 'Extra Project Delivery', section: 'software' },
+  { id: 'app-status', title: 'Web Apps · Year-end status board', section: 'software' },
 
   { id: 'div-hardware', title: 'Part 03 · Hardware', section: 'hardware' },
   { id: 'hw-tablets', title: 'Hardware · Tablets', section: 'hardware' },

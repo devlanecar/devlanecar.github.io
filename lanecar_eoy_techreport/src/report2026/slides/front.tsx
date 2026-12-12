@@ -22,7 +22,7 @@ export function Cover() {
             <h1>IT Year-End<br />Report 2026</h1>
           </Reveal>
           <Reveal delay={0.4}>
-            <p className="p">Website analytics, business applications, and IT operations</p>
+            <p className="p">Software, Hardware and IT Administration</p>
           </Reveal>
         </div>
         <div className="label">January to December 2026</div>

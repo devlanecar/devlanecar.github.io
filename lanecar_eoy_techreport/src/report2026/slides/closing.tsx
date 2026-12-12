@@ -110,7 +110,7 @@ export function ProjectBudget() {
             <ul>
               {DEVELOPMENT_COSTS.map(({ icon: Icon, title, detail }) => (
                 <li key={title}>
-                  <Icon size={28} aria-hidden="true" />
+                  <Icon size={42} aria-hidden="true" />
                   <strong>{title}</strong>
                   <span>{detail}</span>
                 </li>

@@ -75,16 +75,16 @@ export function AppStatusBoard() {
 const activityFeatureNames: Record<string, string> = {
   Intake: 'Intake Wizard',
   Members: 'Intake Wizard',
-  'Sign-in & sessions': 'Sign-in',
+  'Sign-in & sessions': 'Authentication',
   'User governance': 'User administration',
   'Accounts & access': 'Account access',
-  'IT & intake integrations': 'Intake integrations',
+  'IT & intake integrations': 'Webhook',
 };
 
 function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; name: string; notes: string }) {
   const report = APP_USAGE[brand];
   const features = [...new Set(report.features
-    .filter(({ label }) => label !== 'Other logged activity')
+    .filter(({ label }) => label !== 'Other logged activity' && label !== 'ISP & SDR imports')
     .map(({ label }) => activityFeatureNames[label] ?? label))];
   const entered = useEntered(220);
   const max = Math.max(...report.months.map((month) => month.events));
@@ -176,7 +176,7 @@ function ApplicationFeatures({ app }: { app: keyof typeof applicationDetails }) 
         </Reveal>
         <Reveal delay={0.15}>
           <section className="panel r26-app-feature-panel">
-            <h3 className="h3">Roles in the audit log</h3>
+            <h3 className="h3">System Roles</h3>
             <table className="tbl r26-usage-table">
               <thead><tr><th>Role</th><th>Logged events</th></tr></thead>
               <tbody>{log.roles.map(({ label, events }) => <tr key={label}><td>{label}</td><td>{fmt(events)}</td></tr>)}</tbody>
