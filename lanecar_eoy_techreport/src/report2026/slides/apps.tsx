@@ -72,8 +72,20 @@ export function AppStatusBoard() {
   );
 }
 
+const activityFeatureNames: Record<string, string> = {
+  Intake: 'Intake Wizard',
+  Members: 'Intake Wizard',
+  'Sign-in & sessions': 'Sign-in',
+  'User governance': 'User administration',
+  'Accounts & access': 'Account access',
+  'IT & intake integrations': 'Intake integrations',
+};
+
 function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; name: string; notes: string }) {
   const report = APP_USAGE[brand];
+  const features = [...new Set(report.features
+    .filter(({ label }) => label !== 'Other logged activity')
+    .map(({ label }) => activityFeatureNames[label] ?? label))];
   const entered = useEntered(220);
   const max = Math.max(...report.months.map((month) => month.events));
   const firstMonth = report.start.slice(0, 7);
@@ -83,15 +95,9 @@ function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; nam
       lede={date.format(new Date(report.start)) + ' to ' + date.format(new Date(report.end)) + ' 2026 UTC · ' + fmt(report.events) + ' events on ' + report.activeDays + ' days'}>
       <div className="r26-usage-grid">
         <Reveal>
-          <section className="panel r26-usage-panel">
-            <h3 className="h3">Activity by feature</h3>
-            <table className="tbl r26-usage-table">
-              <thead><tr><th>Feature</th><th>Events</th><th>Share</th><th>Days logged</th></tr></thead>
-              <tbody>{report.features.map((item) => {
-                const share = item.events / report.events * 100;
-                return <tr key={item.label}><td>{item.label}</td><td>{fmt(item.events)}</td><td>{share < 0.1 ? '<0.1%' : `${fmt(share, 1)}%`}</td><td>{item.activeDays}</td></tr>;
-              })}</tbody>
-            </table>
+          <section className="panel r26-usage-panel r26-used-features">
+            <h3 className="h3">Top Features Used</h3>
+            <ul>{features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
           </section>
         </Reveal>
         <Reveal delay={0.18}>

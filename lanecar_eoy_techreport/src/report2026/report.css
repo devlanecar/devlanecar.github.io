@@ -884,8 +884,10 @@
 .r26-project-games li:last-child { grid-column: 1 / -1; }
 .r26-lead-magnet img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; }
 .r26-lead-magnet a { display: inline-flex; align-self: center; align-items: center; gap: 8px; font-size: 17px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
-.r26-website-preview { display: flex; justify-content: center; height: calc(100% - 14px); }
-.r26-website-preview img { display: block; height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
+.r26 .r26-website-preview { padding: 0; }
+.r26-website-frame { flex: 1; min-height: 0; }
+.r26-website-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.r26-website-preview .r26-foot { padding-inline: var(--gutter); }
 .r26-printer-grid { display: grid; flex: 1; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; height: 768px; }
 .r26-printer-grid > div { grid-column: span 4; }
 .r26-printer-grid > div:nth-child(-n+4) { grid-column: span 3; }
@@ -983,7 +985,7 @@
 .r26-corrective-actions > div { align-items: center; padding: 10px 14px; border-radius: 6px; }
 .r26-corrective-actions > div:nth-child(even) { background: var(--panel2); }
 .r26-training-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.r26-training-sites li { display: flex; align-items: center; gap: 8px; padding: 14px; background: var(--panel2); border-radius: 8px; }
+.r26-training-sites li { display: flex; align-items: center; gap: 12px; min-height: 112px; padding: 20px; font: 680 21px/1.2 var(--caption); background: var(--panel2); border-radius: 8px; }
 .r26-training-sites svg { color: var(--blue); }
 .r26-quarter-timeline,
 .r26-target-grid { flex: 1; }
@@ -1217,10 +1219,13 @@
 
 .r26-usage-grid {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
   gap: 22px;
 }
 .r26-usage-panel { height: 768px; }
+.r26-used-features { display: flex; flex-direction: column; }
+.r26-used-features ul { display: grid; flex: 1; align-content: space-evenly; gap: 12px; margin: 14px 0 0; padding-inline-start: 24px; font-size: 22px; line-height: 1.24; }
+.r26-used-features li::marker { color: var(--blue); }
 .r26 .r26-usage-table { margin-top: 20px; font-size: 20px; }
 .r26-usage-table td:first-child { font-weight: 600; }
 .r26 .r26-usage-table td { padding-top: 8px; padding-bottom: 8px; }
@@ -1244,7 +1249,7 @@
 .r26-usage-month strong { font: 720 25px/1.15 var(--caption); }
 .r26-usage-track { display: flex; align-items: flex-end; justify-content: center; }
 .r26-usage-bar {
-  width: min(72px, 64%);
+  width: min(132px, 66%);
   background: var(--blue);
   transition: height 0.95s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

@@ -121,9 +121,9 @@ const AI_LEADERS = [
 ];
 
 const AI_WORKFLOWS = [
-  { app: 'Scimik', status: 'In use', icon: FileText, text: 'Extract data from files, draft documents in the background and summarize Resource Hub content when needed.', metric: 'Track processing time and corrections per document.' },
-  { app: 'Chepperd360', status: 'In use', icon: MessagesSquare, text: 'Parse incoming files, run background tasks and assist with messaging.', metric: 'Track background job completion and edits to drafts.' },
-  { app: 'Marketing automation', status: 'Proposed pilot', icon: Megaphone, text: 'Draft follow-ups from La Necar campaign inquiries for staff review.', metric: 'Compare time to first response and qualified inquiries.' },
+  { app: 'Scimik', status: 'Gemini on Vertex AI', icon: FileText, text: 'Extract data from files, draft documents in the background and summarize Resource Hub content when needed.', metric: 'Track processing time and corrections per document.' },
+  { app: 'Chepperd360', status: 'Claude on AWS Bedrock', icon: MessagesSquare, text: 'Parse incoming files, run background tasks and assist with messaging.', metric: 'Track background job completion and edits to drafts.' },
+  { app: 'Marketing automation', status: 'Proposed pilot', icon: Megaphone, text: 'Draft follow-ups to La Necar campaign inquiries. Delivery can be automated, with optional staff review.', metric: 'Compare time to first response and qualified inquiries.' },
 ];
 
 export function IndustryTrends() {

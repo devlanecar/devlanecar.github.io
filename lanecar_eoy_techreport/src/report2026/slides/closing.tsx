@@ -81,17 +81,17 @@ export function Challenges() {
 }
 
 const DEVELOPMENT_COSTS = [
-  { icon: Zap, title: 'Power', detail: 'Electricity and backup power' },
+  { icon: Cpu, title: 'Hardware', detail: 'Workstations and test devices' },
+  { icon: Cloud, title: 'Cloud', detail: 'Compute, storage, and test environments' },
   { icon: Wifi, title: 'Data', detail: 'Internet and mobile connectivity' },
   { icon: Server, title: 'Servers', detail: 'Setup, maintenance, and issue resolution' },
   { icon: Plug, title: 'Third-party services', detail: 'Licences, APIs, and test services' },
-  { icon: Cloud, title: 'Cloud', detail: 'Compute, storage, and test environments' },
-  { icon: Cpu, title: 'Hardware', detail: 'Workstations and test devices' },
+  { icon: Zap, title: 'Power', detail: 'Electricity and backup power' },
 ];
 
 const BUDGET_STEPS = [
   ['Scope the work', 'Estimate costs against the project’s goals and milestones.'],
-  ['Approve the budget', 'Agree on funding and assign an owner at kickoff.'],
+  ['Approve the budget', 'Agree on funding and assign a team at kickoff.'],
   ['Build and test', 'Provide resources and track one-time and recurring costs.'],
   ['Review at staging', 'Check delivery readiness and confirm ongoing costs.'],
 ];
@@ -134,7 +134,7 @@ export function ProjectBudget() {
         <Reveal delay={0.44}>
           <div className="r26-budget-outcome">
             <strong>Why it matters</strong>
-            <span>Protect delivery time, make testing reliable, and give leadership visibility into the cost of operating each application.</span>
+            <span>It protects delivery time, makes testing reliable, and makes pilot phase pitching factual.</span>
           </div>
         </Reveal>
       </div>

@@ -112,9 +112,6 @@ export function HwScan() {
           </div>
         </Reveal>
       </div>
-      <div className="p" style={{ fontSize: 17, marginTop: 14 }}>
-        H2 pages were {HW.scan.h2OverH1}× H1, but that partly reflects a new busy device (Hackensack Medical Center, from 12 Oct) and missing H1 history for Managers office. December is partial.
-      </div>
     </Slide>
   );
 }
