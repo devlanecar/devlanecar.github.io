@@ -1303,6 +1303,22 @@
 .r26-adoption-days-panel dd strong { font: 750 55px/1 var(--caption); }
 .r26-adoption-days-panel dd span { color: var(--ink3); font-size: 16px; }
 
+.r26-in-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.r26 .r26-progress-card { height: 100%; padding: 36px; }
+.r26-progress-card header { display: flex; align-items: center; gap: 14px; }
+.r26-progress-card .r26-chip { padding-inline: 0; }
+.r26-progress-card ul { display: grid; gap: 14px; margin: 34px 0 0; padding: 0; list-style: none; }
+.r26-progress-card li {
+  padding: 26px 24px;
+  border-radius: 8px;
+  background: var(--panel2);
+  font: 660 28px/1.3 var(--caption);
+}
+
 .r26-app-timeline { height: 100%; }
 .r26 .r26-timeline-panel {
   --timeline-bar-height: 38px;
@@ -1645,7 +1661,7 @@
 .r26-plan-phase {
   height: 772px;
   display: grid;
-  grid-template-rows: auto repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, minmax(max-content, 1fr));
   gap: 20px;
   padding: 28px 32px;
 }

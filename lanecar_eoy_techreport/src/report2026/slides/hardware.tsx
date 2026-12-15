@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Bar, ComposedChart, Line, Tooltip, XAxis, YAxis, Cell } from 'recharts';
 import { ChartTip, Donut, HBarList, Kpi, Legend, Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
-import { FC, HW, LN, TABLETS, TABLET_DISTRIBUTED, TABLET_PENDING, TABLET_RATE, TABLET_TOTAL } from '../data';
+import { FC, HW, LN, MONTH_SHORT, TABLETS, TABLET_DISTRIBUTED, TABLET_PENDING, TABLET_RATE, TABLET_TOTAL } from '../data';
 import { fmt, useReport } from '../theme';
 import type { Palette } from '../theme';
 
@@ -119,28 +119,30 @@ export function HwScan() {
 /* ============================================================== HEATMAP */
 export function HwHeatmap() {
   const { P } = useReport();
-  const max = Math.max(...HW.devices.flatMap((d) => d.pages.map((p) => p ?? 0)));
+  const devices = HW.devices.filter((device) => device.totalPages > 0);
+  const max = Math.max(0, ...devices.flatMap((d) => d.pages.map((p) => p ?? 0)));
+  const rowHeight = Math.min(52, Math.floor(660 / Math.max(1, devices.length)));
   const sc = statusColor(P);
   return (
     <Slide section="03" sectionLabel="Hardware · Scan to Cloud" title={<>Device <em>activity map</em></>}
       lede="Pages by device and month. N/A indicates missing log data.">
       <Reveal>
-        <div className="panel" style={{ height: 768, padding: '22px 30px' }}>
-          <div className="row" style={{ paddingLeft: 340, paddingRight: 150, marginBottom: 6 }}>
-            {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => (
+        <div className="panel r26-heatmap" style={{ padding: '22px 30px' }}>
+          <div className="row" style={{ paddingLeft: 340, paddingRight: 150, gap: 4, marginBottom: 6 }}>
+            {MONTH_SHORT.map((m) => (
               <div key={m} className="label" style={{ flex: 1, textAlign: 'center', fontSize: 14 }}>{m}</div>
             ))}
           </div>
           <div className="col" style={{ gap: 4 }}>
-            {HW.devices.map((d) => (
-              <div key={d.serial} className="row" style={{ alignItems: 'center', height: 34 }}>
+            {devices.map((d) => (
+              <div key={d.serial} className="row r26-heatmap-row" style={{ alignItems: 'center', height: rowHeight }}>
                 <div className="row" style={{ width: 340, alignItems: 'center', gap: 12, paddingRight: 14 }}>
                   <span className="dot" style={{ background: sc[d.status], width: 9, height: 9 }} />
                   <span style={{ fontSize: 19, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.location}</span>
                 </div>
                 <div className="row" style={{ flex: 1, gap: 4 }}>
                   {d.pages.map((p, i) => (
-                    <div key={i} style={{ flex: 1, height: 32, borderRadius: 5, position: 'relative', overflow: 'hidden', background: 'var(--panel2)' }}>
+                    <div key={i} style={{ flex: 1, height: rowHeight - 4, borderRadius: 5, position: 'relative', overflow: 'hidden', background: 'var(--panel2)' }}>
                       {p === null ? <span className="r26-heat-missing">N/A</span> : null}
                       {p ? <div style={{ position: 'absolute', inset: 0, background: P.blue, opacity: 0.18 + 0.82 * Math.sqrt(p / max) }} /> : null}
                       {p && p / max > 0.28 ? <span className="mono" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: '#fff' }}>{p}</span> : null}

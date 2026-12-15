@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
 import { Adoption } from './adoption';
 import { ChepperdSection, GamesSection, HelpDeskSection, LlaSection, ScimikSection } from './app-sections';
-import { AppStatusBoard, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
+import { AppStatusBoard, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
 import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard } from './hardware';
@@ -20,6 +20,7 @@ const MAP: Record<string, ComponentType> = {
   'scimik-preview': ScimikSection.Preview, 'scimik-timeline': ScimikSection.Timeline,
   'chepperd-preview': ChepperdSection.Preview, 'chepperd-timeline': ChepperdSection.Timeline,
   'app-adoption': Adoption,
+  'app-in-progress': InProgress,
   'lla-preview': LlaSection.Preview, 'lla-timeline': LlaSection.Timeline,
   'help-desk-preview': HelpDeskSection.Preview, 'help-desk-timeline': HelpDeskSection.Timeline,
   'games-preview': GamesSection.Preview, 'games-timeline': GamesSection.Timeline,

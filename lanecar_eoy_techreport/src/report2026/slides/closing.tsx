@@ -15,8 +15,8 @@ const TRACKS = [
   {
     name: 'Web Apps', icon: PanelsTopLeft,
     items: [
-      ['Run acceptance testing and release the learning app', 'Review adoption of Scimik and Chepperd360'],
-      ['Implement system maintenance policies', 'Introduce FCCS Games Hub for members, with Coloring Studio, Music Maker, Memory Match, Picture Bingo, and Puzzle World'],
+      ['Run acceptance testing and release the learning app', 'Review adoption of Scimik and Chepperd360', 'Operations Audit Integration'],
+      ['Implement system maintenance policies', 'Introduce FCCS Games Hub for members, with Coloring Studio, Music Maker, Memory Match, Picture Bingo, and Puzzle World', 'Mobile App Deployment'],
       ['Automate database schema and file backups', 'Roll out the help desk system'],
     ],
   },

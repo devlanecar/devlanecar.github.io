@@ -32,6 +32,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'portfolio', title: 'Web app portfolio', section: 'software' },
   { id: 'technology', title: 'Technology Stack', section: 'software' },
   { id: 'app-adoption', title: 'User Adoption', section: 'software' },
+  { id: 'app-in-progress', title: 'In Progress', section: 'software' },
   { id: 'scimik-preview', title: 'Scimik', section: 'software' },
   { id: 'scimik-features', title: 'Scimik · Features & roles', section: 'software' },
   { id: 'scimik-usage', title: 'Scimik · Audit activity', section: 'software' },

@@ -51,6 +51,31 @@ export function Portfolio() {
   );
 }
 
+const workInProgress = [
+  { name: 'Chepperd360', brand: 'chepperd', items: ['QA integrations completion', 'Behavior Catalog', 'Mentor’s Access'] },
+  { name: 'Scimik', brand: 'scimik', items: ['Operations Audit Integrations', 'Mobile App Deployment'] },
+] as const;
+
+export function InProgress() {
+  return (
+    <Slide section="02" sectionLabel="Web Apps" title="In Progress">
+      <div className="r26-in-progress">
+        {workInProgress.map(({ name, brand, items }, i) => (
+          <Reveal key={brand} delay={0.1 * i}>
+            <section className="panel r26-progress-card">
+              <header>
+                <Logos items={[brand]} height={68} />
+                <h3 className="h3">{name}</h3>
+              </header>
+              <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </section>
+          </Reveal>
+        ))}
+      </div>
+    </Slide>
+  );
+}
+
 const yearEndStatuses = [
   { name: 'Scimik', status: 'In use', tone: 'mint', evidence: `${fmt(scimik.events)} audit events across ${scimik.activeDays} days. Resource Hub and intake imports logged.`, next: 'Review adoption in Q1.' },
   { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days. Webhook activity recorded.`, next: 'Review adoption in Q1.' },
