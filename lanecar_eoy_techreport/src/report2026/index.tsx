@@ -1,11 +1,12 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Play, Sun, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/montserrat';
 import './report.css';
 import { Stage } from './components/kit';
+import { SlideOverview } from './components/slide-overview';
 import { exportDeck } from './export';
 import type { ExportFormat, ExportProgress } from './export';
 import { SLIDES } from './slides';
@@ -29,20 +30,12 @@ const hashIndex = () => {
   return Number.isFinite(n) ? Math.min(SLIDES.length, Math.max(1, n)) - 1 : 0;
 };
 
-const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: number; theme: ThemeName }) {
-  const Preview = SLIDES[index].Component;
-  return (
-    <div className="r26-ov-thumbnail" aria-hidden="true" inert>
-      <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
-    </div>
-  );
-});
-
 export default function Report2026() {
   const [index, setIndex] = useState(hashIndex);
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [overview, setOverview] = useState(false);
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
+  const [draftOrder, setDraftOrder] = useState(FULL_DECK);
   const [presentation, setPresentation] = useState<number[] | null>(null);
   const [menu, setMenu] = useState(false);
   const [job, setJob] = useState<{ format: ExportFormat; theme: ThemeName; p: ExportProgress } | null>(null);
@@ -83,11 +76,20 @@ export default function Report2026() {
     });
   }
 
-  function presentChecked() {
-    const selected = FULL_DECK.filter((i) => checked.has(i));
-    if (!selected.length) return;
-    setPresentation(selected);
-    setIndex(selected[0]);
+  function moveSlide(from: number, to: number) {
+    setDraftOrder((previous) => {
+      const next = [...previous];
+      const destination = next.indexOf(to);
+      next.splice(next.indexOf(from), 1);
+      next.splice(destination, 0, from);
+      return next;
+    });
+  }
+
+  function startPresentation() {
+    const sequence = checked.size ? draftOrder.filter((i) => checked.has(i)) : draftOrder;
+    setPresentation(sequence);
+    setIndex(sequence[0]);
     setOverview(false);
     setMenu(false);
   }
@@ -182,33 +184,10 @@ export default function Report2026() {
           </motion.div>
         </div>
 
-        {overview ? (
-          <div className="r26-overview" onClick={(e) => e.stopPropagation()}>
-            <div className="r26-ov-toolbar">
-              <h2>All slides <span>· {SLIDES.length}</span></h2>
-              <div className="r26-ov-actions">
-                <span role="status">{checked.size} selected</span>
-                <button type="button" className="r26-btn" onClick={() => setChecked(new Set())} disabled={!checked.size}>Clear</button>
-                {presentation && <button type="button" className="r26-btn" onClick={() => { setPresentation(null); setOverview(false); }}>End presentation</button>}
-                <button type="button" className="r26-btn primary" onClick={presentChecked} disabled={!checked.size}><Play size={18} aria-hidden="true" />Present</button>
-                <button type="button" className="r26-btn icon" onClick={() => setOverview(false)} aria-label="Close overview"><X size={18} /></button>
-              </div>
-            </div>
-            <div className="r26-ov-grid">
-              {SLIDES.map((s, i) => (
-                <div key={s.id} className={`r26-ov-card${i === index ? ' on' : ''}${checked.has(i) ? ' selected' : ''}`}>
-                  <SlideThumbnail index={i} theme={theme} />
-                  <button type="button" className="r26-ov-open" aria-label={`Open slide ${i + 1}: ${s.title}`}
-                    disabled={!order.includes(i)} onClick={() => { setIndex(i); setOverview(false); }} />
-                  <span className="r26-ov-page" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <label className="r26-ov-check">
-                    <input type="checkbox" checked={checked.has(i)} aria-label={`Select slide ${i + 1}: ${s.title}`} onChange={() => toggleSlide(i)} />
-                  </label>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
+        {overview && <SlideOverview index={index} theme={theme} order={draftOrder} checked={checked} presentation={presentation}
+          onMove={moveSlide} onReset={() => setDraftOrder(FULL_DECK)} onSelect={toggleSlide} onClear={() => setChecked(new Set())}
+          onOpen={(slide) => { setIndex(slide); setOverview(false); }} onPresent={startPresentation}
+          onEnd={() => { setPresentation(null); setOverview(false); }} onClose={() => setOverview(false)} />}
 
         {job ? (
           <div className="r26-overlay">

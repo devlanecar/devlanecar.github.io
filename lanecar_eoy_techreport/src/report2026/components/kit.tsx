@@ -114,6 +114,18 @@ export function Foot({ index, total }: { index: number; total: number }) {
 
 export const useSlideMeta = () => useContext(SlideMetaCtx);
 
+export function ScreenshotSlide({ src, alt }: { src: string; alt: string }) {
+  const { index, total } = useSlideMeta();
+  return (
+    <div className="r26-slide r26-website-preview">
+      <Reveal className="r26-website-frame" y={0}>
+        <img src={src} alt={alt} />
+      </Reveal>
+      <Foot index={index} total={total} />
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ motion */
 const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

@@ -4,27 +4,15 @@ import { Maximize2, X } from 'lucide-react';
 import {
   Area, AreaChart, Bar, BarChart, Cell, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis,
 } from 'recharts';
-import { ChartTip, Donut, Foot, HBarList, Kpi, Legend, Reveal, Slide, useSlideMeta } from '../components/kit';
+import { ChartTip, Donut, HBarList, Kpi, Legend, Reveal, ScreenshotSlide, Slide } from '../components/kit';
 import { FC, LN, MONTH_SHORT } from '../data';
 import { fmt, useReport } from '../theme';
 
 const axisText = (P: { ink3: string }) => ({ fill: P.ink3, fontSize: 15, fontFamily: "Verdana, sans-serif" });
 const monthTicks = (rows: { d: string }[]) => rows.filter((r, i) => i === 0 || r.d.endsWith('-01')).map((r) => r.d);
 
-function WebsitePreview({ brand, alt }: { brand: 'fccs' | 'lanecar'; alt: string }) {
-  const { index, total } = useSlideMeta();
-  return (
-    <div className="r26-slide r26-website-preview">
-      <Reveal className="r26-website-frame" y={0}>
-        <img src={`/images/report-2026-${brand}-website.webp`} alt={alt} />
-      </Reveal>
-      <Foot index={index} total={total} />
-    </div>
-  );
-}
-
-export const FcWebsite = () => <WebsitePreview brand="fccs" alt="FCCS website section on independent and inclusive living" />;
-export const LnWebsite = () => <WebsitePreview brand="lanecar" alt="La Necar website showing its accessible vehicles, client testimonials and help center" />;
+export const FcWebsite = () => <ScreenshotSlide src="/images/report-2026-fccs-website.webp" alt="FCCS website section on independent and inclusive living" />;
+export const LnWebsite = () => <ScreenshotSlide src="/images/report-2026-lanecar-website.webp" alt="La Necar website showing its accessible vehicles, client testimonials and help center" />;
 
 /* ===================================================== LA NECAR · SEARCH */
 export function LnSearch() {

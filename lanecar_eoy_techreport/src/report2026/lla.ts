@@ -23,7 +23,7 @@ export const LLA_OBJECTIVES = [
 
 export const LLA_ACHIEVEMENTS = [
   'PHP frontend + Java Spring Boot backend, integrated over REST',
-  'Administrator and Learner modules with role-based access control',
+  'Administrator and learner modules',
   'Structured lessons, vocabulary, flashcards, quizzes and progress tracking',
   'Visual lesson and quiz builders with real-time learner previews',
   'Browser audio recording, upload and pronunciation playback',
@@ -57,27 +57,19 @@ export const LLA_ADMIN_MODULES: [string, string][] = [
   ['Admin profile', 'Supported account preferences'],
 ];
 
-/** Access control matrix. Values: 'yes' | 'no' | free text shown as a tag. */
-export const LLA_ACCESS: [string, string, string][] = [
-  ['Login and personal profile', 'yes', 'yes'],
-  ['User account management', 'yes', 'no'],
-  ['Language management', 'yes', 'no'],
-  ['Language selection for learning', 'Preview', 'yes'],
-  ['Lesson creation and publication', 'yes', 'no'],
-  ['Lesson participation', 'Preview only', 'yes'],
-  ['Vocabulary management', 'yes', 'no'],
-  ['Vocabulary practice', 'Preview only', 'yes'],
-  ['Quiz creation and management', 'yes', 'no'],
-  ['Quiz participation', 'Preview only', 'yes'],
-  ['Audio recording and uploads', 'yes', 'no'],
-  ['Audio playback', 'yes', 'yes'],
-  ['Progress monitoring', 'Admin overview', 'Own progress'],
-  ['Application-wide reports', 'yes', 'no'],
-  ['Content health and imports', 'yes', 'no'],
+export const LLA_WORKFLOWS: [string, string, string][] = [
+  ['Accounts', 'Manage learner accounts', 'Sign in and update profile'],
+  ['Languages', 'Manage and preview languages', 'Choose a language to learn'],
+  ['Lessons', 'Create, preview and publish', 'Complete structured lessons'],
+  ['Vocabulary', 'Manage words and translations', 'Practice with flashcards'],
+  ['Quizzes', 'Create, preview and publish', 'Take quizzes and review feedback'],
+  ['Audio', 'Record, upload and preview', 'Listen to pronunciation audio'],
+  ['Progress', 'View trends and reports', 'Track individual progress'],
+  ['Content', 'Import and check content health', 'Browse published material'],
 ];
 
 export const LLA_SECURITY = [
-  'JWT authentication and role-based authorization',
+  'JWT authentication',
   'Protected administrative endpoints',
   'Server-side sessions',
   'Controlled account creation: public self-registration is disabled',

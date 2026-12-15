@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
+import { Adoption } from './adoption';
+import { ChepperdSection, GamesSection, HelpDeskSection, LlaSection, ScimikSection } from './app-sections';
 import { AppStatusBoard, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
@@ -15,6 +17,12 @@ const MAP: Record<string, ComponentType> = {
   'fc-website': FcWebsite, 'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
   'div-software': DividerSoftware, portfolio: Portfolio, 'chepperd-usage': ChepperdActivity, 'scimik-usage': ScimikActivity,
   'chepperd-features': ChepperdFeatures, 'scimik-features': ScimikFeatures, 'scimik-integrations': ScimikIntegrations, 'chepperd-integrations': ChepperdIntegrations,
+  'scimik-preview': ScimikSection.Preview, 'scimik-timeline': ScimikSection.Timeline,
+  'chepperd-preview': ChepperdSection.Preview, 'chepperd-timeline': ChepperdSection.Timeline,
+  'app-adoption': Adoption,
+  'lla-preview': LlaSection.Preview, 'lla-timeline': LlaSection.Timeline,
+  'help-desk-preview': HelpDeskSection.Preview, 'help-desk-timeline': HelpDeskSection.Timeline,
+  'games-preview': GamesSection.Preview, 'games-timeline': GamesSection.Timeline,
   technology: Technology, 'lla-overview': LlaOverview, 'lla-modules': LlaModules,
   'lla-architecture': LlaArchitecture, 'lla-access': LlaAccess, 'app-status': AppStatusBoard,
   'div-hardware': DividerHardware, 'hw-inventory': HwInventory, 'hw-scan': HwScan, 'hw-heatmap': HwHeatmap, 'hw-email': HwEmail,

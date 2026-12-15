@@ -1,8 +1,8 @@
-import { Check, Minus } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Donut, Legend, Reveal, Slide } from '../components/kit';
 import {
-  LLA_ACCESS, LLA_ACHIEVEMENTS, LLA_ADMIN_MODULES, LLA_AWS, LLA_LAYERS, LLA_LEARNER_MODULES, LLA_META,
-  LLA_QA, LLA_SECURITY, LLA_STATUS, LLA_TOOLING,
+  LLA_ACHIEVEMENTS, LLA_ADMIN_MODULES, LLA_AWS, LLA_LAYERS, LLA_LEARNER_MODULES, LLA_META,
+  LLA_QA, LLA_SECURITY, LLA_STATUS, LLA_TOOLING, LLA_WORKFLOWS,
 } from '../lla';
 import type { LlaState } from '../lla';
 import { useReport } from '../theme';
@@ -131,22 +131,19 @@ export function LlaArchitecture() {
 
 /* ============================================================ LLA ACCESS */
 export function LlaAccess() {
-  const cell = (v: string) =>
-    v === 'yes' ? <Check size={22} color="var(--mint)" strokeWidth={3} /> : v === 'no' ? <Minus size={22} color="var(--ink3)" /> : <span className="tag" style={{ fontSize: 12, padding: '2px 10px' }}>{v}</span>;
   return (
-    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title={<>Access, security &amp; <em>quality</em></>}
-      lede="Permissions by role and current security controls.">
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Account security & quality">
       <div className="row" style={{ gap: 24 }}>
         <Reveal style={{ width: 930 }}>
           <div className="panel" style={{ height: 768, padding: '24px 30px' }}>
             <table className="tbl" style={{ fontSize: 19 }}>
-              <thead><tr><th>Capability</th><th style={{ textAlign: 'center' }}>Administrator</th><th style={{ textAlign: 'center' }}>Learner</th></tr></thead>
+              <thead><tr><th>Workflow</th><th>Administrator</th><th>Learner</th></tr></thead>
               <tbody>
-                {LLA_ACCESS.map(([n, a, l]) => (
+                {LLA_WORKFLOWS.map(([n, a, l]) => (
                   <tr key={n}>
-                    <td style={{ padding: '5px 0' }}>{n}</td>
-                    <td style={{ textAlign: 'center', padding: '5px 0' }}><div style={{ display: 'flex', justifyContent: 'center' }}>{cell(a)}</div></td>
-                    <td style={{ textAlign: 'center', padding: '5px 0' }}><div style={{ display: 'flex', justifyContent: 'center' }}>{cell(l)}</div></td>
+                    <th scope="row">{n}</th>
+                    <td>{a}</td>
+                    <td>{l}</td>
                   </tr>
                 ))}
               </tbody>

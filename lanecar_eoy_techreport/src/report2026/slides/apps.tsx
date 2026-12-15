@@ -8,7 +8,7 @@ const { chepperd, scimik } = APP_USAGE;
 const implemented = LLA_STATUS.filter((item) => item.state === 'implemented').length;
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
-const portfolio: { name: string; brand?: BrandKey; area: string; status: string; facts: [string, string][] }[] = [
+const portfolio: { name: string; brand: BrandKey; area: string; status: string; facts: [string, string][] }[] = [
   {
     name: 'Scimik', brand: 'scimik', area: 'La Necar operations', status: 'Activity recorded in the 2026 audit export.',
     facts: [['Logged events', fmt(scimik.events)], ['Days with events', fmt(scimik.activeDays)], ['Most logged feature', scimik.features[0].label]],
@@ -16,10 +16,6 @@ const portfolio: { name: string; brand?: BrandKey; area: string; status: string;
   {
     name: 'Chepperd360', brand: 'chepperd', area: 'FCCS operations', status: 'Activity recorded in the 2026 audit export.',
     facts: [['Logged events', fmt(chepperd.events)], ['Days with events', fmt(chepperd.activeDays)], ['Most logged feature', chepperd.features[0].label]],
-  },
-  {
-    name: 'Language Learning App', area: 'Learning platform', status: 'Implementation in progress. Production launch pending.',
-    facts: [['Workstreams implemented', implemented + ' of ' + LLA_STATUS.length], ['Roles', 'Learner and admin'], ['Languages', 'English and Spanish']],
   },
 ];
 
@@ -30,7 +26,7 @@ export function Portfolio() {
         {portfolio.map((app, i) => (
           <Reveal key={app.name} delay={0.1 + i * 0.1}>
             <article className="panel r26-portfolio-card">
-              <div>{app.brand ? <Logos items={[app.brand]} height={92} /> : null}</div>
+              <div><Logos items={[app.brand]} height={92} /></div>
               <div><div className="label">{app.area}</div><h3 className="h3">{app.name}</h3></div>
               <p className="p">{app.status}</p>
               <dl>
@@ -39,6 +35,17 @@ export function Portfolio() {
             </article>
           </Reveal>
         ))}
+        <Reveal delay={0.3}>
+          <article className="panel r26-portfolio-card">
+            <div />
+            <div><div className="label">Learning platform</div><h3 className="h3">Language Learning App</h3></div>
+            <p className="p">Implementation in progress. Production launch pending.</p>
+            <ul className="r26-portfolio-other">
+              <li>IT Help Desk</li>
+              <li>FCCS Interactive Games Hub</li>
+            </ul>
+          </article>
+        </Reveal>
       </div>
     </Slide>
   );
@@ -239,7 +246,7 @@ const technology: { title: string; groups: { label: string; items: string[] }[] 
       { label: 'Scimik and Chepperd360', items: [sharedApplicationStack] },
       { label: 'Other stack', items: ['LAMP Stack'] },
       { label: 'Relational databases', items: ['MySQL, PostgreSQL'] },
-      { label: 'Access control', items: ['Role-based access control (RBAC)', 'Attribute-based access control (ABAC)'] },
+      { label: 'Scimik and Chepperd360 access', items: ['Role-based access control (RBAC)', 'Attribute-based access control (ABAC)'] },
     ],
   },
   {
