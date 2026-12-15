@@ -30,7 +30,8 @@ export const OUTLINE: OutlineItem[] = [
 
   { id: 'div-software', title: 'Part 02 · Web Apps', section: 'software' },
   { id: 'portfolio', title: 'Web app portfolio', section: 'software' },
-  { id: 'technology', title: 'Technical stack', section: 'software' },
+  { id: 'technology', title: 'Technology Stack', section: 'software' },
+  { id: 'app-adoption', title: 'User Adoption', section: 'software' },
   { id: 'scimik-preview', title: 'Scimik', section: 'software' },
   { id: 'scimik-features', title: 'Scimik · Features & roles', section: 'software' },
   { id: 'scimik-usage', title: 'Scimik · Audit activity', section: 'software' },
@@ -41,7 +42,6 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'chepperd-usage', title: 'Chepperd360 · Audit activity', section: 'software' },
   { id: 'chepperd-integrations', title: 'Chepperd360 · Integrations', section: 'software' },
   { id: 'chepperd-timeline', title: 'Chepperd360 · Current Timeline', section: 'software' },
-  { id: 'app-adoption', title: 'User Adoption', section: 'software' },
   { id: 'lla-preview', title: 'Language Learning App', section: 'software' },
   { id: 'lla-overview', title: 'LLA · Overview & achievements', section: 'software' },
   { id: 'lla-modules', title: 'LLA · Product modules', section: 'software' },

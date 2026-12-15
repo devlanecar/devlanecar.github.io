@@ -40,10 +40,10 @@ export function Portfolio() {
             <div />
             <div><div className="label">Learning platform</div><h3 className="h3">Language Learning App</h3></div>
             <p className="p">Implementation in progress. Production launch pending.</p>
-            <ul className="r26-portfolio-other">
-              <li>IT Help Desk</li>
-              <li>FCCS Interactive Games Hub</li>
-            </ul>
+            <div className="r26-portfolio-other">
+              <h3 className="h3">IT Help Desk</h3>
+              <h3 className="h3">FCCS Interactive Games Hub</h3>
+            </div>
           </article>
         </Reveal>
       </div>
@@ -269,7 +269,7 @@ const technology: { title: string; groups: { label: string; items: string[] }[] 
 
 export function Technology() {
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Technical stack"
+    <Slide section="02" sectionLabel="Web Apps" title="Technology Stack"
       lede="Shared platforms, application stacks, controls, and modules.">
       <div className="r26-technology">
         {technology.map((column, i) => (

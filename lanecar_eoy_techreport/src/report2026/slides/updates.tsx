@@ -1,57 +1,38 @@
-import { ArrowUpRight, BookOpen, FileText, Gamepad2, Globe2, MapPin, Megaphone, MessagesSquare, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileText, MapPin, Megaphone, MessagesSquare, ShieldCheck } from 'lucide-react';
 import { Donut, Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
 import { TABLET_RATE } from '../data';
 import { useReport } from '../theme';
 
-const PROJECTS = [
-  {
-    icon: Gamepad2, title: 'FCCS Interactive Games Hub',
-    text: 'Development focused on accessibility, simplified interfaces, multiplayer support and stability. The team tested game functionality.',
-    detail: 'Member rollout is listed in the 2027 priorities.',
-  },
-  {
-    icon: Globe2, title: 'IT Forms',
-    text: 'After a website compromise, IT investigated the environment, restored WordPress, preserved form references and improved navigation and search.',
-    detail: '152 pages published. 150 original pages preserved.',
-  },
-];
-
 export function ProjectDelivery() {
   return (
     <Slide section="02" sectionLabel="Web Apps" title="Extra Project Delivery">
       <div className="r26-project-layout">
-      <div className="r26-ops-cards">
-        <Reveal>
-          <section className="panel r26-ops-panel r26-lead-magnet">
-            <h3 className="h3">La Necar lead magnet</h3>
-            <p className="p">A transport resource for families and caregivers, with a downloadable plan, a video and a way to contact La Necar.</p>
-            <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">connect.lanecarlogisticsllc.com <ArrowUpRight size={21} aria-hidden="true" /></a>
-            <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
-          </section>
-        </Reveal>
-        {PROJECTS.map(({ icon: Icon, title, text, detail }, i) => (
-          <Reveal key={title} delay={(i + 1) * 0.08}>
-            <section className="panel r26-ops-panel">
-              <Icon size={36} aria-hidden="true" />
-              <h3 className="h3">{title}</h3><p className="p">{text}</p>
-              <p className="r26-ops-note">{detail}</p>
-              {i === 0 && <ul className="r26-project-games" aria-label="Games for members">
-                {['Coloring Studio', 'Music Maker', 'Memory Match', 'Picture Bingo', 'Puzzle World'].map(game => <li key={game}>{game}</li>)}
-              </ul>}
-              {i === 1 && <ReportBars title="Recovery indicators" max={160} colorful rows={[
-                { label: 'Pages published', values: [152] },
-                { label: 'Original pages preserved', values: [150] },
-              ]} />}
+        <div className="r26-ops-split r26-project-grid">
+          <Reveal>
+            <section className="panel r26-lead-magnet">
+              <div>
+                <h3 className="h3">La Necar lead magnet</h3>
+                <p className="p">A transport resource for families and caregivers, with a downloadable plan and video.</p>
+                <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">View the resource <ArrowUpRight size={21} aria-hidden="true" /></a>
+              </div>
+              <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
             </section>
           </Reveal>
-        ))}
-      </div>
-      <Reveal delay={0.28}>
-        <div className="r26-ops-callout">
-          <p><strong>IT Help Desk Center</strong> centralizes technical support. <strong>FCCS and La Necar websites</strong> received development, maintenance and operational support.</p>
+          <Reveal delay={0.12}>
+            <section className="panel r26-project-forms">
+              <h3 className="h3">IT Forms</h3>
+              <p className="p">IT restored the WordPress site after a compromise, preserved form references, and improved navigation and search.</p>
+              <dl className="r26-project-metrics">
+                <div><dt>Pages published</dt><dd>152</dd></div>
+                <div><dt>Original pages preserved</dt><dd>150</dd></div>
+              </dl>
+            </section>
+          </Reveal>
         </div>
-      </Reveal>
+        <Reveal delay={0.22}>
+          <p className="r26-project-support"><strong>FCCS and La Necar websites</strong> received ongoing development, maintenance and operational support.</p>
+        </Reveal>
       </div>
     </Slide>
   );

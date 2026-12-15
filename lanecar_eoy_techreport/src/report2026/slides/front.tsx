@@ -244,7 +244,7 @@ function Divider({ n, title, subtitle, photo, logos }: { n: string; title: strin
 }
 
 export const DividerWeb = () => <Divider n="01" photo="web" title="Websites" subtitle="FCCS website engagement and La Necar search performance." logos={['fccs', 'lanecar']} />;
-export const DividerSoftware = () => <Divider n="02" photo="software" title="Web Apps" subtitle="Business applications, observed usage, and the technical stack." logos={['chepperd', 'scimik']} />;
+export const DividerSoftware = () => <Divider n="02" photo="software" title="Web Apps" subtitle="Business applications, observed usage, and the technology stack." logos={['chepperd', 'scimik']} />;
 export const DividerHardware = () => <Divider n="03" photo="hardware" title="Hardware" subtitle="Printers, scanners, tablet distribution and device support." />;
 export const DividerServices = () => <Divider n="04" photo="services" title="3rd Party Services" subtitle="Accounts, communications, infrastructure and support." />;
 export const DividerOutlook = () => <Divider n="05" photo="outlook" title="Outlook" subtitle="Industry trends, 2027 priorities and project budgets." />;
