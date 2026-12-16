@@ -254,7 +254,7 @@
 .r26-portfolio-gallery img:nth-child(5) { left: 69%; top: 71%; width: 30%; height: 26%; }
 .r26-portfolio-detail { display: grid; gap: 14px; align-content: center; padding-bottom: 18px; }
 .r26-portfolio-entry { padding: 20px 26px; border-radius: 19px; background: var(--panel); }
-.r26-portfolio-learning { background: var(--feature-blue); }
+.r26-portfolio-entry[data-brand='scimik'] { background: var(--feature-blue); }
 .r26-portfolio-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .r26-portfolio-entry .label { margin-bottom: 3px; }
 .r26-portfolio-entry .h3 { font-size: 31px; }
@@ -299,9 +299,9 @@
 .r26-progress-bot {
   position: absolute;
   top: 59px;
-  left: 0;
-  width: 580px;
-  height: 700px;
+  left: 4px;
+  width: 750px;
+  height: 775px;
 }
 
 /* One lead issue at left, with the other issues arranged around the title. */

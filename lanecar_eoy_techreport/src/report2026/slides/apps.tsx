@@ -10,12 +10,12 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', 
 
 const portfolio: { name: string; brand: BrandKey; area: string; status: string; facts: [string, string][] }[] = [
   {
-    name: 'Scimik', brand: 'scimik', area: 'La Necar operations', status: 'Activity recorded in the 2026 audit export.',
-    facts: [['Logged events', fmt(scimik.events)], ['Days with events', fmt(scimik.activeDays)], ['Most logged feature', scimik.features[0].label]],
-  },
-  {
     name: 'Chepperd360', brand: 'chepperd', area: 'FCCS operations', status: 'Activity recorded in the 2026 audit export.',
     facts: [['Logged events', fmt(chepperd.events)], ['Days with events', fmt(chepperd.activeDays)], ['Most logged feature', chepperd.features[0].label]],
+  },
+  {
+    name: 'Scimik', brand: 'scimik', area: 'La Necar operations', status: 'Activity recorded in the 2026 audit export.',
+    facts: [['Logged events', fmt(scimik.events)], ['Days with events', fmt(scimik.activeDays)], ['Most logged feature', scimik.features[0].label]],
   },
 ];
 
@@ -30,7 +30,7 @@ export function Portfolio() {
       <div className="r26-portfolio-detail">
         {portfolio.map((app, i) => (
           <Reveal key={app.name} delay={0.1 + i * 0.1}>
-            <article className="r26-portfolio-entry">
+            <article className="r26-portfolio-entry" data-brand={app.brand}>
               <div className="r26-portfolio-heading">
                 <div><div className="label">{app.area}</div><h3 className="h3">{app.name}</h3></div>
                 <Logos items={[app.brand]} height={56} />
@@ -43,7 +43,7 @@ export function Portfolio() {
           </Reveal>
         ))}
         <Reveal delay={0.3}>
-          <article className="r26-portfolio-entry r26-portfolio-learning">
+          <article className="r26-portfolio-entry">
             <div><div className="label">Learning platform</div><h3 className="h3">Language Learning App</h3></div>
             <p className="p">Implementation in progress. Production launch pending.</p>
           </article>
@@ -83,7 +83,7 @@ export function InProgress() {
           </Reveal>
         ))}
       </div>
-      <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v2.webp" alt="Robot reading a tablet and holding up the slide title, with a spanner and settings gear at its feet" />
+      <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v3.webp" alt="Robot reading a tablet and holding up the slide title, with a spanner and settings gear on the floor to its right" />
     </Slide>
   );
 }
