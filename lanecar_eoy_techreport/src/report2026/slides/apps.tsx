@@ -50,10 +50,10 @@ export function Portfolio() {
         </Reveal>
         <Reveal delay={0.4}>
           <article className="r26-portfolio-entry">
-            <h3 className="h3">More IT Projects</h3>
+            <h3 className="label">More IT Projects</h3>
             <ul className="r26-portfolio-other">
-              <li>IT Help Desk</li>
-              <li>FCCS Interactive Games Hub</li>
+              <li className="h3">IT Help Desk</li>
+              <li className="h3">FCCS Interactive Games Hub</li>
             </ul>
           </article>
         </Reveal>
@@ -66,6 +66,7 @@ const workInProgress = [
   { name: 'Chepperd360', brand: 'chepperd', items: ['QA integrations completion', 'Behavior Catalog', 'Mentor’s Access'] },
   { name: 'Scimik', brand: 'scimik', items: ['Operations Audit Integrations', 'Mobile App Deployment'] },
 ] as const;
+const progressTools = '/images/report-2026-progress-tools.webp';
 
 export function InProgress() {
   return (
@@ -84,7 +85,11 @@ export function InProgress() {
         ))}
       </div>
       <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v4.webp" alt="Robot reading a tablet and holding up the slide title" />
-      <img className="r26-progress-tools" src="/images/report-2026-progress-tools.webp" alt="Spanner, settings gear, and a bolt with a nut scattered on the floor beneath Chepperd360" />
+      <div className="r26-progress-tools">
+        <img className="r26-progress-spanner" src={progressTools} alt="Spanner" />
+        <img className="r26-progress-gear" src={progressTools} alt="Settings gear" />
+        <img className="r26-progress-bolt" src={progressTools} alt="Bolt with a nut" />
+      </div>
     </Slide>
   );
 }
