@@ -303,6 +303,15 @@
   width: 750px;
   height: 775px;
 }
+.r26-progress-tools {
+  position: absolute;
+  bottom: 96px;
+  left: 39%;
+  width: 390px;
+  height: 166px;
+  object-fit: contain;
+  object-position: left bottom;
+}
 
 /* One lead issue at left, with the other issues arranged around the title. */
 [data-composition='challenges'] .r26-titlerow {

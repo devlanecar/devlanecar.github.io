@@ -83,7 +83,8 @@ export function InProgress() {
           </Reveal>
         ))}
       </div>
-      <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v3.webp" alt="Robot reading a tablet and holding up the slide title, with a spanner and settings gear on the floor to its right" />
+      <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v4.webp" alt="Robot reading a tablet and holding up the slide title" />
+      <img className="r26-progress-tools" src="/images/report-2026-progress-tools.webp" alt="Spanner, settings gear, and a bolt with a nut scattered on the floor beneath Chepperd360" />
     </Slide>
   );
 }
