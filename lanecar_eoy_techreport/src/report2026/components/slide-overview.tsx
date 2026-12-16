@@ -12,7 +12,7 @@ const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: n
       {Preview ? (
         <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
       ) : (
-        <div className="r26-ov-video"><Film size={140} /> Report video</div>
+        <div className="r26-ov-video"><Film size={140} /> Report Summary</div>
       )}
     </div>
   );
