@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun } fr
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/manrope';
 import './report.css';
+import './editorial.css';
 import { Stage } from './components/kit';
 import { SlideOverview } from './components/slide-overview';
 import { exportDeck } from './export';
@@ -44,7 +45,7 @@ export default function Report2026() {
 
   const canvasRef = useRef<HTMLDivElement>(null);
   const exportRef = useRef<HTMLDivElement>(null);
-  const [viewport, setViewport] = useState({ width: W, scale: 0.6 });
+  const [viewport, setViewport] = useState({ width: W, coverWidth: W, scale: 0.6 });
 
   /* Expand the live canvas across wide screens without stretching type or charts. */
   useLayoutEffect(() => {
@@ -53,8 +54,8 @@ export default function Report2026() {
     const fit = () => {
       if (!el.clientWidth || !el.clientHeight) return;
       const scale = Math.min(el.clientWidth / W, el.clientHeight / H);
-      const width = Math.min(MAX_VIEWER_WIDTH, Math.round(el.clientWidth / scale));
-      setViewport({ width, scale });
+      const coverWidth = Math.round(el.clientWidth / scale);
+      setViewport({ width: Math.min(MAX_VIEWER_WIDTH, coverWidth), coverWidth, scale });
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -164,6 +165,8 @@ export default function Report2026() {
   };
 
   const Current = SLIDES[index].Component;
+  const cover = SLIDES[index].id === 'cover';
+  const viewerWidth = cover ? viewport.coverWidth : viewport.width;
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
   return (
     <div className="r26-viewer" data-theme={theme}
@@ -174,11 +177,11 @@ export default function Report2026() {
         if (Math.abs(dx) > 50) go(position + (dx < 0 ? 1 : -1));
         touch.current = null;
       }}>
-      <div className="r26-canvas" ref={canvasRef} onClick={() => setMenu(false)}>
+      <div className="r26-canvas" data-cover={cover || undefined} ref={canvasRef} onClick={() => setMenu(false)}>
         <div className="r26-rotate">Rotate your device for the best view</div>
-        <div className="r26-scale" inert={overview} style={{ width: viewport.width, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
-          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewport.width, height: H }}>
-            <Stage theme={theme} index={index} total={SLIDES.length} width={viewport.width}>
+        <div className="r26-scale" inert={overview} style={{ width: viewerWidth, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
+          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewerWidth, height: H }}>
+            <Stage theme={theme} index={index} total={SLIDES.length} width={viewerWidth}>
               <Current />
             </Stage>
           </motion.div>

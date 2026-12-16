@@ -13,7 +13,10 @@ export function Cover() {
     <div className="r26-cover">
       <div className="r26-cover-frame">
         <img className="r26-cover-artwork" src="/images/report-2026-approved-cover.png" width={1344} height={756}
-          fetchPriority="high" alt="A handheld tablet showing User Adoption with a luminous sweep of light" />
+          fetchPriority="high" alt="" />
+        <div className="r26-cover-screen">
+          <img src="/images/report-2026-cover-chepperd.webp" alt="Chepperd360’s care team webpage displayed on a handheld tablet" width={600} height={320} />
+        </div>
         <div className="r26-cover-caption-patch" aria-hidden="true"><span className="r26-ghost">2026</span></div>
         <p className="r26-cover-caption">Software, Hardware and IT Administration</p>
         <div className="r26-cover-transcript">
@@ -51,16 +54,18 @@ export function Contents() {
           const [first, last] = rangeOf(section.section);
           return (
             <Reveal key={section.n} delay={0.1 + index * 0.1}>
-              <div className="panel r26-contents-card">
+              <div className="panel r26-contents-card" data-section={section.section}>
                 <div className="r26-ghost" aria-hidden="true">{section.n}</div>
                 <img className="r26-contents-photo" src={SECTION_ARTWORK[section.section]} alt="" />
-                <h3 className="h3">{section.title}</h3>
-                <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                {section.planned && <div className="r26-contents-planned">
-                  <div className="label">Planned 2027 rollouts</div>
-                  <ul>{section.planned.map((item) => <li key={item}>{item}</li>)}</ul>
-                </div>}
-                <div className="label r26-contents-pages">Pages {first} to {last}</div>
+                <div className="r26-contents-copy">
+                  <h3 className="h3">{section.title}</h3>
+                  <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                  {section.planned && <div className="r26-contents-planned">
+                    <div className="label">Planned 2027 rollouts</div>
+                    <ul>{section.planned.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>}
+                  <div className="label r26-contents-pages">Pages {first} to {last}</div>
+                </div>
               </div>
             </Reveal>
           );
@@ -179,41 +184,21 @@ export function Summary() {
 }
 
 export function Numbers() {
-  const { P } = useReport();
-  const { chepperd, scimik } = APP_USAGE;
-  const auditTotal = chepperd.events + scimik.events;
   const totals = [
     { value: FC.totals.views, label: 'Page views', source: 'FCCS website' },
     { value: LN.totals.clicks, label: 'Search clicks', source: 'La Necar website' },
     { value: TABLET_RATE, decimals: 2, suffix: '%', label: 'Tablet distribution', source: 'FCCS hardware' },
     { value: HW.scan.pages, label: 'Pages scanned on printer', source: 'Epson Scan to Cloud' },
   ];
-  const rings = [
-    { value: scimik.events / auditTotal * 100, number: fmt(scimik.events), label: 'Scimik', detail: 'Logged audit events', color: P.mint },
-    { value: chepperd.events / auditTotal * 100, number: fmt(chepperd.events), label: 'Chepperd360', detail: 'Logged audit events', color: P.violet },
-    { value: HW.scan.successPct, number: HW.scan.successPct + '%', label: 'Scan Jobs', detail: 'Completed in Epson Scan to Cloud', color: P.blue },
-    { value: HW.email.printedPct, number: HW.email.printedPct + '%', label: 'Print Jobs', detail: 'Printed via Epson Email Print', color: P.gold },
-  ];
   return (
-    <Slide section="03" sectionLabel="Key totals and rates" title="2026 by the numbers">
-      <div className="r26-number-grid">
+    <Slide section="03" sectionLabel="Key totals and rates" title="2026 by the numbers" composition="numbers">
+      <div className="r26-numbers-composition">
+        <div className="r26-numbers-brands"><Logos items={['fccs', 'lanecar']} height={82} /></div>
         {totals.map((metric, i) => (
-          <Reveal key={metric.label} delay={0.1 + i * 0.1}>
-            <div className="panel r26-number-card">
-              <div className="label">{metric.source}</div>
-              <div className="big"><CountUp to={metric.value} decimals={metric.decimals} suffix={metric.suffix} delay={0.2 + i * 0.1} /></div>
-              <h3 className="h3">{metric.label}</h3>
-            </div>
-          </Reveal>
-        ))}
-        {rings.map((metric, i) => (
-          <Reveal key={metric.label} delay={0.4 + i * 0.1}>
-            <div className="panel r26-number-card r26-rate-card">
-              <Donut segments={[{ value: metric.value, color: metric.color }]} total={100} size={178} thickness={20} delay={0.4 + i * 0.1}>
-                <div className="big">{metric.number}</div>
-              </Donut>
-              <div><h3 className="h3">{metric.label}</h3><p className="p">{metric.detail}</p></div>
-            </div>
+          <Reveal key={metric.label} className="r26-numbers-stat" delay={0.1 + i * 0.1}>
+            <div className="label">{metric.source}</div>
+            <div className="big"><CountUp to={metric.value} decimals={metric.decimals} suffix={metric.suffix} delay={0.2 + i * 0.1} /></div>
+            <h3 className="h3">{metric.label}</h3>
           </Reveal>
         ))}
       </div>

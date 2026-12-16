@@ -1,8 +1,8 @@
-import { Logos, Reveal, Slide } from '../components/kit';
+import { Donut, Logos, Reveal, Slide } from '../components/kit';
 import type { BrandKey } from '../components/kit';
 import { APP_USAGE, MONTH_SHORT } from '../data';
 import { LLA_STATUS } from '../lla';
-import { fmt, useEntered } from '../theme';
+import { fmt, useEntered, useReport } from '../theme';
 
 const { chepperd, scimik } = APP_USAGE;
 const implemented = LLA_STATUS.filter((item) => item.state === 'implemented').length;
@@ -19,15 +19,22 @@ const portfolio: { name: string; brand: BrandKey; area: string; status: string; 
   },
 ];
 
+const portfolioImages = ['scimik', 'chepperd', 'lingualearn', 'help-desk', 'fccs-games'];
+
 export function Portfolio() {
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Web app portfolio">
-      <div className="r26-portfolio">
+    <Slide section="02" sectionLabel="Web Apps" title="Web app portfolio" composition="portfolio">
+      <div className="r26-portfolio-gallery" aria-hidden="true">
+        {portfolioImages.map((app) => <img key={app} src={`/images/report-2026-${app}-app.webp`} alt="" />)}
+      </div>
+      <div className="r26-portfolio-detail">
         {portfolio.map((app, i) => (
           <Reveal key={app.name} delay={0.1 + i * 0.1}>
-            <article className="panel r26-portfolio-card">
-              <div><Logos items={[app.brand]} height={92} /></div>
-              <div><div className="label">{app.area}</div><h3 className="h3">{app.name}</h3></div>
+            <article className="r26-portfolio-entry">
+              <div className="r26-portfolio-heading">
+                <div><div className="label">{app.area}</div><h3 className="h3">{app.name}</h3></div>
+                <Logos items={[app.brand]} height={56} />
+              </div>
               <p className="p">{app.status}</p>
               <dl>
                 {app.facts.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
@@ -36,8 +43,7 @@ export function Portfolio() {
           </Reveal>
         ))}
         <Reveal delay={0.3}>
-          <article className="panel r26-portfolio-card">
-            <div />
+          <article className="r26-portfolio-entry">
             <div><div className="label">Learning platform</div><h3 className="h3">Language Learning App</h3></div>
             <p className="p">Implementation in progress. Production launch pending.</p>
             <div className="r26-portfolio-other">
@@ -58,11 +64,11 @@ const workInProgress = [
 
 export function InProgress() {
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="In Progress">
-      <div className="r26-in-progress">
+    <Slide section="02" sectionLabel="Web Apps" title="In Progress" composition="progress">
+      <div className="r26-progress-composition">
         {workInProgress.map(({ name, brand, items }, i) => (
           <Reveal key={brand} delay={0.1 * i}>
-            <section className="panel r26-progress-card">
+            <section className="r26-progress-feature">
               <header>
                 <Logos items={[brand]} height={68} />
                 <h3 className="h3">{name}</h3>
@@ -164,7 +170,37 @@ function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; nam
 export const ChepperdActivity = () => <AppActivity brand="chepperd" name="Chepperd360" notes="Intake version events can repeat for one record. The app interface also shows background jobs, AI settings, and Asset Library." />;
 export const ScimikActivity = () => <AppActivity brand="scimik" name="Scimik" notes="ISP and SDR imports may log many records per batch. The app interface shows Resource Hub, HR, and communications controls." />;
 
-const sharedApplicationStack = 'Next.js, TypeScript, Tailwind CSS, Drizzle ORM, MySQL';
+export function AuditNumbers() {
+  const { P } = useReport();
+  const apps = [
+    { brand: 'scimik', name: 'Scimik', value: scimik.events, color: P.blue },
+    { brand: 'chepperd', name: 'Chepperd360', value: chepperd.events, color: P.mint },
+  ] as const;
+  const total = scimik.events + chepperd.events;
+  return (
+    <Slide section="02" sectionLabel="Web Apps" title="Application audit activity" composition="audit">
+      <div className="r26-audit-composition">
+        <Reveal className="r26-audit-main">
+          <Donut segments={apps.map(({ value, color }) => ({ value, color }))} total={total} size={474} thickness={49} gap={5}>
+            <div className="big">{fmt(total)}</div>
+            <span className="label">Logged audit events</span>
+          </Donut>
+          <p className="p">September to 8 December · export windows vary by app.</p>
+        </Reveal>
+        {apps.map(({ brand, name, value, color }, i) => (
+          <Reveal key={brand} className="r26-audit-app-stat" delay={0.15 + i * 0.1}>
+            <Logos items={[brand]} height={66} />
+            <div className="big" style={{ color }}>{fmt(value)}</div>
+            <h3 className="h3">{name}</h3>
+          </Reveal>
+        ))}
+      </div>
+    </Slide>
+  );
+}
+
+const sharedTechnologies = ['Next.js', 'TypeScript', 'Tailwind CSS', 'Drizzle ORM', 'MySQL'];
+const sharedApplicationStack = sharedTechnologies.join(', ');
 
 const applicationDetails = {
   scimik: {
@@ -268,7 +304,6 @@ const technology: { title: string; groups: { label: string; items: string[] }[] 
     title: 'Development',
     groups: [
       { label: 'Programming languages', items: ['PHP, Java, Python, JavaScript'] },
-      { label: 'Scimik and Chepperd360', items: [sharedApplicationStack] },
       { label: 'Other stack', items: ['LAMP Stack'] },
       { label: 'Relational databases', items: ['MySQL, PostgreSQL'] },
       { label: 'Scimik and Chepperd360 access', items: ['Role-based access control (RBAC)', 'Attribute-based access control (ABAC)'] },
@@ -292,24 +327,37 @@ const technology: { title: string; groups: { label: string; items: string[] }[] 
   },
 ];
 
+function TechnologyGroups({ groups }: { groups: typeof technology[number]['groups'] }) {
+  return groups.map(({ label, items }) => (
+    <div key={label}>
+      <div className="label">{label}</div>
+      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+    </div>
+  ));
+}
+
 export function Technology() {
+  const [development, ...features] = technology;
   return (
     <Slide section="02" sectionLabel="Web Apps" title="Technology Stack"
-      lede="Shared platforms, application stacks, controls, and modules.">
-      <div className="r26-technology">
-        {technology.map((column, i) => (
-          <Reveal key={column.title} delay={0.1 + i * 0.1}>
-            <section className="panel r26-technology-panel">
+      lede="Shared platforms, application stacks, controls, and modules." composition="technology">
+      <section className="r26-tech-development">
+        <h3 className="h3">{development.title}</h3>
+        <div><TechnologyGroups groups={development.groups} /></div>
+      </section>
+      <div className="r26-tech-composition">
+        {features.map((column, i) => (
+          <Reveal key={column.title} className="r26-tech-feature" delay={0.1 + i * 0.1}>
+            <section>
               <h3 className="h3">{column.title}</h3>
-              {column.groups.map((group) => (
-                <div key={group.label}>
-                  <div className="label">{group.label}</div>
-                  <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                </div>
-              ))}
+              <TechnologyGroups groups={column.groups} />
             </section>
           </Reveal>
         ))}
+        <section className="r26-tech-shared">
+          <h3 className="h3">Scimik and Chepperd360</h3>
+          <ul>{sharedTechnologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        </section>
       </div>
     </Slide>
   );

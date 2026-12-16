@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Cloud, Cpu, Globe2, PanelsTopLeft, Plug, Printer, Server, Wifi, Zap } from 'lucide-react';
+import { ArrowRight, Cloud, Cpu, Globe2, PanelsTopLeft, Plug, Printer, Server, Wifi, Zap } from 'lucide-react';
 import { Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import { APP_USAGE, HW, LN } from '../data';
 
@@ -56,20 +56,19 @@ export function Roadmap() {
 }
 
 const CHALLENGES = [
-  { icon: Cpu, title: 'Hardware costs', text: 'Special projects can exceed the capacity of existing equipment and require higher-spec hardware.' },
-  { icon: Wifi, title: 'Connectivity costs', text: 'Reliable connectivity is an ongoing cost for operations, deployments, and remote support.' },
-  { icon: Server, title: 'Server management', text: 'Multiple configurations and maintenance windows can require work outside regular office hours.' },
-  { icon: BookOpen, title: 'Curriculum and content', text: 'The Language Learning App needs licensed, structured English and Spanish curricula and lesson content before launch.' },
+  { title: 'Hardware costs', text: 'Special projects can exceed the capacity of existing equipment and require higher-spec hardware.' },
+  { title: 'Connectivity costs', text: 'Reliable connectivity is an ongoing cost for operations, deployments, and remote support.' },
+  { title: 'Server management', text: 'Multiple configurations and maintenance windows can require work outside regular office hours.' },
+  { title: 'Curriculum and content', text: 'The Language Learning App needs licensed, structured English and Spanish curricula and lesson content before launch.' },
 ];
 
 export function Challenges() {
   return (
-    <Slide section="05" sectionLabel="Outlook" title="Challenges">
-      <div className="r26-challenges-grid">
-        {CHALLENGES.map(({ icon: Icon, title, text }, i) => (
-          <Reveal key={title} delay={i * 0.09}>
-            <section className="panel r26-challenge">
-              <Icon size={42} aria-hidden="true" />
+    <Slide section="05" sectionLabel="Outlook" title="Challenges" composition="challenges">
+      <div className="r26-challenges-composition">
+        {CHALLENGES.map(({ title, text }, i) => (
+          <Reveal key={title} className="r26-challenge-item" delay={i * 0.09}>
+            <section>
               <h3 className="h3">{title}</h3>
               <p className="p">{text}</p>
             </section>
@@ -143,17 +142,17 @@ export function ProjectBudget() {
 }
 
 const TEAMS = [
-  { title: 'FCCS team', logo: 'fccs' as const, members: ['Michael Agbozo', 'Prince Awagah', 'Okikiolajesu Oyinlola', 'Ahmed Umoru'] },
-  { title: 'La Necar team', logo: 'lanecar' as const, members: ['Ricardo Carrasco', 'Oluwole Fasakin'] },
+  { title: 'FCCS team', members: ['Michael Agbozo', 'Prince Awagah', 'Okikiolajesu Oyinlola', 'Ahmed Umoru'] },
+  { title: 'La Necar team', members: ['Ricardo Carrasco', 'Oluwole Fasakin'] },
 ];
 
 export function Team() {
   return (
-    <Slide section="05" sectionLabel="Outlook" title="IT team">
-      <div className="r26-technology">
-        <Reveal>
-          <section className="panel r26-team">
-            <div className="r26-team-logo" />
+    <Slide section="05" sectionLabel="Outlook" title="IT team" composition="team">
+      <div className="r26-team-brands"><Logos items={['fccs', 'lanecar']} height={118} /></div>
+      <div className="r26-team-composition">
+        <Reveal className="r26-team-leadership">
+          <section>
             <h3 className="h3">Leadership</h3>
             <dl>
               <div><dt>Team Lead</dt><dd>Elizabeth Youkedebah</dd></div>
@@ -163,8 +162,7 @@ export function Team() {
         </Reveal>
         {TEAMS.map((team, i) => (
           <Reveal key={team.title} delay={0.15 + i * 0.15}>
-            <section className="panel r26-team">
-              <div className="r26-team-logo"><Logos items={[team.logo]} height={74} /></div>
+            <section className="r26-team-feature">
               <h3 className="h3">{team.title}</h3>
               <ul>{team.members.map((member) => <li key={member}>{member}</li>)}</ul>
             </section>

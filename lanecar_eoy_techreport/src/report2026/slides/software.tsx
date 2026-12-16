@@ -19,32 +19,26 @@ export function LlaOverview() {
   ];
   return (
     <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Launch readiness"
-      lede={LLA_META.stage}>
-      <div className="row" style={{ gap: 24 }}>
-        <Reveal style={{ width: 560 }}>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="label">Year-end status · {LLA_STATUS.length} workstreams</div>
-            <div style={{ display: 'flex', justifyContent: 'center', margin: '30px 0 34px' }}>
-              <Donut size={300} thickness={44} gap={3} segments={segs.map((s) => ({ value: s.v, color: s.c }))}>
-                <div className="big" style={{ fontSize: 100 }}>{segs[0].v}<span style={{ fontSize: 50, color: 'var(--ink3)' }}>/{LLA_STATUS.length}</span></div>
+      lede={LLA_META.stage} composition="readiness">
+      <div className="r26-readiness-composition">
+        <Reveal className="r26-readiness-delivery">
+          <h3 className="h3">What was delivered in 2026</h3>
+          <ol>
+            {LLA_ACHIEVEMENTS.map((achievement) => <li key={achievement}>{achievement}</li>)}
+          </ol>
+        </Reveal>
+        <Reveal className="r26-readiness-visual" delay={0.14}>
+          <img src="/images/report-2026-lingualearn-app.webp" alt="LinguaLearn learner dashboard" />
+          <section className="r26-readiness-status">
+            <h3 className="label">Year-end status · {LLA_STATUS.length} workstreams</h3>
+            <div>
+              <Donut size={220} thickness={32} gap={3} segments={segs.map((s) => ({ value: s.v, color: s.c }))}>
+                <div className="big">{segs[0].v}<span>/{LLA_STATUS.length}</span></div>
                 <div className="label">implemented</div>
               </Donut>
+              <Legend items={segs.map((s) => ({ color: s.c, label: s.l, value: s.v }))} />
             </div>
-            <Legend items={segs.map((s) => ({ color: s.c, label: s.l, value: s.v }))} />
-          </div>
-        </Reveal>
-        <Reveal delay={0.2} style={{ flex: 1 }}>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="label" style={{ marginBottom: 20 }}>What was delivered in 2026</div>
-            <div className="col" style={{ gap: 0 }}>
-              {LLA_ACHIEVEMENTS.map((a, i) => (
-                <div key={a} className="row" style={{ gap: 18, alignItems: 'center', padding: '13px 0' }}>
-                  <span className="mono" style={{ color: 'var(--gold-ink)', fontSize: 18, width: 34 }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span style={{ fontSize: 23, lineHeight: 1.25 }}>{a}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          </section>
         </Reveal>
       </div>
     </Slide>

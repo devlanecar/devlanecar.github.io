@@ -56,7 +56,8 @@ export function Stage({
   return (
     <ReportProvider theme={theme} exporting={exporting}>
       <SlideMetaCtx.Provider value={{ index, total }}>
-        <div className="r26 r26-stage" data-theme={theme} data-slide={index + 1} id={id} style={{ width }}>
+        <div className="r26 r26-stage" data-theme={theme} data-slide={index + 1} id={id}
+          style={{ width, '--stage-width-ratio': width ? width / 1920 : 1 } as CSSProperties}>
           {children}
         </div>
       </SlideMetaCtx.Provider>
@@ -72,6 +73,7 @@ export function Slide({
   lede,
   logos,
   branded = false,
+  composition,
   children,
 }: {
   section: string;
@@ -80,11 +82,12 @@ export function Slide({
   lede?: ReactNode;
   logos?: BrandKey[];
   branded?: boolean;
+  composition?: string;
   children: ReactNode;
 }) {
   const { index, total } = useContext(SlideMetaCtx);
   return (
-    <div className="r26-slide">
+    <div className="r26-slide" data-composition={composition}>
       <div className={`r26-head${branded ? ' branded' : ''}`}>
         <div className="r26-eyebrow">
           <b>{section}</b>

@@ -840,50 +840,6 @@
   font-size: 560px;
 }
 
-.r26-contents,
-.r26-number-grid,
-.r26-portfolio {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-}
-.r26-contents-card {
-  height: 752px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-.r26 .r26-contents-card { border-radius: 16px; }
-.r26-contents-card .r26-ghost {
-  top: 515px;
-  right: 22px;
-  font-size: 205px;
-}
-.r26-contents-photo {
-  display: block;
-  flex: none;
-  width: 100%;
-  height: 310px;
-  margin: 0 0 30px;
-  object-fit: contain;
-}
-.r26-contents-card h3,
-.r26-contents-card ul,
-.r26-contents-card > .label { position: relative; }
-.r26-contents-card > .r26-contents-pages { margin-top: auto; }
-.r26-contents-card ul {
-  margin: 14px 0 0;
-  padding-left: 0;
-  list-style: none;
-  font-size: 22px;
-  color: var(--ink2);
-  line-height: 1.4;
-}
-.r26-contents-card li + li { margin-top: 8px; }
-.r26-contents-planned { position: relative; margin-top: 22px; }
-.r26-contents-planned ul { margin-top: 8px; }
-.r26-contents-card .r26-ghost { pointer-events: none; }
-
 .r26-ops-split,
 .r26-ops-cards {
   display: grid;
@@ -1088,15 +1044,6 @@
 .r26 .r26-industry-benchmark { display: flex; align-items: center; gap: 20px; margin: 0; padding: 8px 22px; }
 .r26-industry-benchmark p { margin-bottom: 5px; }
 
-.r26-leaderboard-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  color: var(--blue);
-  background: var(--panel2);
-  display: grid;
-  place-items: center;
-}
 .r26-tablet-layout { display: grid; gap: 18px; grid-template-rows: 325px minmax(0, 1fr); height: calc(100% - 14px); }
 .r26-tablet-distribution {
   display: grid;
@@ -1242,20 +1189,6 @@
 }
 .r26 .r26-chart-note { margin-top: auto; font-size: 16px; color: var(--ink2); }
 
-.r26-number-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  height: 365px;
-}
-.r26-number-card .big { font-size: 94px; }
-.r26-number-card.r26-rate-card {
-  align-items: center;
-  gap: 22px;
-  text-align: center;
-}
-.r26-rate-card .big { font-size: 39px; }
 .r26 .r26-kpi { min-height: 204px; padding: 24px 28px; }
 .r26 .r26-web-pages td { padding-block: 8px; }
 
@@ -1276,26 +1209,6 @@
   place-items: center;
   color: var(--ink3);
   font-size: 12px;
-}
-
-.r26-portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.r26-portfolio-card {
-  display: grid;
-  grid-template-rows: 130px 120px 90px 1fr;
-  gap: 18px;
-  height: 752px;
-}
-.r26-portfolio-card .r26-logos { align-self: start; }
-.r26-portfolio-card .h3 { margin-top: 10px; }
-.r26-portfolio-card .p { font-size: 20px; }
-.r26-portfolio-card dl { margin: 0; }
-.r26-portfolio-card dl div + div { margin-top: 14px; }
-.r26-portfolio-card dt { color: var(--ink2); font-size: 17px; }
-.r26-portfolio-card dd { margin: 2px 0 0; font-size: 21px; font-weight: 700; }
-.r26-portfolio-other {
-  display: grid;
-  align-content: start;
-  gap: 22px;
 }
 
 .r26-adoption {
@@ -1342,22 +1255,6 @@
 .r26-adoption-days-panel dd { display: flex; gap: 14px; align-items: baseline; margin: 10px 0 0; }
 .r26-adoption-days-panel dd strong { font: 750 55px/1 var(--caption); }
 .r26-adoption-days-panel dd span { color: var(--ink3); font-size: 16px; }
-
-.r26-in-progress {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.r26 .r26-progress-card { height: 100%; padding: 36px; }
-.r26-progress-card header { display: flex; align-items: center; gap: 14px; }
-.r26-progress-card .r26-chip { padding-inline: 0; }
-.r26-progress-card ul { display: grid; gap: 14px; margin: 34px 0 0; padding: 0; list-style: none; }
-.r26-progress-card li {
-  padding: 26px 24px;
-  border-radius: 8px;
-  background: var(--panel2);
-  font: 660 28px/1.3 var(--caption);
-}
 
 .r26-app-timeline { height: 100%; }
 .r26 .r26-timeline-panel {
@@ -1502,27 +1399,6 @@
   font-size: 17px;
 }
 .r26-usage-actions strong { font: 725 26px/1.05 var(--caption); }
-
-.r26-technology {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.r26-technology-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 756px;
-  gap: 31px;
-}
-.r26-technology-panel ul {
-  display: grid;
-  gap: 9px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 23px;
-  line-height: 1.3;
-}
 
 .r26-architecture {
   display: grid;
@@ -1725,23 +1601,6 @@
   line-height: 1.35;
 }
 .r26-plan-work li + li { margin-top: 8px; }
-.r26-challenges-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  height: 772px;
-}
-.r26-challenge {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-}
-.r26-challenge svg { color: var(--blue); }
-.r26 .r26-challenge .p { font-size: 24px; max-width: 760px; }
-
 .r26-budget-title {
   display: block;
   font-size: 54px;
@@ -1813,19 +1672,6 @@
 }
 .r26-budget-outcome strong { flex: none; font: 720 22px var(--caption); }
 
-.r26-team { height: 720px; }
-.r26-team-logo { height: 110px; }
-.r26-team ul,
-.r26-team dl {
-  display: grid;
-  gap: 22px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 27px;
-}
-.r26-team dt { font-size: 18px; color: var(--ink2); }
-.r26-team dd { margin: 5px 0 0; font-weight: 700; }
 .r26-sources td:first-child { width: 255px; font-weight: 700; }
 .r26-sources th:nth-child(n+2),
 .r26-sources td:nth-child(n+2) { text-align: left; }

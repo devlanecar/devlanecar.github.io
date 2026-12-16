@@ -43,6 +43,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'chepperd-usage', title: 'Chepperd360 · Audit activity', section: 'software' },
   { id: 'chepperd-integrations', title: 'Chepperd360 · Integrations', section: 'software' },
   { id: 'chepperd-timeline', title: 'Chepperd360 · Current Timeline', section: 'software' },
+  { id: 'audit-numbers', title: 'Application audit activity', section: 'software' },
   { id: 'lla-preview', title: 'Language Learning App', section: 'software' },
   { id: 'lla-overview', title: 'LLA · Overview & achievements', section: 'software' },
   { id: 'lla-modules', title: 'LLA · Product modules', section: 'software' },
@@ -64,6 +65,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'hw-email', title: 'Hardware · Email Print', section: 'hardware' },
   { id: 'hw-heatmap', title: 'Hardware · Device activity map', section: 'hardware' },
   { id: 'hw-watchlist', title: 'Hardware · Printer maintenance priorities', section: 'hardware' },
+  { id: 'printer-activity', title: 'Printer activity', section: 'hardware' },
   { id: 'numbers', title: '2026 by the numbers', section: 'hardware' },
   { id: 'leaderboard', title: '2026 leaderboard', section: 'hardware' },
 

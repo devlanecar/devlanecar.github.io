@@ -1,4 +1,3 @@
-import { Crown, Medal, Printer, Sparkles, Trophy, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Bar, ComposedChart, Line, Tooltip, XAxis, YAxis, Cell } from 'recharts';
 import { ChartTip, Donut, HBarList, Kpi, Legend, Reveal, Slide } from '../components/kit';
@@ -305,33 +304,52 @@ export function HwTablets() {
   );
 }
 
+export function PrinterActivity() {
+  const { P } = useReport();
+  const metrics = [
+    { value: HW.scan.successPct, label: 'Scan Jobs', detail: 'Completed in Epson Scan to Cloud', color: P.blue },
+    { value: HW.email.printedPct, label: 'Print Jobs', detail: 'Printed via Epson Email Print', color: P.gold },
+  ];
+  return (
+    <Slide section="03" sectionLabel="Hardware" title="Printer activity" composition="printer">
+      <div className="r26-printer-composition">
+        <img src="/images/report-2026-hardware-workstation.webp" className="r26-printer-artwork" alt="Printer workstation" />
+        {metrics.map(({ value, label, detail, color }, i) => (
+          <Reveal key={label} className="r26-printer-stat" delay={0.12 + i * 0.1}>
+            <Donut segments={[{ value, color }]} total={100} size={146} thickness={15} />
+            <div>
+              <div className="big">{value}%</div>
+              <h3 className="h3">{label}</h3>
+              <p className="p">{detail}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Slide>
+  );
+}
+
 /* ============================================================ LEADERBOARD */
 export function Leaderboard() {
   const peak = LN.peakDay;
   const sharp = [...LN.queries.brand].filter((q) => q.impressions >= 20).sort((a, b) => b.ctr - a.ctr)[0];
   const busiest = HW.devices[0];
   const home = FC.topPages[0];
-  const items: { icon: ReactNode; k: string; big: string; line: string }[] = [
-    { icon: <Trophy size={34} />, k: 'Best search day · La Necar', big: `${peak.c} clicks`, line: `${peak.d}, the single biggest day of the year` },
-    { icon: <Crown size={34} />, k: 'Sharpest query', big: `${sharp.ctr}% CTR`, line: `“${sharp.q}” on ${sharp.impressions} impressions` },
-    { icon: <Medal size={34} />, k: 'Most-read page · FCCS', big: fmt(home.views), line: 'views on the home page, ' + FC.homeSharePct + '% of all traffic' },
-    { icon: <Zap size={34} />, k: 'Most reliable · Scan to Cloud', big: `${HW.scan.successPct}%`, line: `${fmt(HW.scan.completed)} of ${fmt(HW.scan.jobs)} jobs completed` },
-    { icon: <Printer size={34} />, k: 'Busiest scanner', big: fmt(busiest.totalPages), line: `pages: ${busiest.location} (Jul–Oct only)` },
-    { icon: <Sparkles size={34} />, k: 'Surprise referrer', big: `${FC.aiSessions}`, line: 'sessions sent to FCCS by ChatGPT' },
+  const items = [
+    { k: 'Best search day · La Necar', big: `${peak.c} clicks`, line: `${peak.d}, the single biggest day of the year` },
+    { k: 'Sharpest query', big: `${sharp.ctr}% CTR`, line: `“${sharp.q}” on ${sharp.impressions} impressions` },
+    { k: 'Most-read page · FCCS', big: fmt(home.views), line: 'views on the home page, ' + FC.homeSharePct + '% of all traffic' },
+    { k: 'Most reliable · Scan to Cloud', big: `${HW.scan.successPct}%`, line: `${fmt(HW.scan.completed)} of ${fmt(HW.scan.jobs)} jobs completed` },
+    { k: 'Busiest scanner', big: fmt(busiest.totalPages), line: `pages: ${busiest.location} (Jul–Oct only)` },
+    { k: 'Surprise referrer', big: `${FC.aiSessions}`, line: 'sessions sent to FCCS by ChatGPT' },
   ];
   return (
-    <Slide section="03" sectionLabel="Interlude" title={<>The 2026 <em>leaderboard</em></>}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: '1fr 1fr', gap: 24, height: 768 }}>
+    <Slide section="03" sectionLabel="Interlude" title={<>The 2026 <em>leaderboard</em></>} composition="leaderboard">
+      <div className="r26-leader-composition">
         {items.map((it, i) => (
-          <Reveal key={it.k} delay={0.08 + i * 0.09}>
-            <div className="panel" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                <div className="label">{it.k}</div>
-                <div className="r26-leaderboard-icon" aria-hidden="true">{it.icon}</div>
-              </div>
-              <div className="big" style={{ fontSize: 76, marginTop: 'auto' }}>{it.big}</div>
-              <p className="p" style={{ fontSize: 21, marginTop: 12 }}>{it.line}</p>
-            </div>
+          <Reveal key={it.k} className="r26-leader-result" delay={0.08 + i * 0.09}>
+            <div><h3 className="h3">{it.k}</h3><p className="p">{it.line}</p></div>
+            <div className="big">{it.big}</div>
           </Reveal>
         ))}
       </div>

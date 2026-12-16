@@ -2,10 +2,10 @@ import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
 import { Adoption } from './adoption';
 import { ChepperdSection, GamesSection, HelpDeskSection, LlaSection, ScimikSection } from './app-sections';
-import { AppStatusBoard, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
+import { AppStatusBoard, AuditNumbers, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
-import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard } from './hardware';
+import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard, PrinterActivity } from './hardware';
 import { OomaOffice, ServiceOperations, ServiceOverview, VpnAndHosting, WorkspaceAccounts, WorkspaceAuthentication } from './services';
 import { HardwareTraining, IndustryTrends, OperatingReview, OperatingRoadmap, ProjectDelivery } from './updates';
 import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview } from './software';
@@ -13,6 +13,7 @@ import { FcAcquisition, FcContent, FcOverview, FcQuality, FcWebsite, LnAudience,
 
 const MAP: Record<string, ComponentType> = {
   cover: Cover, contents: Contents, summary: Summary, numbers: Numbers,
+  'audit-numbers': AuditNumbers, 'printer-activity': PrinterActivity,
   'div-web': DividerWeb, 'ln-website': LnWebsite, 'ln-search': LnSearch, 'ln-audience': LnAudience, 'ln-pages': LnPages, 'ln-demand': LnDemand, 'ln-opportunity': LnOpportunity,
   'fc-website': FcWebsite, 'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
   'div-software': DividerSoftware, portfolio: Portfolio, 'chepperd-usage': ChepperdActivity, 'scimik-usage': ScimikActivity,
