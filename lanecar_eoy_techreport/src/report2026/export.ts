@@ -20,7 +20,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 export async function waitForAssets(root: HTMLElement) {
   const faces = [
     '400 48px "Instrument Serif"',
-    '600 24px "Montserrat Variable"', '760 60px "Montserrat Variable"',
+    '450 24px "Manrope Variable"', '650 64px "Manrope Variable"', '760 60px "Manrope Variable"',
   ];
   await Promise.all(faces.map((f) => document.fonts.load(f).catch(() => undefined)));
   await document.fonts.ready;

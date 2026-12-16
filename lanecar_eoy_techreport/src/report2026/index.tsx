@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
-import '@fontsource-variable/montserrat';
+import '@fontsource-variable/manrope';
 import './report.css';
 import { Stage } from './components/kit';
 import { SlideOverview } from './components/slide-overview';

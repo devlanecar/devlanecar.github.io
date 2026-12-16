@@ -11,24 +11,17 @@ const implemented = LLA_STATUS.filter((workstream) => workstream.state === 'impl
 export function Cover() {
   return (
     <div className="r26-cover">
-      <div className="r26-ghost" aria-hidden="true">2026</div>
-      <div className="r26-cover-copy">
-        <Logos items={['fccs', 'lanecar']} height={68} />
-        <div className="r26-cover-heading">
-          <Reveal>
-            <div className="label">Four Corners Community Services and La Necar Logistics</div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <h1>IT Year-End<br />Report 2026</h1>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <p className="p">Software, Hardware and IT Administration</p>
-          </Reveal>
+      <div className="r26-cover-frame">
+        <img className="r26-cover-artwork" src="/images/report-2026-approved-cover.png" width={1344} height={756}
+          fetchPriority="high" alt="A handheld tablet showing User Adoption with a luminous sweep of light" />
+        <div className="r26-cover-caption-patch" aria-hidden="true"><span className="r26-ghost">2026</span></div>
+        <p className="r26-cover-caption">Software, Hardware and IT Administration</p>
+        <div className="r26-cover-transcript">
+          <p>Four Corners Community Services and La Necar Logistics</p>
+          <h1>IT Year-End Report 2026</h1>
+          <p>January to December 2026</p>
         </div>
-        <div className="label">January to December 2026</div>
       </div>
-      <img className="r26-cover-photo" src="/images/it-report-2026-cover.webp" width={1024} height={1536}
-        fetchPriority="high" alt="An IT workstation displaying the Chepperd360 care team page" />
     </div>
   );
 }
@@ -117,65 +110,69 @@ export function Summary() {
   ];
   return (
     <Slide section="00" sectionLabel="Executive dashboard" title="The year in one page">
-      <div className="r26-dashboard-kpis">
-        {metrics.map(({ label, value, detail }, i) => (
-          <Reveal key={label} delay={i * 0.08}>
-            <section className="panel r26-dashboard-kpi">
-              <h3 className="label">{label}</h3>
-              <strong>{value}</strong>
-              <p>{detail}</p>
+      <div className="r26-dashboard">
+        <div className="r26-dashboard-kpis">
+          {metrics.map(({ label, value, detail }, i) => (
+            <Reveal key={label} delay={i * 0.08}>
+              <section className="panel r26-dashboard-kpi">
+                <h3 className="label">{label}</h3>
+                <strong>{value}</strong>
+                <p>{detail}</p>
+              </section>
+            </Reveal>
+          ))}
+        </div>
+        <div className="r26-dashboard-charts">
+          <Reveal delay={0.2}>
+            <section className="panel r26-dashboard-chart">
+              <h3 className="h3">Website trends</h3>
+              <div className="r26-trend">
+                <div><strong>FCCS</strong><span>Weekly new users</span></div>
+                <Sparkline values={FC.weekly.map((week) => week.n)} color={P.blue} />
+              </div>
+              <div className="r26-trend">
+                <div><strong>La Necar</strong><span>Monthly search clicks</span></div>
+                <Sparkline values={LN.monthly.filter((month) => !month.partial).map((month) => month.clicks)} color={P.mint} />
+              </div>
+              <p className="p r26-chart-note">Independent scales. La Necar shows complete months.</p>
             </section>
           </Reveal>
-        ))}
-      </div>
-      <div className="r26-dashboard-charts">
-        <Reveal delay={0.2}>
-          <section className="panel r26-dashboard-chart">
-            <h3 className="h3">Website trends</h3>
-            <div className="r26-trend">
-              <div><strong>FCCS</strong><span>Weekly new users</span></div>
-              <Sparkline values={FC.weekly.map((week) => week.n)} color={P.blue} />
-            </div>
-            <div className="r26-trend">
-              <div><strong>La Necar</strong><span>Monthly search clicks</span></div>
-              <Sparkline values={LN.monthly.filter((month) => !month.partial).map((month) => month.clicks)} color={P.mint} />
-            </div>
-            <p className="p r26-chart-note">Independent scales. La Necar shows complete months.</p>
-          </section>
-        </Reveal>
-        <Reveal delay={0.28}>
-          <section className="panel r26-dashboard-chart r26-audit-summary">
-            <h3 className="h3">Application audit activity</h3>
-            <Donut size={252} thickness={41} gap={5}
-              segments={apps.map((app) => ({ ...app, label: `View ${app.name} audit details` }))}>
-              <strong className="big">{fmt(auditTotal)}</strong>
-              <span className="label">Logged events</span>
-            </Donut>
-            <div className="r26-chart-legend">
-              {apps.map((app) => {
-                const label = <><span><i className="dot" style={{ background: app.color }} />{app.name}</span><strong>{fmt(app.value)}</strong></>;
-                return exporting ? <div key={app.name}>{label}</div>
-                  : <a key={app.name} href={app.href} aria-label={`View ${app.name} audit breakdown`}>{label}</a>;
-              })}
-            </div>
-            <p className="p r26-chart-note">September to 8 December · export windows vary by app.</p>
-          </section>
-        </Reveal>
-        <Reveal delay={0.36}>
-          <section className="panel r26-dashboard-chart r26-print-summary">
-            <h3 className="h3">Email Print outcomes</h3>
-            <div className="r26-print-result"><strong>{print.printedPct}%</strong><span>printed</span></div>
-            <div className="r26-print-stack" aria-hidden="true">
-              {outcomes.map((item) => <span key={item.label} style={{ flex: item.value, background: item.color }} />)}
-            </div>
-            <div className="r26-chart-legend">
-              {outcomes.map((item) => (
-                <div key={item.label}><span><i className="dot" style={{ background: item.color }} />{item.label}</span><strong>{fmt(item.value)}</strong></div>
-              ))}
-            </div>
-            <p className="p r26-chart-note">{fmt(print.received)} jobs · 7 October to 7 December</p>
-          </section>
-        </Reveal>
+          <Reveal delay={0.28}>
+            <section className="panel r26-dashboard-chart r26-audit-summary">
+              <h3 className="h3">Application audit activity</h3>
+              <div className="r26-audit-content">
+                <Donut size={288} thickness={42} gap={5}
+                  segments={apps.map((app) => ({ ...app, label: `View ${app.name} audit details` }))}>
+                  <strong className="big">{fmt(auditTotal)}</strong>
+                  <span className="label">Logged events</span>
+                </Donut>
+                <div className="r26-chart-legend">
+                  {apps.map((app) => {
+                    const label = <><span><i className="dot" style={{ background: app.color }} />{app.name}</span><strong>{fmt(app.value)}</strong></>;
+                    return exporting ? <div key={app.name}>{label}</div>
+                      : <a key={app.name} href={app.href} aria-label={`View ${app.name} audit breakdown`}>{label}</a>;
+                  })}
+                </div>
+              </div>
+              <p className="p r26-chart-note">September to 8 December · export windows vary by app.</p>
+            </section>
+          </Reveal>
+          <Reveal delay={0.36}>
+            <section className="panel r26-dashboard-chart r26-print-summary">
+              <h3 className="h3">Email Print outcomes</h3>
+              <div className="r26-print-result"><strong>{print.printedPct}%</strong><span>printed</span></div>
+              <div className="r26-print-stack" aria-hidden="true">
+                {outcomes.map((item) => <span key={item.label} style={{ flex: item.value, background: item.color }} />)}
+              </div>
+              <div className="r26-chart-legend">
+                {outcomes.map((item) => (
+                  <div key={item.label}><span><i className="dot" style={{ background: item.color }} />{item.label}</span><strong>{fmt(item.value)}</strong></div>
+                ))}
+              </div>
+              <p className="p r26-chart-note">{fmt(print.received)} jobs · 7 October to 7 December</p>
+            </section>
+          </Reveal>
+        </div>
       </div>
     </Slide>
   );

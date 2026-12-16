@@ -28,12 +28,16 @@ export function Adoption() {
           <section className="panel r26-adoption-total">
             <h3 className="h3">Active accounts</h3>
             <div className="r26-adoption-donut">
-              <Donut size={344} thickness={32} gap={15} segments={apps.map((app) => ({ value: app.accounts, color: P[app.color] }))}>
+              <Donut size={344} thickness={32} segments={apps.map(({ accounts, color }) => ({ value: accounts, color: P[color] }))}>
                 <strong className="r26-adoption-count">{total}</strong>
                 <span className="p">Across both apps</span>
               </Donut>
             </div>
-            <Legend items={apps.map((app) => ({ color: P[app.color], label: app.name, value: `${Math.round(100 * app.accounts / total)}%` }))} />
+            <Legend items={apps.map(({ accounts, color, name }) => ({
+              color: P[color],
+              label: name,
+              value: `${fmt(100 * accounts / total, 1)}%`,
+            }))} />
           </section>
         </Reveal>
         {apps.map((app, i) => (
