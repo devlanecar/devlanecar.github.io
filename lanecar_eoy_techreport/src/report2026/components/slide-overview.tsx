@@ -8,13 +8,12 @@ import type { ThemeName } from '../theme';
 
 const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: number; theme: ThemeName }) {
   const Preview = VIEWER_SLIDES[index].Component;
+  if (!Preview) {
+    return <img className="r26-ov-video" src={REPORT_VIDEO_POSTER} alt="" draggable={false} />;
+  }
   return (
     <div className="r26-ov-thumbnail" aria-hidden="true" inert>
-      {Preview ? (
-        <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
-      ) : (
-        <img className="r26-ov-video" src={REPORT_VIDEO_POSTER} alt="" />
-      )}
+      <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
     </div>
   );
 });
