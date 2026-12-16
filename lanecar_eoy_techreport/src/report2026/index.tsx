@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Grid3x3, Maximize2, Moon, Sun, Video, VideoOff } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/manrope';
 import './report.css';
 import './editorial.css';
 import { Stage } from './components/kit';
+import { ReportVideo } from './components/report-video';
 import { SlideOverview } from './components/slide-overview';
 import { exportDeck } from './export';
 import type { ExportFormat, ExportProgress } from './export';
-import { SLIDES } from './slides';
+import { pageOf } from './outline';
+import { SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from './slides';
 import type { ThemeName } from './theme';
 
 const W = 1920;
@@ -18,6 +20,8 @@ const H = 1080;
 const MAX_VIEWER_WIDTH = 2400;
 const THEME_KEY = 'lanecar-r26-color-mode';
 const FULL_DECK = SLIDES.map((_, i) => i);
+const CONTENTS_PAGE = pageOf('contents');
+const VIEWER_DECK = [...FULL_DECK.slice(0, CONTENTS_PAGE), VIDEO_SLIDE_INDEX, ...FULL_DECK.slice(CONTENTS_PAGE)];
 
 function initialTheme(): ThemeName {
   try {
@@ -27,17 +31,20 @@ function initialTheme(): ThemeName {
   return 'light';
 }
 const hashIndex = () => {
+  if (window.location.hash === '#video') return VIDEO_SLIDE_INDEX;
   const n = parseInt(window.location.hash.replace('#', ''), 10);
   return Number.isFinite(n) ? Math.min(SLIDES.length, Math.max(1, n)) - 1 : 0;
 };
+const slideHash = (index: number) => index === VIDEO_SLIDE_INDEX ? '#video' : `#${index + 1}`;
 
 export default function Report2026() {
   const [index, setIndex] = useState(hashIndex);
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [overview, setOverview] = useState(false);
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
-  const [draftOrder, setDraftOrder] = useState(FULL_DECK);
+  const [draftOrder, setDraftOrder] = useState(VIEWER_DECK);
   const [presentation, setPresentation] = useState<number[] | null>(null);
+  const [includeVideo, setIncludeVideo] = useState(true);
   const [menu, setMenu] = useState(false);
   const [job, setJob] = useState<{ format: ExportFormat; theme: ThemeName; p: ExportProgress } | null>(null);
   const [exportTheme, setExportTheme] = useState<ThemeName | null>(null);
@@ -64,9 +71,26 @@ export default function Report2026() {
   }, []);
 
   /* ---- navigation */
-  const order = presentation ?? FULL_DECK;
+  const order = useMemo(() => {
+    if (!presentation) return includeVideo ? VIEWER_DECK : FULL_DECK;
+    return includeVideo ? presentation : presentation.filter((slide) => slide !== VIDEO_SLIDE_INDEX);
+  }, [includeVideo, presentation]);
+  const overviewOrder = includeVideo ? draftOrder : draftOrder.filter((slide) => slide !== VIDEO_SLIDE_INDEX);
+  const overviewChecked = includeVideo ? checked : new Set([...checked].filter((slide) => slide !== VIDEO_SLIDE_INDEX));
   const position = order.indexOf(index);
   const go = useCallback((i: number) => setIndex(order[Math.min(order.length - 1, Math.max(0, i))]), [order]);
+
+  function toggleVideo() {
+    if (includeVideo && index === VIDEO_SLIDE_INDEX) {
+      if (presentation?.length === 1) setPresentation(null);
+      setIndex(order[position + 1] ?? order[position - 1] ?? CONTENTS_PAGE);
+    }
+    if (!includeVideo && presentation && !presentation.includes(VIDEO_SLIDE_INDEX)) {
+      const afterContents = presentation.indexOf(CONTENTS_PAGE - 1) + 1;
+      setPresentation([...presentation.slice(0, afterContents), VIDEO_SLIDE_INDEX, ...presentation.slice(afterContents)]);
+    }
+    setIncludeVideo(!includeVideo);
+  }
 
   function toggleSlide(i: number) {
     setChecked((previous) => {
@@ -88,22 +112,24 @@ export default function Report2026() {
   }
 
   function startPresentation() {
-    const sequence = checked.size ? draftOrder.filter((i) => checked.has(i)) : draftOrder;
+    const sequence = overviewChecked.size ? draftOrder.filter((i) => checked.has(i)) : draftOrder;
+    const first = sequence.find((slide) => includeVideo || slide !== VIDEO_SLIDE_INDEX);
+    if (first === undefined) return;
     setPresentation(sequence);
-    setIndex(sequence[0]);
+    setIndex(first);
     setOverview(false);
     setMenu(false);
   }
 
   useEffect(() => {
-    window.history.replaceState(null, '', `#${index + 1}`);
-    document.title = `${SLIDES[index].title} · IT Year-End Report 2026`;
+    window.history.replaceState(null, '', slideHash(index));
+    document.title = `${VIEWER_SLIDES[index].title} · IT Year-End Report 2026`;
   }, [index]);
   useEffect(() => {
     const onHash = () => {
       const target = hashIndex();
       if (order.includes(target)) setIndex(target);
-      else window.history.replaceState(null, '', `#${index + 1}`);
+      else window.history.replaceState(null, '', slideHash(index));
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -120,6 +146,7 @@ export default function Report2026() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || job || document.querySelector('.r26-dialog[open]')) return;
+      if (e.target instanceof Element && e.target.closest('.r26-report-video')) return;
       if (e.key === 'Escape') {
         if (!overview && !menu) setPresentation(null);
         setOverview(false);
@@ -164,13 +191,14 @@ export default function Report2026() {
     }
   };
 
-  const Current = SLIDES[index].Component;
-  const cover = SLIDES[index].id === 'cover';
+  const Current = SLIDES[index]?.Component;
+  const cover = SLIDES[index]?.id === 'cover';
+  const isVideo = index === VIDEO_SLIDE_INDEX;
   const viewerWidth = cover ? viewport.coverWidth : viewport.width;
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
   return (
     <div className="r26-viewer" data-theme={theme}
-      onTouchStart={(e) => { touch.current = overview || job || (e.target as Element).closest('dialog') ? null : e.touches[0].clientX; }}
+      onTouchStart={(e) => { touch.current = overview || job || (e.target as Element).closest('dialog, .r26-report-video') ? null : e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touch.current === null) return;
         const dx = e.changedTouches[0].clientX - touch.current;
@@ -179,16 +207,20 @@ export default function Report2026() {
       }}>
       <div className="r26-canvas" data-cover={cover || undefined} ref={canvasRef} onClick={() => setMenu(false)}>
         <div className="r26-rotate">Rotate your device for the best view</div>
-        <div className="r26-scale" inert={overview} style={{ width: viewerWidth, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
-          <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewerWidth, height: H }}>
-            <Stage theme={theme} index={index} total={SLIDES.length} width={viewerWidth}>
-              <Current />
-            </Stage>
-          </motion.div>
-        </div>
+        {Current && (
+          <div className="r26-scale" inert={overview} style={{ width: viewerWidth, height: H, transform: `translate(-50%, -50%) scale(${viewport.scale})` }}>
+            <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} style={{ width: viewerWidth, height: H }}>
+              <Stage theme={theme} index={index} total={SLIDES.length} width={viewerWidth}>
+                <Current />
+              </Stage>
+            </motion.div>
+          </div>
+        )}
+        <ReportVideo visible={isVideo} active={isVideo && !overview && !job && !error} />
 
-        {overview && <SlideOverview index={index} theme={theme} order={draftOrder} checked={checked} presentation={presentation}
-          onMove={moveSlide} onReset={() => setDraftOrder(FULL_DECK)} onSelect={toggleSlide} onClear={() => setChecked(new Set())}
+        {overview && <SlideOverview index={index} theme={theme} order={overviewOrder} defaultOrder={includeVideo ? VIEWER_DECK : FULL_DECK}
+          checked={overviewChecked} presentation={presentation ? order : null}
+          onMove={moveSlide} onReset={() => setDraftOrder(VIEWER_DECK)} onSelect={toggleSlide} onClear={() => setChecked(new Set())}
           onOpen={(slide) => { setIndex(slide); setOverview(false); }} onPresent={startPresentation}
           onEnd={() => { setPresentation(null); setOverview(false); }} onClose={() => setOverview(false)} />}
 
@@ -234,9 +266,9 @@ export default function Report2026() {
         </div>
         <div className="r26-seg" style={{ flex: 1, justifyContent: 'center', overflow: 'hidden' }}>
           {order.map((i, step) => {
-            const s = SLIDES[i];
-            return <button key={s.id} type="button" title={s.title} aria-label={`Slide ${i + 1}: ${s.title}`} aria-current={i === index ? 'step' : undefined} onClick={() => go(step)}
-              style={{ marginRight: s.section !== SLIDES[order[step + 1]]?.section ? 8 : 0 }} />;
+            const s = VIEWER_SLIDES[i];
+            return <button key={s.id} type="button" title={s.title} aria-label={`Slide ${step + 1}: ${s.title}`} aria-current={i === index ? 'step' : undefined} onClick={() => go(step)}
+              style={{ marginRight: s.section !== VIEWER_SLIDES[order[step + 1]]?.section ? 8 : 0 }} />;
           })}
         </div>
         <div className="row r26-actions">
@@ -245,6 +277,10 @@ export default function Report2026() {
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button className="r26-btn icon" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Maximize2 size={18} /></button>
+          <button className="r26-btn icon r26-video-toggle" onClick={toggleVideo} aria-label="Include video in presentation"
+            aria-pressed={includeVideo} title={includeVideo ? 'Skip the video slide' : 'Include the video slide'}>
+            {includeVideo ? <Video size={18} /> : <VideoOff size={18} />}
+          </button>
           <button className="r26-btn primary" onClick={(e) => { e.stopPropagation(); setMenu((m) => !m); }} aria-label="Download" aria-haspopup="menu" aria-expanded={menu}>
             <Download size={18} /> <span>Download</span>
           </button>

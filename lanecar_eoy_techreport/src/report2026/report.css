@@ -387,6 +387,30 @@
   transform-origin: center center;
   overflow: hidden;
 }
+.r26-report-video {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  color: #fff;
+}
+.r26-report-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.r26-report-video .r26-video-download {
+  position: absolute;
+  right: 18px;
+  bottom: 64px;
+  border-color: #ffffff60;
+  background: #101528e8;
+  color: #fff;
+  text-decoration: none;
+}
+.r26-report-video .r26-video-download:hover {
+  background: #263252;
+}
 .r26-bar {
   height: 68px;
   flex: none;
@@ -452,6 +476,10 @@
   width: 42px;
   padding: 0;
   justify-content: center;
+}
+.r26-video-toggle[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 .r26-seg {
   display: flex;
@@ -619,6 +647,17 @@
 .r26-ov-card.drop-target { outline: 2px dashed var(--blue); outline-offset: 2px; }
 .r26-ov-card:focus-within { outline: 2px solid #f5ab1b; outline-offset: 2px; }
 .r26-ov-thumbnail { transform: scale(0.15625); transform-origin: top left; }
+.r26-ov-video {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 30px;
+  background: #101b45;
+  color: #f5f7ff;
+  font: 720 76px/1.1 var(--caption);
+}
 .r26-ov-open {
   position: absolute;
   inset: 0;

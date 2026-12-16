@@ -41,3 +41,10 @@ export const SLIDES = OUTLINE.map((o) => {
   if (!Component) throw new Error(`No slide component registered for "${o.id}"`);
   return { ...o, Component };
 });
+
+// This entry is available to the live viewer only. SLIDES keeps report links and exports stable.
+export const VIDEO_SLIDE_INDEX = SLIDES.length;
+export const VIEWER_SLIDES = [
+  ...SLIDES,
+  { id: 'video', title: '2026 IT Year-End Report video', section: 'front' },
+];

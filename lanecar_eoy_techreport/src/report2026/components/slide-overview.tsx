@@ -1,15 +1,19 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { GripVertical, Play, X } from 'lucide-react';
+import { Film, GripVertical, Play, X } from 'lucide-react';
 import { Stage } from './kit';
-import { SLIDES } from '../slides';
+import { SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from '../slides';
 import type { ThemeName } from '../theme';
 
 const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: number; theme: ThemeName }) {
-  const Preview = SLIDES[index].Component;
+  const Preview = SLIDES[index]?.Component;
   return (
     <div className="r26-ov-thumbnail" aria-hidden="true" inert>
-      <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
+      {Preview ? (
+        <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
+      ) : (
+        <div className="r26-ov-video"><Film size={140} /> Report video</div>
+      )}
     </div>
   );
 });
@@ -18,6 +22,7 @@ interface OverviewProps {
   index: number;
   theme: ThemeName;
   order: number[];
+  defaultOrder: number[];
   checked: Set<number>;
   presentation: number[] | null;
   onMove: (from: number, to: number) => void;
@@ -30,7 +35,7 @@ interface OverviewProps {
   onClose: () => void;
 }
 
-export function SlideOverview({ index, theme, order, checked, presentation, onMove, onReset, onSelect, onClear, onOpen, onPresent, onEnd, onClose }: OverviewProps) {
+export function SlideOverview({ index, theme, order, defaultOrder, checked, presentation, onMove, onReset, onSelect, onClear, onOpen, onPresent, onEnd, onClose }: OverviewProps) {
   const grid = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const frame = useRef(0);
@@ -77,7 +82,7 @@ export function SlideOverview({ index, theme, order, checked, presentation, onMo
   function moveSlide(from: number, to: number) {
     if (from === to) return;
     onMove(from, to);
-    setAnnouncement(`${SLIDES[from].title} moved to position ${order.indexOf(to) + 1}.`);
+    setAnnouncement(`${VIEWER_SLIDES[from].title} moved to position ${order.indexOf(to) + 1}.`);
   }
 
   function moveWithKeys(event: KeyboardEvent<HTMLButtonElement>, slide: number, position: number) {
@@ -104,12 +109,12 @@ export function SlideOverview({ index, theme, order, checked, presentation, onMo
   return (
     <div className="r26-overview" onClick={(event) => event.stopPropagation()}>
       <div className="r26-ov-toolbar">
-        <h2>All slides <span>· {SLIDES.length}</span></h2>
+        <h2>All slides <span>· {order.length}</span></h2>
         <div className="r26-ov-actions">
           <span id="r26-reorder-help">Drag to reorder<span className="sr-only">. Use the arrow keys when a drag handle is focused.</span></span>
           <span role="status">{checked.size} selected</span>
           <span role="status" className="sr-only">{announcement}</span>
-          {order.some((slide, position) => slide !== position) && <button type="button" className="r26-btn" onClick={onReset}>Reset order</button>}
+          {order.some((slide, position) => slide !== defaultOrder[position]) && <button type="button" className="r26-btn" onClick={onReset}>Reset order</button>}
           <button type="button" className="r26-btn" onClick={onClear} disabled={!checked.size}>Clear</button>
           {presentation && <button type="button" className="r26-btn" onClick={onEnd}>End presentation</button>}
           <button type="button" className="r26-btn primary" onClick={onPresent}><Play size={18} aria-hidden="true" />{checked.size ? 'Present selected' : 'Present all'}</button>
@@ -118,18 +123,19 @@ export function SlideOverview({ index, theme, order, checked, presentation, onMo
       </div>
       <div className="r26-ov-grid" ref={grid}>
         {order.map((slide, position) => {
-          const { id, title } = SLIDES[slide];
+          const { id, title } = VIEWER_SLIDES[slide];
+          const label = slide === VIDEO_SLIDE_INDEX ? title : `slide ${slide + 1}: ${title}`;
           const state = slide === dragging ? ' dragging' : slide === target ? ' drop-target' : '';
           return (
             <div key={id} data-overview-slide={slide} className={`r26-ov-card${slide === index ? ' on' : ''}${checked.has(slide) ? ' selected' : ''}${state}`}>
               <SlideThumbnail index={slide} theme={theme} />
-              <button type="button" className="r26-ov-open" aria-label={`Open slide ${slide + 1}: ${title}`}
+              <button type="button" className="r26-ov-open" aria-label={`Open ${label}`}
                 disabled={presentation !== null && !presentation.includes(slide)} onClick={() => onOpen(slide)} />
-              <span className="r26-ov-page" aria-hidden="true">{String(slide + 1).padStart(2, '0')}</span>
+              <span className="r26-ov-page" aria-hidden="true">{slide === VIDEO_SLIDE_INDEX ? 'Video' : String(slide + 1).padStart(2, '0')}</span>
               <label className="r26-ov-check">
-                <input type="checkbox" checked={checked.has(slide)} aria-label={`Select slide ${slide + 1}: ${title}`} onChange={() => onSelect(slide)} />
+                <input type="checkbox" checked={checked.has(slide)} aria-label={`Select ${label}`} onChange={() => onSelect(slide)} />
               </label>
-              <button type="button" className="r26-ov-grip" aria-label={`Move slide ${slide + 1}: ${title}`} aria-describedby="r26-reorder-help"
+              <button type="button" className="r26-ov-grip" aria-label={`Move ${label}`} aria-describedby="r26-reorder-help"
                 onKeyDown={(event) => moveWithKeys(event, slide, position)}
                 onPointerDown={(event) => beginDrag(event, slide)}
                 onPointerMove={(event) => { if (pointer.current && event.isPrimary) pointer.current = { x: event.clientX, y: event.clientY }; }}
