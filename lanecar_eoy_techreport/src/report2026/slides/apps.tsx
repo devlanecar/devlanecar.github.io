@@ -19,13 +19,13 @@ const portfolio: { name: string; brand: BrandKey; area: string; status: string; 
   },
 ];
 
-const portfolioImages = ['scimik', 'chepperd', 'lingualearn', 'help-desk', 'fccs-games'];
+const portfolioImages = ['chepperd', 'scimik', 'lingualearn', 'fccs-games', 'help-desk'];
 
 export function Portfolio() {
   return (
     <Slide section="02" sectionLabel="Web Apps" title="Web app portfolio" composition="portfolio">
       <div className="r26-portfolio-gallery" aria-hidden="true">
-        {portfolioImages.map((app) => <img key={app} src={`/images/report-2026-${app}-app.webp`} alt="" />)}
+        {portfolioImages.map((app) => <img key={app} src={`/images/report-2026-${app}-thumb.webp`} alt="" decoding="async" />)}
       </div>
       <div className="r26-portfolio-detail">
         {portfolio.map((app, i) => (
@@ -78,6 +78,7 @@ export function InProgress() {
           </Reveal>
         ))}
       </div>
+      <img className="r26-progress-bot" src="/images/report-2026-progress-bot.webp" alt="" />
     </Slide>
   );
 }
@@ -170,7 +171,7 @@ function AppActivity({ brand, name, notes }: { brand: 'chepperd' | 'scimik'; nam
 export const ChepperdActivity = () => <AppActivity brand="chepperd" name="Chepperd360" notes="Intake version events can repeat for one record. The app interface also shows background jobs, AI settings, and Asset Library." />;
 export const ScimikActivity = () => <AppActivity brand="scimik" name="Scimik" notes="ISP and SDR imports may log many records per batch. The app interface shows Resource Hub, HR, and communications controls." />;
 
-export function AuditNumbers() {
+export function AppUsage() {
   const { P } = useReport();
   const apps = [
     { brand: 'scimik', name: 'Scimik', value: scimik.events, color: P.blue },
@@ -178,7 +179,7 @@ export function AuditNumbers() {
   ] as const;
   const total = scimik.events + chepperd.events;
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Application audit activity" composition="audit">
+    <Slide section="02" sectionLabel="Web Apps" title="App Usage" composition="audit">
       <div className="r26-audit-composition">
         <Reveal className="r26-audit-main">
           <Donut segments={apps.map(({ value, color }) => ({ value, color }))} total={total} size={474} thickness={49} gap={5}>
@@ -355,9 +356,24 @@ export function Technology() {
           </Reveal>
         ))}
         <section className="r26-tech-shared">
+          <img src="/images/report-2026-software-studio.webp" alt="" />
           <h3 className="h3">Scimik and Chepperd360</h3>
           <ul>{sharedTechnologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
         </section>
+      </div>
+    </Slide>
+  );
+}
+
+export function MoreApps() {
+  return (
+    <Slide section="02" sectionLabel="Web Apps" title="We worked on more apps" composition="more-apps">
+      <div className="r26-more-apps">
+        <img src="/images/report-2026-apps-engineer.webp" alt="Software engineer testing applications" />
+        <ul>
+          <li>IT Help Desk</li>
+          <li>FCCS Interactive Games Hub</li>
+        </ul>
       </div>
     </Slide>
   );

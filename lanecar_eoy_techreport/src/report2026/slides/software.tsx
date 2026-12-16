@@ -1,45 +1,38 @@
-import { Check } from 'lucide-react';
-import { Donut, Legend, Reveal, Slide } from '../components/kit';
+import { Reveal, Slide } from '../components/kit';
 import {
   LLA_ACHIEVEMENTS, LLA_ADMIN_MODULES, LLA_AWS, LLA_LAYERS, LLA_LEARNER_MODULES, LLA_META,
   LLA_QA, LLA_SECURITY, LLA_STATUS, LLA_TOOLING, LLA_WORKFLOWS,
 } from '../lla';
 import type { LlaState } from '../lla';
-import { useReport } from '../theme';
 
 const count = (s: LlaState[]) => LLA_STATUS.filter((x) => s.includes(x.state)).length;
 
 export function LlaOverview() {
-  const { P } = useReport();
-  const segs = [
-    { v: count(['implemented']), c: P.mint, l: 'Implemented' },
-    { v: count(['prepared', 'submitted']), c: P.gold, l: 'Prepared / submitted' },
-    { v: count(['confirm', 'evaluate']), c: P.violet, l: 'Needs confirmation' },
-    { v: count(['pending']), c: P.blue, l: 'Pending' },
+  const status = [
+    { value: count(['implemented']), label: 'Implemented' },
+    { value: count(['prepared', 'submitted']), label: 'Prepared / submitted' },
+    { value: count(['confirm', 'evaluate']), label: 'Needs confirmation' },
+    { value: count(['pending']), label: 'Pending' },
   ];
   return (
     <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Launch readiness"
       lede={LLA_META.stage} composition="readiness">
       <div className="r26-readiness-composition">
-        <Reveal className="r26-readiness-delivery">
+        <section className="r26-readiness-delivery">
           <h3 className="h3">What was delivered in 2026</h3>
-          <ol>
-            {LLA_ACHIEVEMENTS.map((achievement) => <li key={achievement}>{achievement}</li>)}
-          </ol>
-        </Reveal>
-        <Reveal className="r26-readiness-visual" delay={0.14}>
-          <img src="/images/report-2026-lingualearn-app.webp" alt="LinguaLearn learner dashboard" />
+          <ol>{LLA_ACHIEVEMENTS.map((achievement) => <li key={achievement}>{achievement}</li>)}</ol>
+        </section>
+        <div className="r26-readiness-visual">
+          <figure className="r26-language-sign">
+            <div className="r26-language-post" aria-hidden="true" />
+            <p lang="es"><span>Español</span>Cada paso cuenta.</p>
+            <p lang="en"><span>English</span>Every step counts.</p>
+          </figure>
           <section className="r26-readiness-status">
             <h3 className="label">Year-end status · {LLA_STATUS.length} workstreams</h3>
-            <div>
-              <Donut size={220} thickness={32} gap={3} segments={segs.map((s) => ({ value: s.v, color: s.c }))}>
-                <div className="big">{segs[0].v}<span>/{LLA_STATUS.length}</span></div>
-                <div className="label">implemented</div>
-              </Donut>
-              <Legend items={segs.map((s) => ({ color: s.c, label: s.l, value: s.v }))} />
-            </div>
+            <dl>{status.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </section>
-        </Reveal>
+        </div>
       </div>
     </Slide>
   );
@@ -126,46 +119,31 @@ export function LlaArchitecture() {
 /* ============================================================ LLA ACCESS */
 export function LlaAccess() {
   return (
-    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Account security & quality">
-      <div className="row" style={{ gap: 24 }}>
-        <Reveal style={{ width: 930 }}>
-          <div className="panel" style={{ height: 768, padding: '24px 30px' }}>
-            <table className="tbl" style={{ fontSize: 19 }}>
-              <thead><tr><th>Workflow</th><th>Administrator</th><th>Learner</th></tr></thead>
-              <tbody>
-                {LLA_WORKFLOWS.map(([n, a, l]) => (
-                  <tr key={n}>
-                    <th scope="row">{n}</th>
-                    <td>{a}</td>
-                    <td>{l}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Reveal>
-        <div className="col" style={{ flex: 1, gap: 24 }}>
-          <Reveal delay={0.2}>
-            <div className="panel" style={{ height: 324 }}>
-              <div className="label">Security controls in place</div>
-              <div className="col" style={{ gap: 10, marginTop: 14 }}>
-                {LLA_SECURITY.map((s) => (
-                  <div key={s} className="row" style={{ gap: 12, alignItems: 'center', fontSize: 20 }}><Check size={22} color="var(--mint)" strokeWidth={3} />{s}</div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 420 }}>
-              <div className="row" style={{ gap: 22, alignItems: 'center' }}>
-                <div className="big" style={{ fontSize: 104 }}>{LLA_QA.tests}</div>
-                <div className="p" style={{ fontSize: 20 }}>backend tests passing in a previous audit</div>
-              </div>
-              <p className="p" style={{ fontSize: 18, marginTop: 8 }}>{LLA_QA.note}</p>
-              <div className="label gold" style={{ marginTop: 18 }}>Still required</div>
-              <div className="col" style={{ gap: 6, marginTop: 8, fontSize: 19 }}>{LLA_QA.outstanding.map((o) => <div key={o}>› {o}</div>)}</div>
-            </div>
-          </Reveal>
+    <Slide section="02" sectionLabel="Web Apps · Language Learning App" title="Account security & quality" composition="account-quality">
+      <div className="r26-quality-composition">
+        <section className="r26-quality-portrait">
+          <img src="/images/report-2026-account-security.webp" alt="Hardware security key and lock" />
+          <p className="p">{LLA_QA.note}</p>
+          <h3 className="h3">Still required</h3>
+          <ul>{LLA_QA.outstanding.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section className="r26-quality-controls">
+          <h3 className="h3">Security controls in place</h3>
+          <ul>{LLA_SECURITY.map((control) => <li key={control}>{control}</li>)}</ul>
+        </section>
+        <section className="r26-quality-tested">
+          <strong className="big">{LLA_QA.tests}</strong>
+          <h3 className="h3">backend tests passing in a previous audit</h3>
+        </section>
+        <div className="panel r26-quality-table">
+          <table className="tbl">
+            <thead><tr><th>Workflow</th><th>Administrator</th><th>Learner</th></tr></thead>
+            <tbody>
+              {LLA_WORKFLOWS.map(([name, admin, learner]) => (
+                <tr key={name}><th scope="row">{name}</th><td>{admin}</td><td>{learner}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </Slide>

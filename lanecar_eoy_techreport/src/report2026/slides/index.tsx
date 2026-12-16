@@ -2,19 +2,20 @@ import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
 import { Adoption } from './adoption';
 import { ChepperdSection, GamesSection, HelpDeskSection, LlaSection, ScimikSection } from './app-sections';
-import { AppStatusBoard, AuditNumbers, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
+import { AppStatusBoard, AppUsage, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, MoreApps, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
 import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard, PrinterActivity } from './hardware';
 import { OomaOffice, ServiceOperations, ServiceOverview, VpnAndHosting, WorkspaceAccounts, WorkspaceAuthentication } from './services';
 import { HardwareTraining, IndustryTrends, OperatingReview, OperatingRoadmap, ProjectDelivery } from './updates';
 import { LlaAccess, LlaArchitecture, LlaModules, LlaOverview } from './software';
-import { FcAcquisition, FcContent, FcOverview, FcQuality, FcWebsite, LnAudience, LnDemand, LnOpportunity, LnPages, LnSearch, LnWebsite } from './web';
+import { FcAcquisition, FcContent, FcOverview, FcQuality, FcWebsite, LnAudience, LnDemand, LnOpportunity, LnOpportunityBreakdown, LnPages, LnSearch, LnWebsite } from './web';
 
 const MAP: Record<string, ComponentType> = {
   cover: Cover, contents: Contents, summary: Summary, numbers: Numbers,
-  'audit-numbers': AuditNumbers, 'printer-activity': PrinterActivity,
+  'audit-numbers': AppUsage, 'printer-activity': PrinterActivity, 'more-apps': MoreApps,
   'div-web': DividerWeb, 'ln-website': LnWebsite, 'ln-search': LnSearch, 'ln-audience': LnAudience, 'ln-pages': LnPages, 'ln-demand': LnDemand, 'ln-opportunity': LnOpportunity,
+  'ln-opportunity-chart': LnOpportunityBreakdown,
   'fc-website': FcWebsite, 'fc-overview': FcOverview, 'fc-acquisition': FcAcquisition, 'fc-content': FcContent, 'fc-quality': FcQuality,
   'div-software': DividerSoftware, portfolio: Portfolio, 'chepperd-usage': ChepperdActivity, 'scimik-usage': ScimikActivity,
   'chepperd-features': ChepperdFeatures, 'scimik-features': ScimikFeatures, 'scimik-integrations': ScimikIntegrations, 'chepperd-integrations': ChepperdIntegrations,

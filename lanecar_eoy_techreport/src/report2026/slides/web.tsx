@@ -266,70 +266,59 @@ function Bubble(props: any) {
 }
 
 export function LnOpportunity() {
-  const { P, exporting } = useReport();
-  const home = LN.pages.find((p) => p.path === '/')!;
-  const pts = LN.pages.filter((p) => p.impressions >= 150 && p.position <= 16 && p.path !== '/').map((p) => ({ ...p }));
-  const yMax = Math.max(6, Math.ceil(Math.max(...pts.map((p) => p.ctr))));
-  const under = LN.underperformers;
-  const sc = LN.pages.filter((p) => p.path === '/springlogistics' || p.path === '/summer-logistics');
-  const ghost = sc.reduce((s, p) => s + p.impressions, 0);
-  const ghostClicks = sc.reduce((s, p) => s + p.clicks, 0);
-  const top = LN.queries.topNonBrandByImpressions;
-  const pharma = top.find((t) => /affordable secure pharmaceutical/.test(t.q));
-  return (
-    <Slide section="01" sectionLabel="Websites · La Necar" title={<>Where the <em>upside</em> is</>} logos={['lanecar']}
-      lede="High-ranking pages with low click-through rates.">
-      <div className="row" style={{ gap: 24 }}>
-        <Reveal style={{ width: 1060 }}>
-          <div className="panel" style={{ height: 768, padding: '24px 28px' }}>
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <div className="label">Position vs CTR · bubble = impressions</div>
-              <div className="row" style={{ gap: 20, fontSize: 17 }}>
-                <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.rose }} />Under-performing</span>
-                <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.blue }} />Other pages</span>
-              </div>
-            </div>
-            <ScatterChart width={1000} height={648} margin={{ top: 20, right: 150, left: 0, bottom: 20 }}>
+  const topPages = LN.underperformers;
+  const seasonal = LN.pages.filter(({ path }) => path === '/springlogistics' || path === '/summer-logistics');
+  const impressions = seasonal.reduce((total, page) => total + page.impressions, 0);
+  const clicks = seasonal.reduce((total, page) => total + page.clicks, 0);
+  const pharma = LN.queries.topNonBrandByImpressions.find(({ q }) => /affordable secure pharmaceutical/.test(q));
 
-              <XAxis type="number" dataKey="position" name="Position" domain={[0, 16]} ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} tick={axisText(P)} axisLine={false} tickLine={false} label={{ value: 'Average position (lower is better)', position: 'insideBottom', offset: -8, fill: P.ink3, fontSize: 15 }} />
-              <YAxis type="number" dataKey="ctr" name="CTR %" domain={[0, yMax]} tick={axisText(P)} axisLine={false} tickLine={false} unit="%" />
-              <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.14} />
-              <Tooltip content={<ChartTip />} cursor={false} />
-              <Scatter data={pts} shape={<Bubble />} isAnimationActive={!exporting} />
-            </ScatterChart>
-            <div className="p" style={{ fontSize: 16 }}>
-              Home ({home.ctr.toFixed(1)}% CTR, position {home.position.toFixed(1)}, {fmt(home.impressions)} impressions) is off-scale and omitted. Pages beyond position 16 are not shown.
+  return (
+    <Slide section="01" sectionLabel="Websites · La Necar" title="Where the upside is" logos={['lanecar']}
+      lede="High-ranking pages with low click-through rates." composition="upside">
+      <div className="r26-upside-composition">
+        <div className="r26-upside-metric"><strong className="big">+{LN.upliftClicks}</strong><h3 className="h3">Potential clicks</h3></div>
+        <img src="/images/report-2026-search-opportunity.webp" alt="" />
+        <div className="r26-upside-metric"><strong className="big">+{LN.upliftPct}%</strong><h3 className="h3">Potential uplift</h3></div>
+        <p className="p r26-upside-scenario">If {topPages.length} top-5 pages reached a 5% CTR: {topPages.map(({ label }) => label).join(', ')}. Illustrative, not a forecast.</p>
+        <section className="r26-upside-note">
+          <h3 className="h3">Ranked, never clicked</h3>
+          {pharma && <p className="p">“{pharma.q}”: {pharma.impressions} impressions at position {pharma.position}, <strong>0 clicks</strong>.</p>}
+        </section>
+        <section className="r26-upside-note">
+          <h3 className="h3">Seasonal pages</h3>
+          <p className="p">Spring and Summer Logistics pages: <strong>{impressions}</strong> impressions, <strong>{clicks}</strong> clicks. Refresh or retire.</p>
+        </section>
+      </div>
+    </Slide>
+  );
+}
+
+export function LnOpportunityBreakdown() {
+  const { P, exporting } = useReport();
+  const home = LN.pages.find(({ path }) => path === '/')!;
+  const points = LN.pages.filter(({ impressions, position, path }) => impressions >= 150 && position <= 16 && path !== '/');
+  const yMax = Math.max(6, Math.ceil(Math.max(...points.map(({ ctr }) => ctr))));
+  return (
+    <Slide section="01" sectionLabel="Websites · La Necar" title="Search position and click-through rate" logos={['lanecar']}>
+      <Reveal>
+        <div className="panel r26-opportunity-chart">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <div className="label">Position vs CTR · bubble = impressions</div>
+            <div className="row" style={{ gap: 20, fontSize: 17 }}>
+              <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.rose }} />Under-performing</span>
+              <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.blue }} />Other pages</span>
             </div>
           </div>
-        </Reveal>
-        <div className="col" style={{ flex: 1, gap: 20 }}>
-          <Reveal delay={0.2}>
-            <div className="panel" style={{ height: 344 }}>
-              <div className="label gold">Snippet scenario</div>
-              <div className="big" style={{ fontSize: 96, marginTop: 8 }}>+{LN.upliftClicks}</div>
-              <p className="p" style={{ fontSize: 20, marginTop: 8 }}>
-                clicks (+{LN.upliftPct}%) if {under.length} top-5 pages reached a 5% CTR: {under.map((u) => u.label).join(', ')}. Illustrative, not a forecast.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="panel" style={{ height: 192 }}>
-              <div className="label">Ranked, never clicked</div>
-              <p className="p" style={{ marginTop: 10, fontSize: 20 }}>
-                {pharma ? <>“{pharma.q}”: {pharma.impressions} impressions at position {pharma.position}, <b>0 clicks</b>.</> : null}
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <div className="panel" style={{ height: 192 }}>
-              <div className="label">Seasonal pages</div>
-              <p className="p" style={{ marginTop: 10, fontSize: 20 }}>
-                Spring and Summer Logistics pages: <b>{ghost}</b> impressions, <b>{ghostClicks}</b> clicks. Refresh or retire.
-              </p>
-            </div>
-          </Reveal>
+          <ScatterChart width={1650} height={610} margin={{ top: 20, right: 155, left: 15, bottom: 20 }}>
+            <XAxis type="number" dataKey="position" name="Position" domain={[0, 16]} ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} tick={axisText(P)} axisLine={false} tickLine={false} label={{ value: 'Average position (lower is better)', position: 'insideBottom', offset: -8, fill: P.ink3, fontSize: 15 }} />
+            <YAxis type="number" dataKey="ctr" name="CTR %" domain={[0, yMax]} tick={axisText(P)} axisLine={false} tickLine={false} unit="%" />
+            <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.14} />
+            <Tooltip content={<ChartTip />} cursor={false} />
+            <Scatter data={points} shape={<Bubble />} isAnimationActive={!exporting} />
+          </ScatterChart>
+          <p className="p">Home ({home.ctr.toFixed(1)}% CTR, position {home.position.toFixed(1)}, {fmt(home.impressions)} impressions) is off-scale and omitted. Pages beyond position 16 are not shown.</p>
         </div>
-      </div>
+      </Reveal>
     </Slide>
   );
 }
@@ -394,49 +383,41 @@ export function FcOverview() {
 /* ==================================================== FCCS · ACQUISITION */
 export function FcAcquisition() {
   const { P } = useReport();
-  const chCol: Record<string, string> = { Direct: P.blue, 'Organic search': P.gold, Email: P.mint, Social: P.cyan, 'AI assistants': P.violet, 'Referral & other': P.ink3 };
-  const email = FC.channels.find((c) => c.name === 'Email');
-  const direct = FC.channels.find((c) => c.name === 'Direct');
+  const colors: Record<string, string> = { Direct: P.blue, 'Organic search': P.gold, Email: P.mint, Social: P.cyan, 'AI assistants': P.violet, 'Referral & other': P.ink3 };
+  const email = FC.channels.find(({ name }) => name === 'Email');
+  const direct = FC.channels.find(({ name }) => name === 'Direct');
   return (
-    <Slide section="01" sectionLabel="Websites · FCCS" title={<>How people <em>arrive</em></>} logos={['fccs']}
-      lede={`${fmt(FC.totals.sessions)} sessions by source and medium.`}>
-      <div className="r26-acquisition-grid">
-        <Reveal>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="label">Sessions by channel</div>
-            <div style={{ display: 'flex', justifyContent: 'center', margin: '24px 0' }}>
-              <Donut size={290} thickness={42} gap={3} segments={FC.channels.map((c) => ({ value: c.sessions, color: chCol[c.name] }))}>
-                <div className="big" style={{ fontSize: 72 }}>{fmt(FC.totals.sessions)}</div>
-                <div className="label">sessions</div>
-              </Donut>
-            </div>
-            <Legend items={FC.channels.map((c) => ({ color: chCol[c.name], label: c.name, value: `${fmt(c.sessions)} · ${c.share}%` }))} />
+    <Slide section="01" sectionLabel="Websites · FCCS" title="How people arrive" logos={['fccs']}
+      lede="Sessions by source and medium." composition="arrivals">
+      <div className="r26-arrivals">
+        <div className="r26-arrivals-mosaic">
+          <div className="r26-arrivals-photo"><img src="/images/report-2026-web-trend-color.webp" alt="" /></div>
+          <div className="r26-arrivals-donut">
+            <h3 className="label">Sessions by channel</h3>
+            <Donut size={240} thickness={32} gap={3} segments={FC.channels.map(({ name, sessions }) => ({ value: sessions, color: colors[name] }))}>
+              <strong className="big">{fmt(FC.totals.sessions)}</strong>
+              <span className="label">sessions</span>
+            </Donut>
           </div>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="panel" style={{ height: 768 }}>
-            <div className="label" style={{ marginBottom: 26 }}>Top sources · sessions</div>
-            <HBarList labelW={265} valueW={76} gap={26} barH={14} fontSize={19} color={P.gold}
-              items={FC.sessionsBySource.map((s) => ({ label: s.name, value: s.sessions }))} />
+          <div className="r26-arrivals-ai">
+            <strong className="big">{FC.aiSessions}</strong>
+            <h3 className="h3">ChatGPT referrals</h3>
           </div>
-        </Reveal>
-        <div className="r26-acquisition-notes">
-          <Reveal delay={0.3}>
-            <div className="panel" style={{ height: '100%' }}>
-              <div className="label gold">ChatGPT referrals</div>
-              <div className="big" style={{ fontSize: 110, marginTop: 8 }}>{FC.aiSessions}</div>
-              <p className="p" style={{ fontSize: 20, marginTop: 8 }}>sessions attributed to ChatGPT.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <div className="panel" style={{ height: '100%' }}>
-              <div className="label">Tracking gap</div>
-              <p className="p" style={{ marginTop: 14, fontSize: 20 }}>
-                <b>{direct?.share}%</b> of sessions are “direct”, which often means untagged links, QR codes or automated visits. Email (newsletter + Gmail) brought <b>{email ? fmt(email.sessions) : ''}</b> sessions.
-              </p>
-              <p className="p" style={{ marginTop: 14, fontSize: 20 }}>Tagging every newsletter and QR link would show what really works.</p>
-            </div>
-          </Reveal>
+        </div>
+        <div className="r26-arrivals-detail">
+          <section>
+            <h3 className="h3">Top sources · sessions</h3>
+            <HBarList labelW={242} valueW={70} gap={12} barH={11} fontSize={19} color={P.blue}
+              items={FC.sessionsBySource.map(({ name, sessions }) => ({ label: name, value: sessions }))} />
+          </section>
+          <section className="r26-arrivals-channels" aria-label="Channel totals">
+            <Legend items={FC.channels.map(({ name, sessions, share }) => ({ color: colors[name], label: name, value: `${fmt(sessions)} · ${share}%` }))} />
+          </section>
+          <section>
+            <h3 className="h3">Tracking gap</h3>
+            <p className="p"><strong>{direct?.share}%</strong> of sessions are “direct”, which often means untagged links, QR codes or automated visits. Email (newsletter + Gmail) brought <strong>{email ? fmt(email.sessions) : ''}</strong> sessions.</p>
+            <p className="p">Tagging every newsletter and QR link would show what really works.</p>
+          </section>
         </div>
       </div>
     </Slide>

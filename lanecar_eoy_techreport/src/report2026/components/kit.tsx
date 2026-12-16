@@ -20,7 +20,7 @@ export function Logos({ items, height = 52 }: { items: BrandKey[]; height?: numb
   return (
     <div className="r26-logos">
       {items.map((k) => (
-        <div className="r26-chip" key={k} style={{ height }}>
+        <div className="r26-chip" data-brand={k} key={k} style={{ height }}>
           <img src={BRAND[k].src} alt={BRAND[k].alt} />
         </div>
       ))}
@@ -119,10 +119,11 @@ export const useSlideMeta = () => useContext(SlideMetaCtx);
 
 export function ScreenshotSlide({ src, alt }: { src: string; alt: string }) {
   const { index, total } = useSlideMeta();
+  const { exporting } = useReport();
   return (
     <div className="r26-slide r26-website-preview">
       <Reveal className="r26-website-frame" y={0}>
-        <img src={src} alt={alt} />
+        <img src={src} alt={alt} decoding="async" fetchPriority={exporting ? 'auto' : 'high'} />
       </Reveal>
       <Foot index={index} total={total} />
     </div>

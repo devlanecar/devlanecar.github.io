@@ -14,8 +14,9 @@ export function Cover() {
       <div className="r26-cover-frame">
         <img className="r26-cover-artwork" src="/images/report-2026-approved-cover.png" width={1344} height={756}
           fetchPriority="high" alt="" />
+        <img className="r26-cover-hand" src="/images/report-2026-cover-hand.webp" width={1344} height={756} alt="" />
         <div className="r26-cover-screen">
-          <img src="/images/report-2026-cover-chepperd.webp" alt="Chepperd360’s care team webpage displayed on a handheld tablet" width={600} height={320} />
+          <img src="/images/report-2026-cover-chepperd.webp" alt="Chepperd360’s care team webpage displayed on a handheld tablet" width={600} height={320} fetchPriority="high" />
         </div>
         <div className="r26-cover-caption-patch" aria-hidden="true"><span className="r26-ghost">2026</span></div>
         <p className="r26-cover-caption">Software, Hardware and IT Administration</p>
@@ -34,7 +35,7 @@ type SectionPhoto = Exclude<SectionId, 'front' | 'appendix'>;
 const SECTION_ARTWORK: Record<SectionPhoto, string> = {
   web: '/images/report-2026-web-trend-color.webp',
   software: '/images/report-2026-software-studio.webp',
-  hardware: '/images/report-2026-hardware-workstation.webp',
+  hardware: '/images/report-2026-hardware-network.webp',
   services: '/images/report-2026-services.webp',
   outlook: '/images/report-2026-outlook-cutout.webp',
 };

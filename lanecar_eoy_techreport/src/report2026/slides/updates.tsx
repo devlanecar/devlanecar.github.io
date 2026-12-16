@@ -6,33 +6,27 @@ import { useReport } from '../theme';
 
 export function ProjectDelivery() {
   return (
-    <Slide section="02" sectionLabel="Web Apps" title="Extra Project Delivery">
-      <div className="r26-project-layout">
-        <div className="r26-ops-split r26-project-grid">
-          <Reveal>
-            <section className="panel r26-lead-magnet">
-              <div>
-                <h3 className="h3">La Necar lead magnet</h3>
-                <p className="p">A transport resource for families and caregivers, with a downloadable plan and video.</p>
-                <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">View the resource <ArrowUpRight size={21} aria-hidden="true" /></a>
-              </div>
-              <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
-            </section>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <section className="panel r26-project-forms">
-              <h3 className="h3">IT Forms</h3>
-              <p className="p">IT restored the WordPress site after a compromise, preserved form references, and improved navigation and search.</p>
-              <dl className="r26-project-metrics">
-                <div><dt>Pages published</dt><dd>152</dd></div>
-                <div><dt>Original pages preserved</dt><dd>150</dd></div>
-              </dl>
-            </section>
-          </Reveal>
+    <Slide section="02" sectionLabel="Web Apps" title="Extra Project Delivery" composition="delivery">
+      <div className="r26-delivery-composition">
+        <div className="r26-delivery-copy">
+          <section>
+            <h3 className="h3">La Necar lead magnet</h3>
+            <p className="p">A transport resource for families and caregivers, with a downloadable plan and video.</p>
+            <a href="https://connect.lanecarlogisticsllc.com/" target="_blank" rel="noreferrer">View the resource <ArrowUpRight size={20} aria-hidden="true" /></a>
+          </section>
+          <section>
+            <h3 className="h3">IT Forms</h3>
+            <p className="p">IT restored the WordPress site after a compromise, preserved form references, and improved navigation and search.</p>
+          </section>
+          <p className="p"><strong>FCCS and La Necar websites</strong> received ongoing development, maintenance and operational support.</p>
         </div>
-        <Reveal delay={0.22}>
-          <p className="r26-project-support"><strong>FCCS and La Necar websites</strong> received ongoing development, maintenance and operational support.</p>
-        </Reveal>
+        <div className="r26-delivery-visual">
+          <img src="/images/report-2026-lanecar-lead-magnet.webp" alt="La Necar Behavior in IDD Transit landing page with a downloadable plan and video" />
+          <dl>
+            <div><dt>Pages published</dt><dd>152</dd></div>
+            <div><dt>Original pages preserved</dt><dd>150</dd></div>
+          </dl>
+        </div>
       </div>
     </Slide>
   );
