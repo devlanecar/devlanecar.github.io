@@ -1579,18 +1579,31 @@
 .r26-integration-screen { justify-content: center; }
 .r26-integration-screen img { width: 100%; max-height: calc(100% - 45px); object-fit: contain; display: block; }
 .r26-integration-screen figcaption { color: var(--ink2); font-size: 18px; text-align: center; }
-.r26-status-board { height: calc(100% - 14px); }
-.r26-status-board .panel { height: 100%; }
-.r26-status-board table { width: 100%; height: 100%; border-collapse: separate; border-spacing: 0 8px; table-layout: fixed; text-align: left; }
-.r26-status-board thead th { font: 720 17px/1.2 var(--caption); color: var(--ink2); }
-.r26-status-board thead th:nth-child(1) { width: 23%; }
-.r26-status-board thead th:nth-child(2) { width: 15%; }
-.r26-status-board thead th:nth-child(3) { width: 37%; }
-.r26-status-board th, .r26-status-board td { padding: 14px 20px; }
-.r26-status-board tbody th, .r26-status-board td { background: var(--panel2); }
-.r26-status-board tbody th { font: 720 22px/1.2 var(--caption); }
-.r26-status-board td { color: var(--ink2); font-size: 20px; line-height: 1.35; }
-.r26-status-board .tag { font-size: 15px; }
+.r26-status-board { padding-top: 13px; }
+.r26-status-table {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.r26-status-table table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.r26-status-table thead { background: #101b45; color: #f5f7ff; }
+.r26-status-table thead th {
+  padding: 23px 27px;
+  font: 720 17px/1.2 var(--caption);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.r26-status-table thead th:nth-child(1) { width: 24%; }
+.r26-status-table thead th:nth-child(2) { width: 16%; }
+.r26-status-table thead th:nth-child(3) { width: 32%; }
+.r26-status-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--blue) 3%, var(--panel)); }
+.r26-status-table tbody tr + tr { border-top: 1px solid var(--line); }
+.r26-status-table tbody th, .r26-status-table td { height: 108px; padding: 19px 27px; vertical-align: middle; }
+.r26-status-table tbody th { font: 710 25px/1.12 var(--caption); letter-spacing: -.024em; }
+.r26-status-table td { font: 510 21px/1.25 var(--caption); color: var(--ink2); }
+.r26-status-table .r26-status-action { font-weight: 680; color: var(--ink); }
+.r26-status-table .tag { white-space: nowrap; font-size: 17px; }
 
 .r26-plan {
   display: grid;

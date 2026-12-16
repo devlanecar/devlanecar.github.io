@@ -76,7 +76,7 @@ export function InProgress() {
           <Reveal key={brand} delay={0.1 * i}>
             <section className="r26-progress-feature">
               <header>
-                <Logos items={[brand]} height={68} />
+                <Logos items={[brand]} height={54} />
                 <h3 className="h3">{name}</h3>
               </header>
               <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -95,24 +95,34 @@ export function InProgress() {
 }
 
 const yearEndStatuses = [
-  { name: 'Scimik', status: 'In use', tone: 'mint', evidence: `${fmt(scimik.events)} audit events across ${scimik.activeDays} days. Resource Hub and intake imports logged.`, next: 'Review adoption in Q1.' },
-  { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days. Webhook activity recorded.`, next: 'Review adoption in Q1.' },
-  { name: 'Language Learning App', status: 'Launch pending', tone: 'gold', evidence: `${implemented} of ${LLA_STATUS.length} workstreams implemented, including learner and admin tools in English and Spanish.`, next: 'Complete acceptance testing and target a Q1 release.' },
-  { name: 'FCCS Interactive Games Hub', status: 'Rollout planned', tone: 'gold', evidence: 'Developed accessible member games and tested functionality.', next: 'Introduce the hub to members in Q2.' },
-  { name: 'IT Help Desk Center', status: 'Rollout planned', tone: 'gold', evidence: 'Built a central place for staff to request technical support.', next: 'Roll out the help desk in the second half of 2027.' },
-  { name: 'IT Forms', status: 'Restored', tone: 'blue', evidence: 'Restored the WordPress site, preserved form references and improved navigation and search.', next: 'Continue monitoring and maintenance.' },
+  { name: 'Scimik', status: 'In use', tone: 'mint', evidence: `${fmt(scimik.events)} audit events across ${scimik.activeDays} days`, next: 'Review adoption in Q1.' },
+  { name: 'Chepperd360', status: 'In use', tone: 'mint', evidence: `${fmt(chepperd.events)} audit events across ${chepperd.activeDays} days`, next: 'Review adoption in Q1.' },
+  { name: 'Language Learning App', status: 'Launch pending', tone: 'gold', evidence: `${implemented} of ${LLA_STATUS.length} workstreams implemented`, next: 'Complete acceptance testing and target a Q1 release.' },
+  { name: 'FCCS Interactive Games Hub', status: 'Rollout planned', tone: 'gold', evidence: 'Accessible games built and tested', next: 'Introduce the hub to members in Q2.' },
+  { name: 'IT Help Desk Center', status: 'Rollout planned', tone: 'gold', evidence: 'Staff support portal built', next: 'Roll out the help desk in the second half of 2027.' },
+  { name: 'IT Forms', status: 'Restored', tone: 'blue', evidence: 'Site, form references and search restored', next: 'Continue monitoring and maintenance.' },
 ] as const;
 
 export function AppStatusBoard() {
   return (
     <Slide section="02" sectionLabel="Web Apps" title="Year-end status board">
       <Reveal className="r26-status-board">
-        <section className="panel">
+        <section className="r26-status-table">
           <table aria-label="Year-end app status and 2027 follow-up">
-            <thead><tr><th scope="col">Application</th><th scope="col">Year-end status</th><th scope="col">2026 progress</th><th scope="col">2027 follow-up</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Application</th>
+                <th scope="col">Year-end status</th>
+                <th scope="col">2027 next action</th>
+                <th scope="col">2026 progress</th>
+              </tr>
+            </thead>
             <tbody>{yearEndStatuses.map(({ name, status, tone, evidence, next }) => (
               <tr key={name}>
-                <th scope="row">{name}</th><td><span className={`tag ${tone}`}>{status}</span></td><td>{evidence}</td><td>{next}</td>
+                <th scope="row">{name}</th>
+                <td><span className={`tag ${tone}`}>{status}</span></td>
+                <td className="r26-status-action">{next}</td>
+                <td>{evidence}</td>
               </tr>
             ))}</tbody>
           </table>

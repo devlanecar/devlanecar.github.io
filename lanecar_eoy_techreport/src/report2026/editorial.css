@@ -264,7 +264,7 @@
 .r26-portfolio-entry dd { margin: 2px 0 0; font-size: 23px; font-weight: 710; }
 .r26-portfolio-other { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
 
-/* Two tall cards, offset from the separate heading column. */
+/* Two task cards beside the robot and its title sign. */
 [data-composition='progress'] .r26-titlerow {
   position: absolute;
   left: var(--gutter);
@@ -282,20 +282,25 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
-  margin: 40px 3% 0 35%;
+  margin: 75px 3% 0 35%;
 }
-.r26-progress-composition > :last-child { margin-top: 129px; }
+.r26-progress-composition > :last-child { margin-top: 98px; }
 .r26-progress-feature {
-  min-height: 525px;
-  padding: 40px;
-  border-radius: 32px;
+  min-height: 350px;
+  padding: 34px 36px;
+  border-radius: 28px;
   background: var(--feature-blue);
 }
 .r26-progress-composition > :last-child .r26-progress-feature { color: var(--feature-ink); background: var(--feature-navy); }
-.r26-progress-feature header { display: grid; justify-items: start; gap: 72px; }
-.r26-progress-feature .h3 { font-size: 52px; }
-.r26-progress-feature ul { padding: 0; margin: 23px 0 0; list-style: none; font-size: 28px; line-height: 1.33; }
-.r26-progress-feature li + li { margin-top: 14px; }
+.r26-progress-feature header { display: flex; align-items: center; gap: 18px; }
+.r26-progress-feature .r26-chip { width: 60px; padding: 0; }
+.r26-progress-feature .h3 { font-size: 45px; }
+.r26-progress-feature ul { padding: 0; margin: 29px 0 0; list-style: none; font-size: 26px; line-height: 1.33; }
+.r26-progress-feature li {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
 .r26-progress-bot {
   position: absolute;
   top: 59px;
