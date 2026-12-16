@@ -399,18 +399,6 @@
   height: 100%;
   object-fit: contain;
 }
-.r26-report-video .r26-video-download {
-  position: absolute;
-  right: 18px;
-  bottom: 64px;
-  border-color: #ffffff60;
-  background: #101528e8;
-  color: #fff;
-  text-decoration: none;
-}
-.r26-report-video .r26-video-download:hover {
-  background: #263252;
-}
 .r26-bar {
   height: 68px;
   flex: none;

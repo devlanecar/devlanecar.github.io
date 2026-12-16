@@ -1,13 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { Download } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
 
-const VIDEO_FILENAME = '2026-IT-year-end-report.mp4';
-const VIDEO_URL = `/videos/${VIDEO_FILENAME}`;
+const VIDEO_URL = '/videos/2026-IT-year-end-report.mp4';
 
 export function ReportVideo({ visible, active }: { visible: boolean; active: boolean }) {
   const playerRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const player = playerRef.current;
     if (!player) return;
 
@@ -29,11 +27,8 @@ export function ReportVideo({ visible, active }: { visible: boolean; active: boo
 
   return (
     <div className="r26-report-video" hidden={!visible} inert={!active}>
-      <video ref={playerRef} src={VIDEO_URL} preload="auto" controls loop muted playsInline
-        controlsList="nodownload" aria-label="2026 IT Year-End Report video" />
-      <a className="r26-btn r26-video-download" href={VIDEO_URL} download={VIDEO_FILENAME}>
-        <Download size={17} aria-hidden="true" /> Download video
-      </a>
+      <video ref={playerRef} src={VIDEO_URL} preload="auto" controls loop playsInline
+        aria-label="2026 IT Year-End Report video" />
     </div>
   );
 }

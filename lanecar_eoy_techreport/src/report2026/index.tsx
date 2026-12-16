@@ -78,7 +78,12 @@ export default function Report2026() {
   const overviewOrder = includeVideo ? draftOrder : draftOrder.filter((slide) => slide !== VIDEO_SLIDE_INDEX);
   const overviewChecked = includeVideo ? checked : new Set([...checked].filter((slide) => slide !== VIDEO_SLIDE_INDEX));
   const position = order.indexOf(index);
-  const go = useCallback((i: number) => setIndex(order[Math.min(order.length - 1, Math.max(0, i))]), [order]);
+  const openSlide = useCallback((slide: number) => {
+    // Show the player and call play() while the navigation gesture is still active.
+    if (slide === VIDEO_SLIDE_INDEX) flushSync(() => setIndex(slide));
+    else setIndex(slide);
+  }, []);
+  const go = useCallback((i: number) => openSlide(order[Math.min(order.length - 1, Math.max(0, i))]), [openSlide, order]);
 
   function toggleVideo() {
     if (includeVideo && index === VIDEO_SLIDE_INDEX) {
@@ -116,9 +121,9 @@ export default function Report2026() {
     const first = sequence.find((slide) => includeVideo || slide !== VIDEO_SLIDE_INDEX);
     if (first === undefined) return;
     setPresentation(sequence);
-    setIndex(first);
     setOverview(false);
     setMenu(false);
+    openSlide(first);
   }
 
   useEffect(() => {
@@ -221,7 +226,7 @@ export default function Report2026() {
         {overview && <SlideOverview index={index} theme={theme} order={overviewOrder} defaultOrder={includeVideo ? VIEWER_DECK : FULL_DECK}
           checked={overviewChecked} presentation={presentation ? order : null}
           onMove={moveSlide} onReset={() => setDraftOrder(VIEWER_DECK)} onSelect={toggleSlide} onClear={() => setChecked(new Set())}
-          onOpen={(slide) => { setIndex(slide); setOverview(false); }} onPresent={startPresentation}
+          onOpen={(slide) => { setOverview(false); openSlide(slide); }} onPresent={startPresentation}
           onEnd={() => { setPresentation(null); setOverview(false); }} onClose={() => setOverview(false)} />}
 
         {job ? (
