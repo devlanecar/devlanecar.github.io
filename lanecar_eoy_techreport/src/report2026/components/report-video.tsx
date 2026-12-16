@@ -3,26 +3,34 @@ import { useLayoutEffect, useRef } from 'react';
 const VIDEO_URL = '/videos/2026-IT-year-end-report.mp4';
 
 export function ReportVideo({ visible, active }: { visible: boolean; active: boolean }) {
-  const playerRef = useRef<HTMLVideoElement>(null);
+  const playerRef = useRef<HTMLVideoElement & { webkitPresentationMode?: string }>(null);
 
   useLayoutEffect(() => {
     const player = playerRef.current;
     if (!player) return;
 
     const syncPlayback = () => {
+      if (document.pictureInPictureElement === player || player.webkitPresentationMode === 'picture-in-picture') return;
+
       if (active && !document.hidden) {
         void player.play().catch(() => {
           // Native controls offer manual playback if the browser blocks autoplay.
         });
       } else {
         player.pause();
+        if (!visible && player.currentTime > 0) player.currentTime = 0;
       }
     };
 
     syncPlayback();
-    if (!visible && player.currentTime > 0) player.currentTime = 0;
     document.addEventListener('visibilitychange', syncPlayback);
-    return () => document.removeEventListener('visibilitychange', syncPlayback);
+    player.addEventListener('leavepictureinpicture', syncPlayback);
+    player.addEventListener('webkitpresentationmodechanged', syncPlayback);
+    return () => {
+      document.removeEventListener('visibilitychange', syncPlayback);
+      player.removeEventListener('leavepictureinpicture', syncPlayback);
+      player.removeEventListener('webkitpresentationmodechanged', syncPlayback);
+    };
   }, [active, visible]);
 
   return (
