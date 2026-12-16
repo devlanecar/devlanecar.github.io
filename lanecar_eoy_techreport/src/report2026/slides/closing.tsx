@@ -56,9 +56,9 @@ export function Roadmap() {
 }
 
 const CHALLENGES = [
-  { title: 'Hardware costs', text: 'Special projects can exceed the capacity of existing equipment and require higher-spec hardware.' },
-  { title: 'Connectivity costs', text: 'Reliable connectivity is an ongoing cost for operations, deployments, and remote support.' },
   { title: 'Server management', text: 'Multiple configurations and maintenance windows can require work outside regular office hours.' },
+  { title: 'Connectivity costs', text: 'Reliable connectivity is an ongoing cost for operations, deployments, and remote support.' },
+  { title: 'Hardware costs', text: 'Special projects can exceed the capacity of existing equipment and require higher-spec hardware.' },
   { title: 'Curriculum and content', text: 'The Language Learning App needs licensed, structured English and Spanish curricula and lesson content before launch.' },
 ];
 
@@ -97,8 +97,8 @@ const BUDGET_STEPS = [
 
 export function ProjectBudget() {
   return (
-    <Slide section="05" sectionLabel="Outlook · Budget proposal"
-      title={<span className="r26-budget-title"><span>WHAT WE RECOMMEND:</span> EACH SOFTWARE PROJECT NEED ITS BUDGET</span>}>
+    <Slide section="05" sectionLabel="Outlook · What we recommend"
+      title={<span className="r26-budget-title">EACH SOFTWARE PROJECT NEEDS ITS OWN BUDGET</span>}>
       <div className="r26-project-budget">
         <Reveal>
           <section className="panel r26-development-costs">

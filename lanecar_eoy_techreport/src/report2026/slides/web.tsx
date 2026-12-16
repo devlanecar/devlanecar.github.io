@@ -225,13 +225,7 @@ export function LnDemand() {
         </Reveal>
         <Reveal delay={0.15}>
           <section className="panel r26-demand-panel">
-            <h3 className="h3">Service-related search terms</h3>
-            <table className="tbl r26-demand-table">
-              <thead><tr><th>Search term</th><th>Impressions</th><th>Clicks</th><th>Position</th></tr></thead>
-              <tbody>{LN.queries.topServiceQueries.map((query) => (
-                <tr key={query.q}><td>{query.q}</td><td>{fmt(query.impressions)}</td><td>{fmt(query.clicks)}</td><td>{fmt(query.position, 1)}</td></tr>
-              ))}</tbody>
-            </table>
+            <SearchPositionChart />
             <div className="r26-demand-coverage">
               <div className="label">Query coverage</div>
               <p className="p">{fmt(LN.queries.listedClicks)} clicks appear in the query export, covering {queryShare}% of the property total. All listed clicks came from brand terms.</p>
@@ -293,33 +287,30 @@ export function LnOpportunity() {
   );
 }
 
-export function LnOpportunityBreakdown() {
+function SearchPositionChart() {
   const { P, exporting } = useReport();
   const home = LN.pages.find(({ path }) => path === '/')!;
   const points = LN.pages.filter(({ impressions, position, path }) => impressions >= 150 && position <= 16 && path !== '/');
-  const yMax = Math.max(6, Math.ceil(Math.max(...points.map(({ ctr }) => ctr))));
+  const yMax = Math.max(6, Math.ceil(Math.max(...points.map(({ ctr }) => ctr)) + 0.4));
   return (
-    <Slide section="01" sectionLabel="Websites · La Necar" title="Search position and click-through rate" logos={['lanecar']}>
-      <Reveal>
-        <div className="panel r26-opportunity-chart">
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <div className="label">Position vs CTR · bubble = impressions</div>
-            <div className="row" style={{ gap: 20, fontSize: 17 }}>
-              <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.rose }} />Under-performing</span>
-              <span className="row" style={{ gap: 8, alignItems: 'center' }}><span className="dot" style={{ background: P.blue }} />Other pages</span>
-            </div>
-          </div>
-          <ScatterChart width={1650} height={610} margin={{ top: 20, right: 155, left: 15, bottom: 20 }}>
-            <XAxis type="number" dataKey="position" name="Position" domain={[0, 16]} ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} tick={axisText(P)} axisLine={false} tickLine={false} label={{ value: 'Average position (lower is better)', position: 'insideBottom', offset: -8, fill: P.ink3, fontSize: 15 }} />
-            <YAxis type="number" dataKey="ctr" name="CTR %" domain={[0, yMax]} tick={axisText(P)} axisLine={false} tickLine={false} unit="%" />
-            <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.14} />
-            <Tooltip content={<ChartTip />} cursor={false} />
-            <Scatter data={points} shape={<Bubble />} isAnimationActive={!exporting} />
-          </ScatterChart>
-          <p className="p">Home ({home.ctr.toFixed(1)}% CTR, position {home.position.toFixed(1)}, {fmt(home.impressions)} impressions) is off-scale and omitted. Pages beyond position 16 are not shown.</p>
-        </div>
-      </Reveal>
-    </Slide>
+    <div className="r26-demand-position">
+      <h3 className="h3">Search position and click-through rate</h3>
+      <div className="r26-demand-legend">
+        <span>Bubble size reflects impressions</span>
+        <span><i className="dot" style={{ background: P.rose }} />Under-performing</span>
+        <span><i className="dot" style={{ background: P.blue }} />Other pages</span>
+      </div>
+      <ResponsiveContainer width="100%" height={443}>
+        <ScatterChart margin={{ top: 34, right: 94, left: 0, bottom: 26 }}>
+          <XAxis type="number" dataKey="position" name="Position" domain={[0, 16]} ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} tick={axisText(P)} axisLine={false} tickLine={false} label={{ value: 'Average position (lower is better)', position: 'insideBottom', offset: -16, fill: P.ink3, fontSize: 15 }} />
+          <YAxis type="number" dataKey="ctr" name="CTR %" domain={[0, yMax]} tick={axisText(P)} axisLine={false} tickLine={false} unit="%" />
+          <ReferenceArea x1={0} x2={5} y1={0} y2={3} fill={P.rose} fillOpacity={0.14} />
+          <Tooltip content={<ChartTip />} cursor={false} />
+          <Scatter data={points} shape={<Bubble />} isAnimationActive={!exporting} />
+        </ScatterChart>
+      </ResponsiveContainer>
+      <p className="p">Home ({home.ctr.toFixed(1)}% CTR, position {home.position.toFixed(1)}, {fmt(home.impressions)} impressions) is off-scale. Positions beyond 16 are excluded.</p>
+    </div>
   );
 }
 

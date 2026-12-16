@@ -1,3 +1,5 @@
+import { Cloud, ShieldCheck } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
 
@@ -176,6 +178,33 @@ export function OomaOffice() {
   );
 }
 
+const CLOUD_SERVICES = [
+  ['AWS', 'Compute and app hosting'],
+  ['Google Cloud', 'Cloud services and APIs'],
+  ['Vercel', 'App deployment and hosting'],
+  ['TiDB', 'Managed MySQL-compatible database'],
+  ['Cloudflare', 'R2 file storage'],
+] as const;
+
+const SECURITY_WORK = [
+  ['Phishing response', 'Helped staff identify, report and respond.'],
+  ['Authentication', 'Mandatory 2FA and 90-day password resets.'],
+  ['Access management', 'Reviewed Drive and VPN access. Revoked access where needed.'],
+  ['IT Forms recovery', 'Restored the compromised site.'],
+  ['Continuity checks', 'Review exceptions, passwords and VPN use. Monitor websites and test recovery.'],
+] as const;
+
+function ServiceNetwork({ icon: HubIcon, items }: { icon: LucideIcon; items: readonly (readonly [string, string])[] }) {
+  return (
+    <div className="r26-service-network">
+      <div className="r26-service-network-hub" aria-hidden="true"><HubIcon size={48} strokeWidth={1.65} /></div>
+      <dl>
+        {items.map(([name, description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}
+      </dl>
+    </div>
+  );
+}
+
 export function VpnAndHosting() {
   return (
     <Slide section="04" sectionLabel="3rd Party Services" title="Remote access and hosting">
@@ -193,12 +222,7 @@ export function VpnAndHosting() {
         <Reveal delay={0.12}>
           <section className="panel r26-ops-panel">
             <h3 className="h3">Cloud infrastructure</h3>
-            <ul className="r26-ops-list">
-              <li><strong>AWS and Google Cloud Platform (GCP)</strong><br />Infrastructure, application hosting, server administration, APIs and service accounts.</li>
-              <li><strong>Vercel and TiDB</strong><br />Application deployment and hosting on Vercel, with managed MySQL-compatible data storage on TiDB.</li>
-              <li><strong>Bluehost</strong><br />Website hosting, domains and related troubleshooting.</li>
-              <li><strong>Operating focus</strong><br />Availability, maintenance, access management, security and continuity.</li>
-            </ul>
+            <ServiceNetwork icon={Cloud} items={CLOUD_SERVICES} />
           </section>
         </Reveal>
       </div>
@@ -226,11 +250,7 @@ export function ServiceOperations() {
         <Reveal delay={0.12}>
           <section className="panel r26-ops-panel">
             <h3 className="h3">Security and continuity</h3>
-            <ul className="r26-ops-list">
-              <li>Helped staff identify, report and respond to phishing. Introduced mandatory 2FA and the 90-day reset policy.</li>
-              <li>Reviewed Drive permissions, administered VPN access, suspended accounts and revoked access where needed.</li>
-              <li>Recovered IT Forms. Follow-up covers authentication exceptions, password compliance, VPN accountability, website monitoring and recovery testing.</li>
-            </ul>
+            <ServiceNetwork icon={ShieldCheck} items={SECURITY_WORK} />
           </section>
         </Reveal>
       </div>

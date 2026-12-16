@@ -1,4 +1,4 @@
-import { CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
+import { BRAND, CountUp, Donut, Foot, Logos, Reveal, Slide, useSlideMeta } from '../components/kit';
 import type { BrandKey } from '../components/kit';
 import { APP_USAGE, FC, HW, LN, TABLET_RATE } from '../data';
 import { LLA_STATUS } from '../lla';
@@ -14,6 +14,8 @@ export function Cover() {
       <div className="r26-cover-frame">
         <img className="r26-cover-artwork" src="/images/report-2026-approved-cover.png" width={1344} height={756}
           fetchPriority="high" alt="" />
+        <img className="r26-cover-dark-tablet" src="/images/report-2026-approved-cover.png" alt="" />
+        <img className="r26-cover-dark-logos" src="/images/report-2026-approved-cover.png" alt="" />
         <img className="r26-cover-hand" src="/images/report-2026-cover-hand.webp" width={1344} height={756} alt="" />
         <div className="r26-cover-screen">
           <img src="/images/report-2026-cover-chepperd.webp" alt="Chepperd360’s care team webpage displayed on a handheld tablet" width={600} height={320} fetchPriority="high" />
@@ -185,18 +187,18 @@ export function Summary() {
 }
 
 export function Numbers() {
-  const totals = [
-    { value: FC.totals.views, label: 'Page views', source: 'FCCS website' },
-    { value: LN.totals.clicks, label: 'Search clicks', source: 'La Necar website' },
+  const totals: { value: number; label: string; source: string; brand?: BrandKey; decimals?: number; suffix?: string }[] = [
+    { value: FC.totals.views, label: 'Page views', source: 'FCCS website', brand: 'fccs' },
+    { value: LN.totals.clicks, label: 'Search clicks', source: 'La Necar website', brand: 'lanecar' },
     { value: TABLET_RATE, decimals: 2, suffix: '%', label: 'Tablet distribution', source: 'FCCS hardware' },
     { value: HW.scan.pages, label: 'Pages scanned on printer', source: 'Epson Scan to Cloud' },
   ];
   return (
     <Slide section="03" sectionLabel="Key totals and rates" title="2026 by the numbers" composition="numbers">
       <div className="r26-numbers-composition">
-        <div className="r26-numbers-brands"><Logos items={['fccs', 'lanecar']} height={82} /></div>
         {totals.map((metric, i) => (
           <Reveal key={metric.label} className="r26-numbers-stat" delay={0.1 + i * 0.1}>
+            {metric.brand && <img className="r26-numbers-watermark" src={BRAND[metric.brand].src} alt="" />}
             <div className="label">{metric.source}</div>
             <div className="big"><CountUp to={metric.value} decimals={metric.decimals} suffix={metric.suffix} delay={0.2 + i * 0.1} /></div>
             <h3 className="h3">{metric.label}</h3>

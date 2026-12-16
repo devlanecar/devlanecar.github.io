@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, FileText, MapPin, Megaphone, MessagesSquare, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileText, MapPin, Megaphone, MessagesSquare } from 'lucide-react';
 import { Donut, Reveal, Slide } from '../components/kit';
 import { ReportBars } from '../components/report-bars';
 import { TABLET_RATE } from '../data';
@@ -167,8 +167,6 @@ const MILESTONES = [
   ['Q4', 'Consolidate annual analytics and expenditure, and prepare the 2028 plan.'],
 ];
 const TARGETS = [
-  ['2FA enforcement', '100% of eligible accounts'],
-  ['2FA enrollment', '100% of eligible active accounts'],
   ['Subscription and access reviews', 'Quarterly'],
   ['Service performance reporting', 'Monthly'],
   ['Backup and recovery testing', 'Quarterly'],
@@ -178,7 +176,7 @@ const TARGETS = [
 export function OperatingRoadmap() {
   return (
     <Slide section="05" sectionLabel="Outlook" title="Proposed operating roadmap" lede="Planning targets for 2027, subject to approval.">
-      <div className="r26-ops-split r26-ops-equal">
+      <div className="r26-ops-split r26-operating-roadmap">
         <Reveal>
           <section className="panel r26-ops-panel">
             <h3 className="h3">Quarterly priorities</h3>
@@ -190,7 +188,6 @@ export function OperatingRoadmap() {
         </Reveal>
         <Reveal delay={0.12}>
           <section className="panel r26-ops-panel">
-            <ShieldCheck size={36} aria-hidden="true" />
             <h3 className="h3">Proposed targets</h3>
             <dl className="r26-ops-definitions r26-target-grid">
               {TARGETS.map(([name, target]) => <div key={name}><dt>{name}</dt><dd>{target}</dd></div>)}

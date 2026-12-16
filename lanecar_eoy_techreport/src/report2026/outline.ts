@@ -27,7 +27,6 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'ln-pages', title: 'La Necar · Pages & queries', section: 'web' },
   { id: 'ln-demand', title: 'La Necar · Search demand by page group', section: 'web' },
   { id: 'ln-opportunity', title: 'La Necar · Opportunity map', section: 'web' },
-  { id: 'ln-opportunity-chart', title: 'La Necar · Search position and click-through rate', section: 'web' },
 
   { id: 'div-software', title: 'Part 02 · Web Apps', section: 'software' },
   { id: 'portfolio', title: 'Web app portfolio', section: 'software' },
@@ -85,7 +84,7 @@ export const OUTLINE: OutlineItem[] = [
   { id: 'operating-roadmap', title: 'Proposed operating roadmap', section: 'outlook' },
   { id: 'operating-review', title: 'Operational measures and follow-up', section: 'outlook' },
   { id: 'challenges', title: 'Challenges', section: 'outlook' },
-  { id: 'budget', title: 'Software project budgets', section: 'outlook' },
+  { id: 'budget', title: 'What we recommend', section: 'outlook' },
   { id: 'team', title: 'IT team', section: 'outlook' },
   { id: 'sources', title: 'Sources & data notes', section: 'appendix' },
   { id: 'closing', title: 'Thank you', section: 'appendix' },
