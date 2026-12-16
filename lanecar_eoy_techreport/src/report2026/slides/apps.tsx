@@ -43,13 +43,18 @@ export function Portfolio() {
           </Reveal>
         ))}
         <Reveal delay={0.3}>
-          <article className="r26-portfolio-entry">
+          <article className="r26-portfolio-entry r26-portfolio-learning">
             <div><div className="label">Learning platform</div><h3 className="h3">Language Learning App</h3></div>
             <p className="p">Implementation in progress. Production launch pending.</p>
-            <div className="r26-portfolio-other">
-              <h3 className="h3">IT Help Desk</h3>
-              <h3 className="h3">FCCS Interactive Games Hub</h3>
-            </div>
+          </article>
+        </Reveal>
+        <Reveal delay={0.4}>
+          <article className="r26-portfolio-entry">
+            <h3 className="h3">More IT Projects</h3>
+            <ul className="r26-portfolio-other">
+              <li>IT Help Desk</li>
+              <li>FCCS Interactive Games Hub</li>
+            </ul>
           </article>
         </Reveal>
       </div>
@@ -78,7 +83,7 @@ export function InProgress() {
           </Reveal>
         ))}
       </div>
-      <img className="r26-progress-bot" src="/images/report-2026-progress-bot.webp" alt="Robot reading a tablet while holding up the slide title" />
+      <img className="r26-progress-bot" src="/images/report-2026-progress-bot-v2.webp" alt="Robot reading a tablet and holding up the slide title, with a spanner and settings gear at its feet" />
     </Slide>
   );
 }

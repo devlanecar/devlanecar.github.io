@@ -254,7 +254,7 @@
 .r26-portfolio-gallery img:nth-child(5) { left: 69%; top: 71%; width: 30%; height: 26%; }
 .r26-portfolio-detail { display: grid; gap: 14px; align-content: center; padding-bottom: 18px; }
 .r26-portfolio-entry { padding: 20px 26px; border-radius: 19px; background: var(--panel); }
-.r26-portfolio-detail > :last-child .r26-portfolio-entry { background: var(--feature-blue); }
+.r26-portfolio-learning { background: var(--feature-blue); }
 .r26-portfolio-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .r26-portfolio-entry .label { margin-bottom: 3px; }
 .r26-portfolio-entry .h3 { font-size: 31px; }
@@ -262,7 +262,7 @@
 .r26-portfolio-entry dl { display: grid; grid-template-columns: .85fr .9fr 1.25fr; gap: 15px; margin: 14px 0 0; }
 .r26-portfolio-entry dt { color: var(--ink2); font-size: 16px; }
 .r26-portfolio-entry dd { margin: 2px 0 0; font-size: 23px; font-weight: 710; }
-.r26-portfolio-other { display: grid; gap: 8px; margin-top: 12px; }
+.r26-portfolio-other { display: grid; grid-template-columns: max-content 1fr; gap: 24px; padding: 0; margin: 8px 0 0; list-style: none; font-size: 22px; }
 
 /* Two tall cards, offset from the separate heading column. */
 [data-composition='progress'] .r26-titlerow {
@@ -301,7 +301,7 @@
   top: 59px;
   left: 0;
   width: 580px;
-  height: auto;
+  height: 700px;
 }
 
 /* One lead issue at left, with the other issues arranged around the title. */
