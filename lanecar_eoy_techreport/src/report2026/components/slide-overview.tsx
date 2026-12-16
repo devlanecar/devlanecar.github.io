@@ -3,11 +3,11 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { GripVertical, Play, X } from 'lucide-react';
 import { Stage } from './kit';
 import { REPORT_VIDEO_POSTER } from './report-video';
-import { SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from '../slides';
+import { SLIDES, VIEWER_SLIDES } from '../slides';
 import type { ThemeName } from '../theme';
 
 const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: number; theme: ThemeName }) {
-  const Preview = SLIDES[index]?.Component;
+  const Preview = VIEWER_SLIDES[index].Component;
   return (
     <div className="r26-ov-thumbnail" aria-hidden="true" inert>
       {Preview ? (
@@ -124,15 +124,15 @@ export function SlideOverview({ index, theme, order, defaultOrder, checked, pres
       </div>
       <div className="r26-ov-grid" ref={grid}>
         {order.map((slide, position) => {
-          const { id, title } = VIEWER_SLIDES[slide];
-          const label = slide === VIDEO_SLIDE_INDEX ? title : `slide ${slide + 1}: ${title}`;
+          const { id, title, overviewTag } = VIEWER_SLIDES[slide];
+          const label = overviewTag ? title : `slide ${slide + 1}: ${title}`;
           const state = slide === dragging ? ' dragging' : slide === target ? ' drop-target' : '';
           return (
             <div key={id} data-overview-slide={slide} className={`r26-ov-card${slide === index ? ' on' : ''}${checked.has(slide) ? ' selected' : ''}${state}`}>
               <SlideThumbnail index={slide} theme={theme} />
               <button type="button" className="r26-ov-open" aria-label={`Open ${label}`}
                 disabled={presentation !== null && !presentation.includes(slide)} onClick={() => onOpen(slide)} />
-              <span className="r26-ov-page" aria-hidden="true">{slide === VIDEO_SLIDE_INDEX ? 'Video' : String(slide + 1).padStart(2, '0')}</span>
+              <span className="r26-ov-page" aria-hidden="true">{overviewTag ?? String(slide + 1).padStart(2, '0')}</span>
               <label className="r26-ov-check">
                 <input type="checkbox" checked={checked.has(slide)} aria-label={`Select ${label}`} onChange={() => onSelect(slide)} />
               </label>

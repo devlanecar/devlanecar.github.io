@@ -12,16 +12,22 @@ import { SlideOverview } from './components/slide-overview';
 import { exportDeck } from './export';
 import type { ExportFormat, ExportProgress } from './export';
 import { pageOf } from './outline';
-import { SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from './slides';
+import { CHAT_BREAK_SLIDE_INDEX, SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from './slides';
 import type { ThemeName } from './theme';
 
 const W = 1920;
 const H = 1080;
 const MAX_VIEWER_WIDTH = 2400;
 const THEME_KEY = 'lanecar-r26-color-mode';
-const FULL_DECK = SLIDES.map((_, i) => i);
+const REPORT_DECK = SLIDES.map((_, i) => i);
 const CONTENTS_PAGE = pageOf('contents');
-const VIEWER_DECK = [...FULL_DECK.slice(0, CONTENTS_PAGE), VIDEO_SLIDE_INDEX, ...FULL_DECK.slice(CONTENTS_PAGE)];
+const SERVICES_START = pageOf('div-services') - 1;
+const VIEWER_DECK_WITHOUT_VIDEO = [
+  ...REPORT_DECK.slice(0, SERVICES_START), CHAT_BREAK_SLIDE_INDEX, ...REPORT_DECK.slice(SERVICES_START),
+];
+const VIEWER_DECK = [
+  ...VIEWER_DECK_WITHOUT_VIDEO.slice(0, CONTENTS_PAGE), VIDEO_SLIDE_INDEX, ...VIEWER_DECK_WITHOUT_VIDEO.slice(CONTENTS_PAGE),
+];
 
 function initialTheme(): ThemeName {
   try {
@@ -31,11 +37,13 @@ function initialTheme(): ThemeName {
   return 'light';
 }
 const hashIndex = () => {
-  if (window.location.hash === '#video') return VIDEO_SLIDE_INDEX;
-  const n = parseInt(window.location.hash.replace('#', ''), 10);
+  const hash = window.location.hash.slice(1);
+  const viewerIndex = VIEWER_SLIDES.findIndex(({ id }, i) => i >= SLIDES.length && id === hash);
+  if (viewerIndex !== -1) return viewerIndex;
+  const n = parseInt(hash, 10);
   return Number.isFinite(n) ? Math.min(SLIDES.length, Math.max(1, n)) - 1 : 0;
 };
-const slideHash = (index: number) => index === VIDEO_SLIDE_INDEX ? '#video' : `#${index + 1}`;
+const slideHash = (index: number) => `#${index < SLIDES.length ? index + 1 : VIEWER_SLIDES[index].id}`;
 
 export default function Report2026() {
   const [index, setIndex] = useState(hashIndex);
@@ -72,7 +80,7 @@ export default function Report2026() {
 
   /* ---- navigation */
   const order = useMemo(() => {
-    if (!presentation) return includeVideo ? VIEWER_DECK : FULL_DECK;
+    if (!presentation) return includeVideo ? VIEWER_DECK : VIEWER_DECK_WITHOUT_VIDEO;
     return includeVideo ? presentation : presentation.filter((slide) => slide !== VIDEO_SLIDE_INDEX);
   }, [includeVideo, presentation]);
   const overviewOrder = includeVideo ? draftOrder : draftOrder.filter((slide) => slide !== VIDEO_SLIDE_INDEX);
@@ -196,8 +204,8 @@ export default function Report2026() {
     }
   };
 
-  const Current = SLIDES[index]?.Component;
-  const cover = SLIDES[index]?.id === 'cover';
+  const { Component: Current, id } = VIEWER_SLIDES[index];
+  const cover = id === 'cover';
   const isVideo = index === VIDEO_SLIDE_INDEX;
   const viewerWidth = cover ? viewport.coverWidth : viewport.width;
   const pct = job ? Math.round((job.p.done / job.p.total) * 100) : 0;
@@ -223,7 +231,7 @@ export default function Report2026() {
         )}
         <ReportVideo visible={isVideo} active={isVideo && !overview && !job && !error} />
 
-        {overview && <SlideOverview index={index} theme={theme} order={overviewOrder} defaultOrder={includeVideo ? VIEWER_DECK : FULL_DECK}
+        {overview && <SlideOverview index={index} theme={theme} order={overviewOrder} defaultOrder={includeVideo ? VIEWER_DECK : VIEWER_DECK_WITHOUT_VIDEO}
           checked={overviewChecked} presentation={presentation ? order : null}
           onMove={moveSlide} onReset={() => setDraftOrder(VIEWER_DECK)} onSelect={toggleSlide} onClear={() => setChecked(new Set())}
           onOpen={(slide) => { setOverview(false); openSlide(slide); }} onPresent={startPresentation}

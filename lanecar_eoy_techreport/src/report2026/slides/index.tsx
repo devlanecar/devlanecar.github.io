@@ -1,8 +1,10 @@
 import type { ComponentType } from 'react';
 import { OUTLINE } from '../outline';
+import type { OutlineItem } from '../outline';
 import { Adoption } from './adoption';
 import { ChepperdSection, GamesSection, HelpDeskSection, LlaSection, ScimikSection } from './app-sections';
 import { AppStatusBoard, AppUsage, ChepperdActivity, ChepperdFeatures, ChepperdIntegrations, InProgress, MoreApps, Portfolio, ScimikActivity, ScimikFeatures, ScimikIntegrations, Technology } from './apps';
+import { CHAT_BREAK_TITLE, ChatBreak } from './chat-break';
 import { Challenges, Closing, ProjectBudget, Roadmap, Sources, Team } from './closing';
 import { Contents, Cover, DividerHardware, DividerOutlook, DividerServices, DividerSoftware, DividerWeb, Numbers, Summary } from './front';
 import { HwEmail, HwHeatmap, HwInventory, HwScan, HwTablets, HwWatchlist, Leaderboard, PrinterActivity } from './hardware';
@@ -42,9 +44,13 @@ export const SLIDES = OUTLINE.map((o) => {
   return { ...o, Component };
 });
 
-// This entry is available to the live viewer only. SLIDES keeps report links and exports stable.
+type ViewerSlide = OutlineItem & { Component?: ComponentType; overviewTag?: string };
+
+// Viewer-only entries are appended to preserve report numbering and exports.
 export const VIDEO_SLIDE_INDEX = SLIDES.length;
-export const VIEWER_SLIDES = [
+export const CHAT_BREAK_SLIDE_INDEX = VIDEO_SLIDE_INDEX + 1;
+export const VIEWER_SLIDES: ViewerSlide[] = [
   ...SLIDES,
-  { id: 'video', title: '2026 IT Year-End Report video', section: 'front' },
+  { id: 'video', title: '2026 IT Year-End Report video', section: 'front', overviewTag: 'Video' },
+  { id: 'chat-break', title: CHAT_BREAK_TITLE, section: 'hardware', overviewTag: 'Chat break', Component: ChatBreak },
 ];
