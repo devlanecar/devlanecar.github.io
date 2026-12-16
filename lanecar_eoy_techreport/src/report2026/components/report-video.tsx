@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 
 const VIDEO_URL = '/videos/2026-IT-year-end-report.mp4';
+export const REPORT_VIDEO_POSTER = '/videos/2026-IT-year-end-report-poster.webp';
 
 export function ReportVideo({ visible, active }: { visible: boolean; active: boolean }) {
   const playerRef = useRef<HTMLVideoElement & { webkitPresentationMode?: string }>(null);
@@ -35,7 +36,7 @@ export function ReportVideo({ visible, active }: { visible: boolean; active: boo
 
   return (
     <div className="r26-report-video" hidden={!visible} inert={!active}>
-      <video ref={playerRef} src={VIDEO_URL} preload="auto" controls loop playsInline
+      <video ref={playerRef} src={VIDEO_URL} poster={REPORT_VIDEO_POSTER} preload="auto" controls loop playsInline
         aria-label="2026 IT Year-End Report video" />
     </div>
   );

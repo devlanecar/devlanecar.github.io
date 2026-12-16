@@ -638,13 +638,9 @@
 .r26-ov-video {
   width: 1920px;
   height: 1080px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 30px;
-  background: #101b45;
-  color: #f5f7ff;
-  font: 720 76px/1.1 var(--caption);
+  display: block;
+  object-fit: contain;
+  background: #000;
 }
 .r26-ov-open {
   position: absolute;

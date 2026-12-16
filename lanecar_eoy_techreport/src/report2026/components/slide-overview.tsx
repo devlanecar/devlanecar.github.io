@@ -1,7 +1,8 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { Film, GripVertical, Play, X } from 'lucide-react';
+import { GripVertical, Play, X } from 'lucide-react';
 import { Stage } from './kit';
+import { REPORT_VIDEO_POSTER } from './report-video';
 import { SLIDES, VIDEO_SLIDE_INDEX, VIEWER_SLIDES } from '../slides';
 import type { ThemeName } from '../theme';
 
@@ -12,7 +13,7 @@ const SlideThumbnail = memo(function SlideThumbnail({ index, theme }: { index: n
       {Preview ? (
         <Stage theme={theme} exporting index={index} total={SLIDES.length}><Preview /></Stage>
       ) : (
-        <div className="r26-ov-video"><Film size={140} /> Report Summary</div>
+        <img className="r26-ov-video" src={REPORT_VIDEO_POSTER} alt="" />
       )}
     </div>
   );
